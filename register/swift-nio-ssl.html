@@ -145,7 +145,7 @@ From</h2>
 it inherits, from what, and at which version:</p>
 <ul>
 <li><strong><a href="boringssl.html">BoringSSL</a></strong> – vendored,
-pinned at BoringSSL commit 817ab07ebb53da35afea409ab9328f578492832d.
+pinned at BoringSSL commit 8eb25be6fa18d475291122887a7bccd3762ff236.
 Inherits: FIPS 140-3. The package vendors BoringSSL as CNIOBoringSSL
 rather than linking it, and Package.swift records the exact commit. A
 BoringSSL release therefore does NOT reach swift-nio-ssl until the
@@ -156,7 +156,7 @@ inherited. <a class="cite" href="#src-3">[3]</a> <a class="cite" href="#src-4">[
 <h3 id="fips-140-3">FIPS 140-3</h3>
 <p>swift-nio-ssl holds no FIPS 140-3 certificate of its own. It takes
 its cryptography from BoringSSL (vendored, at BoringSSL commit
-817ab07ebb53da35afea409ab9328f578492832d), and BoringSSL holds FIPS
+8eb25be6fa18d475291122887a7bccd3762ff236), and BoringSSL holds FIPS
 140-3 certificates 5296, 5244, 5104, 4735, and has 3 modules in the CMVP
 queue. Whether a given algorithm is inside that validated boundary is
 BoringSSL’s answer, not this component’s: see the BoringSSL page.
@@ -203,8 +203,10 @@ open for the user.</li>
 </ul>
 <p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="releases">Releases</h2>
 <ul>
-<li>2.37.6, 2026-11-02 <a class="cite" href="#src-6">[6]</a></li>
-<li>2.37.5, 2026-09-17 <a class="cite" href="#src-7">[7]</a> <a class="cite" href="#src-8">[8]</a> <a class="cite" href="#src-9">[9]</a> <a class="cite" href="#src-10">[10]</a> <a class="cite" href="#src-11">[11]</a></li>
+<li>2.37.8, 2026-11-26 <a class="cite" href="#src-6">[6]</a></li>
+<li>2.37.7, 2026-11-23 <a class="cite" href="#src-7">[7]</a></li>
+<li>2.37.6, 2026-11-02 <a class="cite" href="#src-8">[8]</a></li>
+<li>2.37.5, 2026-09-17 <a class="cite" href="#src-9">[9]</a> <a class="cite" href="#src-10">[10]</a> <a class="cite" href="#src-11">[11]</a> <a class="cite" href="#src-12">[12]</a> <a class="cite" href="#src-13">[13]</a></li>
 <li>2.37.1, 2026-06-08 <a class="cite" href="#src-1">[1]</a></li>
 </ul>
 <p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="sources">Sources</h2>
@@ -228,22 +230,28 @@ class="uri">https://raw.githubusercontent.com/apple/swift-nio-ssl/main/Package.s
 href="https://raw.githubusercontent.com/apple/swift-nio-ssl/main/README.md"
 class="uri">https://raw.githubusercontent.com/apple/swift-nio-ssl/main/README.md</a>
 (date not recorded; checked 2026-09-13)</li>
-<li id="src-6"><a href="https://github.com/apple/swift-nio-ssl/releases/tag/2.37.6"
+<li id="src-6"><a href="https://github.com/apple/swift-nio-ssl/releases/tag/2.37.8"
+class="uri">https://github.com/apple/swift-nio-ssl/releases/tag/2.37.8</a>
+(as of 2026-11-26; checked 2026-11-29)</li>
+<li id="src-7"><a href="https://github.com/apple/swift-nio-ssl/releases/tag/2.37.7"
+class="uri">https://github.com/apple/swift-nio-ssl/releases/tag/2.37.7</a>
+(as of 2026-11-23; checked 2026-11-29)</li>
+<li id="src-8"><a href="https://github.com/apple/swift-nio-ssl/releases/tag/2.37.6"
 class="uri">https://github.com/apple/swift-nio-ssl/releases/tag/2.37.6</a>
 (as of 2026-11-02; checked 2026-11-08)</li>
-<li id="src-7"><a href="https://github.com/apple/swift-nio-ssl/releases"
+<li id="src-9"><a href="https://github.com/apple/swift-nio-ssl/releases"
 class="uri">https://github.com/apple/swift-nio-ssl/releases</a> (as of
 2026-09-17; checked 2026-10-04)</li>
-<li id="src-8"><a href="https://github.com/apple/swift-nio-ssl/pull/607"
+<li id="src-10"><a href="https://github.com/apple/swift-nio-ssl/pull/607"
 class="uri">https://github.com/apple/swift-nio-ssl/pull/607</a> (as of
 2026-10-09; checked 2026-10-15)</li>
-<li id="src-9"><a href="https://api.github.com/repos/apple/swift-nio-ssl/tags"
+<li id="src-11"><a href="https://api.github.com/repos/apple/swift-nio-ssl/tags"
 class="uri">https://api.github.com/repos/apple/swift-nio-ssl/tags</a>
 (as of 2026-09-17; checked 2026-10-18)</li>
-<li id="src-10"><a href="https://api.github.com/repos/apple/swift-nio-ssl/releases"
+<li id="src-12"><a href="https://api.github.com/repos/apple/swift-nio-ssl/releases"
 class="uri">https://api.github.com/repos/apple/swift-nio-ssl/releases</a>
 (as of 2026-09-17; checked 2026-10-25)</li>
-<li id="src-11"><a href="https://github.com/apple/swift-nio-ssl/commits/main"
+<li id="src-13"><a href="https://github.com/apple/swift-nio-ssl/commits/main"
 class="uri">https://github.com/apple/swift-nio-ssl/commits/main</a> (as
 of 2026-09-17; checked 2026-11-01)</li>
 </ol>

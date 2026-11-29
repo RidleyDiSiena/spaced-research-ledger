@@ -17,7 +17,7 @@
   <div class="titleblock">
     <p class="kicker">CA/Browser Forum Tracker &middot; Part 6</p>
     <h1>Governance, Network Security and Standards</h1>
-    <p class="updated">Last updated: 2026-11-22</p>
+    <p class="updated">Last updated: 2026-11-29</p>
     <p class="actions"><a class="pdf" href="latest/06-governance-security-and-standards.pdf">Download PDF</a></p>
   </div>
 
@@ -46,23 +46,21 @@ independent, with no outside funding and no sponsors. This tracker is a
 summarized pull of the public record, kept as a coherent, concise news
 update. It draws on the CA/Browser Forum’s own ballots, mailing lists
 and published documents, and on the public sources of the browser root
-programs. An AI model reads those sources and writes the summary, and
-every statement links to the source it came from. Where two sources
-disagree, both are reported. AI makes mistakes, so check the linked
-source before relying on any statement. The tracker is updated each week
-that the public record shows a change.</p>
+programs.</p>
+<p>An AI model reads those sources and writes the summary, and every
+statement links to the source it came from. Where two sources disagree,
+both are reported. AI makes mistakes, so check the linked source before
+relying on any statement. The tracker is updated each week that the
+public record shows a change.</p>
 <p>This part covers the Forum’s machinery rather than its certificate
-rules. The September edition listed these areas as configured but not
-yet researched, and they now carry enough record to report.</p>
-<p>Section 1 covers the Network Security Working Group, whose one
-ballot, NS-010 version 2, is listed in its voting period and whose
-requirements drew two self-reports and a security incident nearby.
-Section 2 covers how the Forum governs itself, including the officers
-who take over on 1 December, a vice chair changing employer and a new
-member. Section 3 covers the IETF standards the guidelines cite, where
-no post-quantum draft has yet received an RFC number. Section 4 covers
-the audit regimes that check whether certificate authorities follow the
-rules.</p>
+rules. Section 1 covers the Network Security Working Group, whose
+restructuring ballot, NS-010 version 2, is listed one way by the mailing
+list and another way by the Forum’s own pages. Section 2 covers how the
+Forum governs itself, including the officers who take over on 1
+December. Section 3 covers the IETF standards the guidelines cite,
+including post-quantum drafts that have begun to receive RFC numbers.
+Section 4 covers the audit regimes that check whether certificate
+authorities follow the rules.</p>
 <p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="network-security-working-group">1. Network Security Working
 Group</h2>
 <p><em>This group writes the Network and Certificate System Security
@@ -70,12 +68,12 @@ Requirements, which govern how a certificate authority protects the
 systems that issue certificates rather than the certificates
 themselves.</em></p>
 <h3 id="recent-developments">Recent Developments</h3>
-<p>The group’s restructuring ballot has passed after a long silence.
-NS-010 version 2 restructures the requirements sections, removes expired
-effective dates and updates a NIST reference <a class="cite" href="#src-1">[1]</a>. Its vote ran from 10
-August to 17 August 2026 <a class="cite" href="#src-2">[2]</a>. No result followed, and on 9 September a
-participant asked on the list whether the chairs had forgotten to
-announce one <a class="cite" href="#src-2">[2]</a>.</p>
+<p>The group’s restructuring ballot has passed on the mailing list after
+a long silence. NS-010 version 2 restructures the requirements sections,
+removes expired effective dates and updates a NIST reference <a class="cite" href="#src-1">[1]</a>. Its
+vote ran from 10 August to 17 August 2026 <a class="cite" href="#src-2">[2]</a>. No result followed, and
+on 9 September a participant asked on the list whether the chairs had
+forgotten to announce one <a class="cite" href="#src-2">[2]</a>.</p>
 <p>The result was posted on 14 October <a class="cite" href="#src-1">[1]</a>. The ballot passed with all
 sixteen voting certificate issuers and all three voting certificate
 consumers in favour, and no abstentions <a class="cite" href="#src-1">[1]</a>. The consumers were Apple,
@@ -95,7 +93,7 @@ filed two reports against itself under the current version <a class="cite" href=
 an account review was not completed within three months, as Section
 2.2.1.4 requires, and the other says an account was not removed from a
 retired VPN, as Section 3.2.3 requires <a class="cite" href="#src-4">[4]</a>. Both were unconfirmed as of
-25 October and were not re-read this week <a class="cite" href="#src-4">[4]</a>.</p>
+25 October, and neither was re-read for this update <a class="cite" href="#src-4">[4]</a>.</p>
 <p>A different kind of event touched the same subject on 29 October.
 TWCA reported unauthorized access to a server of its registration
 authority, which handles identity checks for certificate requests <a class="cite" href="#src-5">[5]</a>.
@@ -104,25 +102,30 @@ identified to date <a class="cite" href="#src-6">[6]</a>. Its report cites the M
 rather than these requirements, and promises a full incident report
 <a class="cite" href="#src-6">[6]</a>.</p>
 <h3 id="current-state">Current State</h3>
-<p>NS-010 version 2 is adopted and in its intellectual property review,
-which runs from 14 October to 13 November 2026 at 18:00 UTC <a class="cite" href="#src-7">[7]</a>. It
-cannot publish as a new version before that review ends. As of 8
-November the group’s list has had no post since 14 October, and no
-notice of an exclusion has appeared <a class="cite" href="#src-8">[8]</a>. Its pull request in the group’s
-repository remains open and unmerged <a class="cite" href="#src-9">[9]</a>. Its document commit of 13
-November is still the newest commit in the group’s repository <a class="cite" href="#src-76">[76]</a>.</p>
+<p>NS-010 version 2 is listed in its Voting Period on the Forum’s
+ballots page and on the netsec ballots page, with no voting dates and no
+tally, as of 29 November <a class="cite" href="#src-7">[7]</a> <a class="cite" href="#src-8">[8]</a>. This tracker holds the ballot as
+adopted. Its intellectual property review ran from 14 October to 13
+November 2026 at 18:00 UTC, and the ballot cannot publish as a new
+version before that review ends <a class="cite" href="#src-9">[9]</a>.</p>
+<p>As of 8 November the group’s list had no post since 14 October, and
+no notice of an exclusion had appeared <a class="cite" href="#src-10">[10]</a>. On 22 November the group’s
+repository still showed a document commit of 13 November as its newest
+<a class="cite" href="#src-11">[11]</a>. No Network Security item dated 22 to 29 November was found
+<a class="cite" href="#src-8">[8]</a>.</p>
 <p>The published requirements are still version 2.0.5, from Ballot
-NS-008 in July 2025 <a class="cite" href="#src-10">[10]</a>. The group’s other draft, NS-009, would permit
-log storage systems in environments controlled by third parties <a class="cite" href="#src-11">[11]</a>. It
-has not changed since May 2026 and has no ballot stage <a class="cite" href="#src-11">[11]</a>.</p>
+NS-008 in July 2025 <a class="cite" href="#src-8">[8]</a>. The group’s other draft, NS-009, would permit
+log storage systems in environments controlled by third parties <a class="cite" href="#src-12">[12]</a>. It
+has not changed since May 2026 and has no ballot stage <a class="cite" href="#src-12">[12]</a>.</p>
 <h3 id="unresolved-conflicts">Unresolved Conflicts</h3>
-<p>The Forum’s own ballots page and the group’s ballots page still list
-NS-010 version 2 as in its voting period <a class="cite" href="#src-12">[12]</a> <a class="cite" href="#src-13">[13]</a>. On 22 November the
-netsec ballots page still showed NS-010 version 2 in its voting period,
-with no voting dates or result <a class="cite" href="#src-75">[75]</a>. The list posts show the vote closed
-in August and the result came in October <a class="cite" href="#src-1">[1]</a>. The list is the record
-here, and the pages lag it. An update to the pages, or the ballot’s
-publication in November, would close the gap.</p>
+<p>The list and the Forum’s pages disagree on NS-010 version 2. The list
+posts show the vote closed in August and the result came in October <a class="cite" href="#src-1">[1]</a>.
+This tracker holds the ballot as adopted, with its review ending 13
+November <a class="cite" href="#src-9">[9]</a>.</p>
+<p>The Forum’s ballots page and the netsec ballots page still list the
+ballot in its Voting Period, with no dates or result <a class="cite" href="#src-7">[7]</a> <a class="cite" href="#src-8">[8]</a>. Both
+cannot be right. Only the Forum can settle it, by stating the ballot’s
+stage and dates on its own pages.</p>
 <p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="forum-governance">2. Forum Governance</h2>
 <p><em>The Forum runs on bylaws, an intellectual property policy and
 elected officers, and changes to any of them move by Forum-level ballot
@@ -130,103 +133,110 @@ or election rather than by working group.</em></p>
 <h3 id="recent-developments-1">Recent Developments</h3>
 <p>The Forum has chosen a new set of officers in two rounds. A special
 election for chairs ran from 14 September to 21 September and drew 21
-ballots, with results posted on 23 September <a class="cite" href="#src-14">[14]</a>. Dimitris
+ballots, with results posted on 23 September <a class="cite" href="#src-13">[13]</a>. Dimitris
 Zacharopoulos was elected Forum chair, and three working group chairs
-were unopposed <a class="cite" href="#src-14">[14]</a>.</p>
+were unopposed <a class="cite" href="#src-13">[13]</a>.</p>
 <p>The network security chair race was tied between David Kluge and
-Aaron Poulsen <a class="cite" href="#src-14">[14]</a>. On 24 September it was reported that the two
-candidates had agreed that Aaron Poulsen would take the chair <a class="cite" href="#src-14">[14]</a>.</p>
+Aaron Poulsen <a class="cite" href="#src-13">[13]</a>. On 24 September it was reported that the two
+candidates had agreed that Aaron Poulsen would take the chair <a class="cite" href="#src-13">[13]</a>.</p>
 <p>The vice-chairs followed. Because no race was contested, the
 vice-chair ballot ran as a confirmation, from 6 October to 13 October,
-with no discussion period <a class="cite" href="#src-15">[15]</a>. Nineteen ballots were received, and the
-results were posted on 15 October <a class="cite" href="#src-15">[15]</a>.</p>
+with no discussion period <a class="cite" href="#src-14">[14]</a>. Nineteen ballots were received, and the
+results were posted on 15 October <a class="cite" href="#src-14">[14]</a>.</p>
 <p>The confirmed vice-chairs are Karolina Ruszczynska of Certum for the
 Forum, and Tobias Josefowitz of Opera for the server certificate group
-<a class="cite" href="#src-15">[15]</a>. Scott Rea of eMudhra takes S/MIME, Dean Coclin of DigiCert code
+<a class="cite" href="#src-14">[14]</a>. Scott Rea of eMudhra takes S/MIME, Dean Coclin of DigiCert code
 signing, David Kluge of Google network security, and Ben Wilson of
-Mozilla the definitions group <a class="cite" href="#src-15">[15]</a>.</p>
-<p>A corrected slate of chairs was posted the same day <a class="cite" href="#src-15">[15]</a>. Stephen
+Mozilla the definitions group <a class="cite" href="#src-14">[14]</a>.</p>
+<p>A corrected slate of chairs was posted the same day <a class="cite" href="#src-14">[14]</a>. Stephen
 Davidson of DigiCert takes the server certificate group and Rebecca
-Kelley of DigiCert the S/MIME group <a class="cite" href="#src-15">[15]</a>. Martijn Katerbarg of Sectigo
+Kelley of DigiCert the S/MIME group <a class="cite" href="#src-14">[14]</a>. Martijn Katerbarg of Sectigo
 takes code signing, Aaron Poulsen of SSL.com network security, and
-Polina Glazyrina of Sectigo the definitions group <a class="cite" href="#src-15">[15]</a>.</p>
+Polina Glazyrina of Sectigo the definitions group <a class="cite" href="#src-14">[14]</a>.</p>
 <p>One officer is changing employer before the handover. On 26 October
 Tim Callan announced that he departs Sectigo for Microsoft PKI Services
-on 1 November <a class="cite" href="#src-16">[16]</a>. He remains a Forum vice chair, because Microsoft is
+on 1 November <a class="cite" href="#src-15">[15]</a>. He remains a Forum vice chair, because Microsoft is
 also a member. Dean Coclin, replying as Forum chair, said he can serve
-until the term ends on 30 November <a class="cite" href="#src-16">[16]</a>. Martijn Katerbarg takes over
-Callan’s role at Sectigo <a class="cite" href="#src-16">[16]</a>.</p>
+until the term ends on 30 November <a class="cite" href="#src-15">[15]</a>. Martijn Katerbarg takes over
+Callan’s role at Sectigo <a class="cite" href="#src-15">[15]</a>.</p>
 <p>The minutes of the September face-to-face meeting, published on 23
 October, record a new member. Huawei’s application to join as a
-certificate consumer was approved with no objections <a class="cite" href="#src-17">[17]</a>. An unnamed
+certificate consumer was approved with no objections <a class="cite" href="#src-16">[16]</a>. An unnamed
 probationary member satisfied the attendance requirement for voting
 status, and the Forum agreed to streamline how it reviews candidates,
-with a chart and standard questions to go on its wiki <a class="cite" href="#src-17">[17]</a>. A further
+with a chart and standard questions to go on its wiki <a class="cite" href="#src-16">[16]</a>. A further
 application, from GeeRoam Information Technology as an interested party,
 was on the server certificate group’s agenda for 22 October, and no
-outcome is posted <a class="cite" href="#src-18">[18]</a> <a class="cite" href="#src-19">[19]</a>.</p>
+outcome is posted <a class="cite" href="#src-17">[17]</a> <a class="cite" href="#src-18">[18]</a>.</p>
 <p>A proposal for a new working group is also under discussion. A
 charter for a client authentication working group was discussed on the
 public list from 22 September to 24 September, with emerging consensus
-to proceed <a class="cite" href="#src-20">[20]</a>. Its scope was clarified as mutual TLS for people, not
-email <a class="cite" href="#src-20">[20]</a>. Part 4 covers the root program policy that moves client
+to proceed <a class="cite" href="#src-19">[19]</a>. Its scope was clarified as mutual TLS for people, not
+email <a class="cite" href="#src-19">[19]</a>. Part 4 covers the root program policy that moves client
 authentication out of server certificates.</p>
 <p>On 6 November Stephen Davidson posted a draft charter for a proposed
 Entity Authentication working group to the public list. Its chairs and
-scope are not yet visible in the post <a class="cite" href="#src-61">[61]</a>. No ballot has been opened on
-it, and the Forum posted no ballot from 7 to 15 November <a class="cite" href="#src-67">[67]</a>. An open
-S/MIME ballot to confirm a vice chair appears on the 4 November agenda,
-which does not match the leadership page, so that handover is not
-settled <a class="cite" href="#src-62">[62]</a>.</p>
+scope are not yet visible in the post <a class="cite" href="#src-20">[20]</a>. No ballot has been opened on
+it, and the Forum’s ballots page lists no FORUM ballot dated after 14
+November <a class="cite" href="#src-7">[7]</a>. An open S/MIME ballot to confirm a vice chair appears on
+the 4 November agenda, which does not match the leadership page, so that
+handover is not settled <a class="cite" href="#src-21">[21]</a>.</p>
 <p>The public list’s plenary minutes of 5 November, posted on 19
 November, say that some participants still have outstanding IPR
-agreement requirements <a class="cite" href="#src-73">[73]</a>. They also record a ballot on IPR status for
+agreement requirements <a class="cite" href="#src-22">[22]</a>. They also record a ballot on IPR status for
 individual values, names and surnames, and an IPR ballot on SMC020, on
-synchronization between S/MIME and TLS <a class="cite" href="#src-73">[73]</a>. A ballot to confirm Sarah
+synchronization between S/MIME and TLS <a class="cite" href="#src-22">[22]</a>. A ballot to confirm Sarah
 as vice chair is recorded there too, though it is not on the Forum’s
-ballots page <a class="cite" href="#src-73">[73]</a> <a class="cite" href="#src-78">[78]</a>. The minutes do not mention the draft charter for
+ballots page <a class="cite" href="#src-22">[22]</a> <a class="cite" href="#src-7">[7]</a>. The minutes do not mention the draft charter for
 an Entity Authentication working group of 6 November, so that draft
-stays unconfirmed <a class="cite" href="#src-73">[73]</a>.</p>
+stays unconfirmed <a class="cite" href="#src-22">[22]</a>.</p>
+<p>At the 5 November plenary, Ryan Dickson of Google Chrome proposed
+prohibiting reuse of domain validation data after a certificate is
+revoked <a class="cite" href="#src-23">[23]</a>. Stephen Davidson of DigiCert said the Validation
+Subcommittee would put that proposal on its next agenda <a class="cite" href="#src-23">[23]</a>.</p>
 <h3 id="current-state-1">Current State</h3>
-<p>All the new officers take office on 1 December 2026 <a class="cite" href="#src-15">[15]</a>. DigiCert
-will hold two chairs and one vice-chair, and Sectigo two chairs <a class="cite" href="#src-15">[15]</a>.
+<p>All the new officers take office on 1 December 2026 <a class="cite" href="#src-14">[14]</a>. DigiCert
+will hold two chairs and one vice-chair, and Sectigo two chairs <a class="cite" href="#src-14">[14]</a>.
 Google, Mozilla and Opera each hold one vice-chair seat and no chair
-<a class="cite" href="#src-15">[15]</a>. One incoming vice-chair, Scott Rea, is the eMudhra representative
+<a class="cite" href="#src-14">[14]</a>. One incoming vice-chair, Scott Rea, is the eMudhra representative
 who announced on 25 October that his company is leaving public website
-certificates, as Part 4 records <a class="cite" href="#src-21">[21]</a>.</p>
+certificates, as Part 4 records <a class="cite" href="#src-24">[24]</a>.</p>
 <p>The intellectual property policy in force is version 1.4, effective
-since 1 June 2026 <a class="cite" href="#src-22">[22]</a>. The Forum’s notice of 9 April 2026 confirms that
-FORUM-037 passed and adopted version 1.4 <a class="cite" href="#src-65">[65]</a>, and it is the newest
-Forum-level ballot to pass <a class="cite" href="#src-13">[13]</a>. The record does not show whether every
-member has returned a signed IPR Policy Agreement by the deadline. No
-Forum-level ballot is in any stage, none was posted from 7 to 15
-November <a class="cite" href="#src-67">[67]</a>, and the repository has had no commit since April <a class="cite" href="#src-13">[13]</a>
-<a class="cite" href="#src-23">[23]</a>.</p>
+since 1 June 2026 <a class="cite" href="#src-25">[25]</a>. The Forum’s notice of 9 April 2026 confirms that
+FORUM-037 passed and adopted version 1.4 <a class="cite" href="#src-26">[26]</a>, and it is the newest
+Forum-level ballot to pass <a class="cite" href="#src-7">[7]</a>. The record does not show whether every
+member has returned a signed IPR Policy Agreement by the deadline. On 29
+November no Forum-level ballot is in any stage, and none is dated after
+14 November <a class="cite" href="#src-7">[7]</a>. As of 1 November, the Forum’s repository had shown no
+commit since April <a class="cite" href="#src-27">[27]</a>.</p>
 <p>The client authentication charter had no list post from 24 September
 until the minutes of 5 November, posted on 19 November, said work on it
-continues <a class="cite" href="#src-73">[73]</a>. The Forum’s news page, checked on 22 November, has
-nothing newer than the 5 November Server Certificate minutes. It shows
-no IPR, membership, charter or election news in the window <a class="cite" href="#src-74">[74]</a>.</p>
+continues <a class="cite" href="#src-22">[22]</a>. The Forum’s news page, checked on 29 November, has
+nothing newer than an S/MIME requirements release of 20 November <a class="cite" href="#src-28">[28]</a>.
+It shows no IPR, membership, charter or election news in the window.</p>
 <p>Parts of the record are missing. The server certificate group’s
 face-to-face minutes are published, but the Forum plenary minutes from
-the same meeting and from the 8 October plenary are not <a class="cite" href="#src-24">[24]</a> <a class="cite" href="#src-17">[17]</a>. The
+the same meeting and from the 8 October plenary are not <a class="cite" href="#src-29">[29]</a> <a class="cite" href="#src-16">[16]</a>. The
 Forum’s own minutes of its 22 October teleconference had still not been
-distributed by 8 November <a class="cite" href="#src-63">[63]</a>. Huawei does not yet appear on the
-Forum’s membership page <a class="cite" href="#src-25">[25]</a>. An agenda post of 21 October lists an item
+distributed by 8 November <a class="cite" href="#src-30">[30]</a>. Huawei does not yet appear on the
+Forum’s membership page <a class="cite" href="#src-31">[31]</a>. An agenda post of 21 October lists an item
 on election status and results, but its body cannot be read, so this
-part rests on the September and October list posts <a class="cite" href="#src-26">[26]</a>.</p>
-<p>The Validation Subcommittee posted no minutes in the window. Its June
-minutes moved an EV domain-validation effective date to November 2026
-<a class="cite" href="#src-66">[66]</a>.</p>
+part rests on the September and October list posts <a class="cite" href="#src-32">[32]</a>.</p>
+<p>The Validation Subcommittee posted no minutes in the window. Its page
+printed no 2026 meeting or minutes date on 29 November <a class="cite" href="#src-33">[33]</a>, and two
+searches found none after its June minutes, which moved an EV
+domain-validation effective date to November 2026 <a class="cite" href="#src-34">[34]</a>. The domain
+validation reuse proposal is now due on its agenda, but no minutes yet
+show how it was handled <a class="cite" href="#src-23">[23]</a>.</p>
 <p>One public question has drawn no answer. On 29 September a
 participant asked what “promptly” means in the subscriber obligations of
 the Baseline Requirements, given that the same document sets hard
-deadlines elsewhere <a class="cite" href="#src-27">[27]</a>. No reply was visible by 25 October <a class="cite" href="#src-27">[27]</a>.</p>
+deadlines elsewhere <a class="cite" href="#src-35">[35]</a>. No reply was visible by 25 October <a class="cite" href="#src-35">[35]</a>.</p>
 <h3 id="unresolved-conflicts-1">Unresolved Conflicts</h3>
 <p>The notices for recent ballots disagree on which policy version
 governs them. The review notice for CSC-034 cites version 1.3 of the
 intellectual property policy, while the notices for SMC020 and NS-010
-cite version 1.4 <a class="cite" href="#src-28">[28]</a> <a class="cite" href="#src-22">[22]</a>. Version 1.4 has been in force since 1 June.
+cite version 1.4 <a class="cite" href="#src-36">[36]</a> <a class="cite" href="#src-25">[25]</a>. Version 1.4 has been in force since 1 June.
 A corrected notice or a statement from the chairs would settle it.</p>
 <p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="referenced-standards">3. Referenced Standards</h2>
 <p><em>The guidelines cite IETF standards by number, so a draft becoming
@@ -238,136 +248,148 @@ RFC numbers. The composite signature draft defines how ML-DSA is paired
 with a conventional signature in one X.509 certificate, and the S/MIME
 group’s composite ballot depends on it, as Part 3 records. It had been
 blocked awaiting final approval since 19 October, and the datatracker
-history records its publication as RFC 10073 on 6 November <a class="cite" href="#src-29">[29]</a>. The RFC
-Editor index shows November 2026 with no day given <a class="cite" href="#src-68">[68]</a>. Its companion
-for signed messages became RFC 10082 on 7 November <a class="cite" href="#src-64">[64]</a>.</p>
+history records its publication as RFC 10073 on 6 November <a class="cite" href="#src-37">[37]</a>. The RFC
+Editor page shows November 2026 with no day given <a class="cite" href="#src-38">[38]</a>. Its companion
+for signed messages became RFC 10082 on 7 November <a class="cite" href="#src-39">[39]</a>.</p>
 <p>Its companion for key encapsulation moved on 28 October. The status
 of the composite key encapsulation draft, at revision 23, changed to
 awaiting editor assignment, after IANA acknowledged its registrations on
-21 October <a class="cite" href="#src-30">[30]</a>. The companion drafts for signed messages also sit in
-the queue, and a draft on signed-data security is in last call to 10
-November <a class="cite" href="#src-31">[31]</a>.</p>
+21 October <a class="cite" href="#src-40">[40]</a>. The companion drafts for signed messages also sit in
+the queue, and a draft on signed-data security was in last call until 10
+November <a class="cite" href="#src-41">[41]</a>.</p>
 <p>The TLS working group’s two drafts that put ML-KEM and ML-DSA
 directly into the protocol have waited for an editor since 12 October,
-after a hold whose reason the record does not give <a class="cite" href="#src-32">[32]</a> <a class="cite" href="#src-33">[33]</a>. The TLS
+after a hold whose reason the record does not give <a class="cite" href="#src-42">[42]</a> <a class="cite" href="#src-43">[43]</a>. The TLS
 group adopted a composite draft of its own on 23 October, which brings
-composite ML-DSA signatures into the handshake <a class="cite" href="#src-34">[34]</a>. New individual TLS
-drafts this week cover a post-quantum strict transport policy, an
+composite ML-DSA signatures into the handshake <a class="cite" href="#src-44">[44]</a>. Recent individual
+TLS drafts cover a post-quantum strict transport policy, an
 authenticated key exchange with pre-shared keys and an extendable-output
-key schedule <a class="cite" href="#src-34">[34]</a>.</p>
+key schedule <a class="cite" href="#src-44">[44]</a>.</p>
 <p>The certificate request attestation draft moved back on 5 November.
 Revision 33 was uploaded on 2 November and changed to “Revised I-D
 Needed” the same day, after discuss positions from 2 to 4 November
-<a class="cite" href="#src-35">[35]</a>.</p>
-<p>New LAMPS work arrived in the week. Drafts for FrodoKEM certificates
-and for FrodoKEM in signed messages appeared on 29 and 30 October, along
-with composite variants from individual authors <a class="cite" href="#src-31">[31]</a>. Revisions of the
-certificate discovery and one-signature drafts also appeared, and a
-draft updating the timestamp protocol drew a call for adoption <a class="cite" href="#src-31">[31]</a>.</p>
+<a class="cite" href="#src-45">[45]</a>.</p>
+<p>New LAMPS work arrived in late October. Drafts for FrodoKEM
+certificates and for FrodoKEM in signed messages appeared on 29 and 30
+October, along with composite variants from individual authors <a class="cite" href="#src-41">[41]</a>.
+Revisions of the certificate discovery and one-signature drafts also
+appeared, and a draft updating the timestamp protocol drew a call for
+adoption <a class="cite" href="#src-41">[41]</a>.</p>
 <p>The ACME draft on account-bound domain labels went backward in
 October. Its area director began evaluation on 11 October and asked for
-a revised draft on 14 October <a class="cite" href="#src-36">[36]</a>. That was the position on 25 October,
-and the draft was not re-read this week <a class="cite" href="#src-36">[36]</a>.</p>
+a revised draft on 14 October <a class="cite" href="#src-46">[46]</a>. That was the position on 25 October,
+and the draft was not re-read for this update <a class="cite" href="#src-46">[46]</a>.</p>
 <p>The Merkle Tree Certificates draft, the basis of the separate
 post-quantum trust path Chrome and Apple are designing, reached revision
-08 on 1 November <a class="cite" href="#src-37">[37]</a>. Chrome requires new cosigner requests in its
+08 on 1 November <a class="cite" href="#src-47">[47]</a>. Chrome requires new cosigner requests in its
 testing program to follow revision 07, and its draft program text of 28
-October aligns with that revision <a class="cite" href="#src-38">[38]</a> <a class="cite" href="#src-39">[39]</a>.</p>
+October aligns with that revision <a class="cite" href="#src-48">[48]</a> <a class="cite" href="#src-49">[49]</a>.</p>
 <h3 id="current-state-2">Current State</h3>
 <p>The two newest LAMPS RFCs, 10073 and 10082, were published in
-November 2026, after RFC 10031 <a class="cite" href="#src-29">[29]</a> <a class="cite" href="#src-64">[64]</a>. The newest TLS item is RFC
-10024 on hybrid key agreement, from August <a class="cite" href="#src-34">[34]</a>. RFC 5280, the core
+November 2026, after RFC 10031 <a class="cite" href="#src-37">[37]</a> <a class="cite" href="#src-39">[39]</a>, and the newest TLS item is RFC
+10024 on hybrid key agreement, from August <a class="cite" href="#src-44">[44]</a>. RFC 5280, the core
 certificate profile, has had no erratum reported in 2026, and its newest
-is from September 2025 <a class="cite" href="#src-40">[40]</a>. The CAA standards remain RFCs 8657, 8659
-and 9495, as of the last check on 4 October <a class="cite" href="#src-41">[41]</a>.</p>
-<p>On 22 November the RFC Editor page still listed RFC 10073 as a
+erratum is from September 2025 <a class="cite" href="#src-50">[50]</a>. RFC 10007, a Proposed Standard
+published in June 2026, updates RFC 5280 on how key usage values are
+processed during certificate revocation list validation <a class="cite" href="#src-51">[51]</a>. It is not
+window news. The CAA standards remain RFCs 8657, 8659 and 9495, as of
+the last check on 4 October <a class="cite" href="#src-52">[52]</a>.</p>
+<p>On 29 November the RFC Editor page still listed RFC 10073 as a
 Proposed Standard, with publication in November 2026 and no day shown
-<a class="cite" href="#src-77">[77]</a>. No ML-DSA ballot appears on the Forum’s ballots page as of 22
-November <a class="cite" href="#src-78">[78]</a>.</p>
+<a class="cite" href="#src-38">[38]</a>. The Internet-Draft draft-jenkins-cnsa2-pkix-profile is not an RFC.
+Its revision 07, dated 3 November, is in Stream Hold at the RFC Editor,
+last updated 18 November, and it would obsolete RFC 8603 <a class="cite" href="#src-53">[53]</a>. The
+record does not show whether the Baseline Requirements cite it.</p>
+<p>No ML-DSA ballot appears on the Forum’s ballots page in any stage.
+The page was checked on 22 November and again on 29 November, so the
+absence is recorded as genuine <a class="cite" href="#src-7">[7]</a>.</p>
 <p>Authorities still cite these standards loosely. In a bug on list
 expiry, Let’s Encrypt cited RFC 5280 to argue that a next-update field
-is a point in time, not a validity period <a class="cite" href="#src-42">[42]</a>. eMudhra found that its
+is a point in time, not a validity period <a class="cite" href="#src-54">[54]</a>. eMudhra found that its
 practice statement cited RFC 6844 instead of RFC 8659 for handling CAA
-records <a class="cite" href="#src-43">[43]</a>. The RFC texts themselves are unchanged.</p>
-<p>The newest change to a standard the guidelines cite came before
-September. RFC 9919 defines a lightweight status protocol profile for
-high-volume environments and was published in July 2026 <a class="cite" href="#src-44">[44]</a>. The ACME
+records <a class="cite" href="#src-55">[55]</a>. The bugs themselves have not changed the text of any
+RFC.</p>
+<p>RFC 9919 defines a lightweight status protocol profile for
+high-volume environments and was published in July 2026 <a class="cite" href="#src-56">[56]</a>. The ACME
 persistent DNS draft has stayed at revision 02 since 20 September, as of
-25 October <a class="cite" href="#src-45">[45]</a>.</p>
+25 October <a class="cite" href="#src-57">[57]</a>.</p>
 <p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="audit-regimes">4. Audit Regimes</h2>
 <p><em>A certificate authority proves compliance through an annual audit
 against WebTrust or ETSI criteria, and the root programs read those
 audits before granting or keeping trust.</em></p>
 <h3 id="recent-developments-3">Recent Developments</h3>
 <p>Two clusters of audit-related compliance bugs opened in mid-October,
-and the D-Trust pair moved again in the window. On 15 October D-Trust
-opened two bugs for findings in its 2026 ETSI audit, one on
-vulnerability management and one on the documentation of backup recovery
-tests <a class="cite" href="#src-46">[46]</a>. On 30 October it posted a full report on the first <a class="cite" href="#src-47">[47]</a>.</p>
+and the D-Trust pair closed in the window. On 15 October D-Trust opened
+two bugs for findings in its 2026 ETSI audit, one on vulnerability
+management and one on the documentation of backup recovery tests <a class="cite" href="#src-58">[58]</a>.
+On 30 October it posted a full report on the first <a class="cite" href="#src-59">[59]</a>.</p>
 <p>The report says the auditors found critical vulnerabilities not
 addressed within the required 48 hours. It traces the fault to a
 ticketing workflow not updated after a new scanning tool arrived, and to
 a security coordinator who left on 30 June without full reassignment
-<a class="cite" href="#src-47">[47]</a>. The non-compliance window ran from 30 June to 23 October, and one
-action on the process is due 2 November <a class="cite" href="#src-47">[47]</a>.</p>
+<a class="cite" href="#src-59">[59]</a>. The non-compliance window ran from 30 June to 23 October, and one
+action on the process was due 2 November <a class="cite" href="#src-59">[59]</a>.</p>
 <p>On 4 November D-Trust posted its full report on the second finding.
 The report says D-Trust could not show backup and recovery testing at
-the required intervals in its 2026 audit <a class="cite" href="#src-48">[48]</a>. It adds that this does
-not by itself mean the testing did not happen <a class="cite" href="#src-48">[48]</a>.</p>
-<p>Both D-Trust bugs moved again in the window. On 9 November D-Trust
-said it had sent a shared vulnerability procedure to its audit body for
-approval and promised a further update by 16 November <a class="cite" href="#src-69">[69]</a>. On 10
-November D-Trust reported that its revision of the backup and recovery
-policy was still ongoing, with the 31 December due date unchanged <a class="cite" href="#src-70">[70]</a>.
-Both bugs changed again later, with 2082644 last changed on 18 November
-and 2082645 on 17 November <a class="cite" href="#src-79">[79]</a> <a class="cite" href="#src-80">[80]</a>.</p>
+the required intervals in its 2026 audit <a class="cite" href="#src-60">[60]</a>. It adds that this does
+not by itself mean the testing did not happen <a class="cite" href="#src-60">[60]</a>.</p>
+<p>Both D-Trust bugs closed as fixed in the window. Bug 2082644, on
+vulnerability management, closed on 25 November <a class="cite" href="#src-61">[61]</a>, and bug 2082645,
+on backup recovery testing, closed on 24 November <a class="cite" href="#src-62">[62]</a>. Before closing,
+on 9 November D-Trust said it had sent a shared vulnerability procedure
+to its audit body for approval <a class="cite" href="#src-63">[63]</a>. On 10 November it reported that its
+revision of the backup and recovery policy was still ongoing <a class="cite" href="#src-64">[64]</a>.</p>
 <p>On 16 October one member of the public filed four bugs about late
-audit statements <a class="cite" href="#src-49">[49]</a>. Each says an authority delivered its statement
+audit statements <a class="cite" href="#src-65">[65]</a>. Each says an authority delivered its statement
 between 108 and 144 days after the period ended, without the required
-explanation <a class="cite" href="#src-49">[49]</a>.</p>
+explanation <a class="cite" href="#src-65">[65]</a>.</p>
 <p>The authorities named are ITI Brazil, MULTICERT, Consorci AOC and
-Entrust <a class="cite" href="#src-49">[49]</a>. CCADB staff asked Mozilla to review MULTICERT’s records on
+Entrust <a class="cite" href="#src-65">[65]</a>. CCADB staff asked Mozilla to review MULTICERT’s records on
 21 October. On 3 November three of the four were reassigned to CCADB
-incident reporting, and those three bugs were last changed that day <a class="cite" href="#src-50">[50]</a>
-<a class="cite" href="#src-82">[82]</a>. The MULTICERT bug was last changed on 22 November, and its
+incident reporting, and those three bugs were last changed that day
+<a class="cite" href="#src-66">[66]</a>. The MULTICERT bug was last changed on 22 November, and its
 standard audit statement is shown as 108 days after the period ended,
-with no explanatory letter <a class="cite" href="#src-81">[81]</a>. Part 4 covers them with the rest of the
+with no explanatory letter <a class="cite" href="#src-67">[67]</a>. Part 4 covers them with the rest of the
 incident record.</p>
 <p>Chunghwa Telecom’s bug 2067968, on delayed audit seals, was resolved
-on 9 November <a class="cite" href="#src-71">[71]</a>. Bug 2092715, on NetLock’s late 2026 audit
-statements, was last changed on 13 November <a class="cite" href="#src-71">[71]</a>. Bug 2090128, on
+on 9 November <a class="cite" href="#src-68">[68]</a>. Bug 2092715, on NetLock’s late 2026 audit
+statements, was last changed on 13 November <a class="cite" href="#src-68">[68]</a>. Bug 2090128, on
 missing intermediates in eMudhra’s audit reports, was last changed on 9
-November <a class="cite" href="#src-71">[71]</a>. Bug 2085782, on PKIoverheid’s delayed reporting, was last
-changed on 9 November <a class="cite" href="#src-71">[71]</a>. D-Trust’s bug 2011430, on delayed
-attestation letters, was resolved on 12 November <a class="cite" href="#src-71">[71]</a>.</p>
+November <a class="cite" href="#src-68">[68]</a>. Bug 2085782, on PKIoverheid’s delayed reporting, was last
+changed on 9 November <a class="cite" href="#src-68">[68]</a>. D-Trust’s bug 2011430, on delayed
+attestation letters, was resolved on 12 November <a class="cite" href="#src-68">[68]</a>.</p>
 <p>The Baseline Requirements set the yardstick. Audit reports must be
-public no later than three months after the audit period ends <a class="cite" href="#src-51">[51]</a>.</p>
+public no later than three months after the audit period ends <a class="cite" href="#src-69">[69]</a>.</p>
 <h3 id="current-state-3">Current State</h3>
 <p>The audit standards themselves did not change. ETSI EN 319 411-1
-remains at version 1.5.1 from April 2025, with no newer edition <a class="cite" href="#src-52">[52]</a>.
-Its delivery folder, checked on 22 November, has no entry dated 7
-November or later <a class="cite" href="#src-83">[83]</a>. EN 319 401 remains at version 3.2.1 from January
-2026, and EN 319 411-2 at version 2.6.1 from June 2025 <a class="cite" href="#src-53">[53]</a> <a class="cite" href="#src-54">[54]</a>.</p>
-<p>On the WebTrust side, the criteria page lists version 2.2.2 as the
-base criteria for certificate authorities <a class="cite" href="#src-55">[55]</a>. A check on 15 November
-found no new version of the principles and criteria, and a second query
-found none <a class="cite" href="#src-55">[55]</a>. Two checks on 22 November also found no 2026 revision
-<a class="cite" href="#src-84">[84]</a>. The European conformity assessment bodies’ council held its annual
-meeting in Tallinn on 17 September <a class="cite" href="#src-57">[57]</a>. Its news page, checked on 15
-November, shows nothing newer than a conference call on 15 October
-<a class="cite" href="#src-72">[72]</a>.</p>
-<p>Of the audit bugs above, only Chunghwa’s 2067968 and D-Trust’s
-2011430 are resolved <a class="cite" href="#src-71">[71]</a>.</p>
+remains at version 1.5.1 from April 2025, with no newer edition <a class="cite" href="#src-70">[70]</a>.
+Its delivery folder, checked on 29 November, has no entry dated 22
+November or later, and a search for a 2026 version found none <a class="cite" href="#src-70">[70]</a>. EN
+319 401 remains at version 3.2.1 from January 2026, and EN 319 411-2 at
+version 2.6.1 from June 2025 <a class="cite" href="#src-71">[71]</a> <a class="cite" href="#src-72">[72]</a>.</p>
+<p>The version number of the WebTrust Principles and Criteria is still
+unsettled. Repeated checks, most recently on 29 November, found no 2026
+revision <a class="cite" href="#src-73">[73]</a>. The European conformity assessment bodies’ council held
+its annual meeting in Tallinn on 17 September <a class="cite" href="#src-74">[74]</a>. Its news page,
+checked on 29 November, lists nothing newer than a conference call on 15
+October <a class="cite" href="#src-74">[74]</a>.</p>
+<p>Of the audit bugs above, four are now resolved: Chunghwa’s 2067968
+and D-Trust’s 2011430 <a class="cite" href="#src-68">[68]</a>, and the two D-Trust ETSI-finding bugs,
+2082644 and 2082645 <a class="cite" href="#src-61">[61]</a> <a class="cite" href="#src-62">[62]</a>.</p>
 <h3 id="unresolved-conflicts-2">Unresolved Conflicts</h3>
 <p>Two accounts disagree on the current WebTrust network security
 criteria. One says version 2.0.5 was released on 31 October 2025,
 effective for periods from 1 November 2025 and based on the Forum’s
-requirements version 2.0.5 <a class="cite" href="#src-58">[58]</a>. Later reads found version 1.7 still
-listed as current <a class="cite" href="#src-56">[56]</a>, effective for periods from April 2024 <a class="cite" href="#src-59">[59]</a>. The
-criteria page itself refused a direct read again this week. A successful
-read of that page would settle it.</p>
+requirements version 2.0.5 <a class="cite" href="#src-75">[75]</a>. Later reads found version 1.7 still
+listed as current <a class="cite" href="#src-76">[76]</a>, effective for periods from April 2024 <a class="cite" href="#src-77">[77]</a>. The
+criteria page itself has refused a direct read on recent checks. A
+successful read of that page would settle it.</p>
+<p>The version of the WebTrust Principles and Criteria is also
+unsettled. The CPA Canada listing shows version 2.2.1 <a class="cite" href="#src-73">[73]</a>, while
+another citation gives 2.2.2. A direct read of the CPA Canada listing
+would settle it.</p>
 <p>The WebTrust applicability matrix, updated on 1 August 2026, lists
-TLS baseline versions 2.2.5 and 2.10 <a class="cite" href="#src-60">[60]</a>. Read as Forum version
+TLS baseline versions 2.2.5 and 2.10 <a class="cite" href="#src-78">[78]</a>. Read as Forum version
 numbers, neither matches the published sequence. It is not clear from
 the record whether they are the Forum’s numbers or WebTrust’s own. A
 direct read of the matrix would settle it.</p>
@@ -399,340 +421,321 @@ as of 2026-10-29</li>
 href="https://bugzilla.mozilla.org/rest/bug/2086949/comment"
 class="uri">https://bugzilla.mozilla.org/rest/bug/2086949/comment</a> -
 as of 2026-10-29</li>
-<li id="src-7">Ballot NS-010 v2 notice of review period - netsec list - <a
+<li id="src-7">All CA/Browser Forum Ballots - CA/Browser Forum - <a
+href="https://cabforum.org/ballots/"
+class="uri">https://cabforum.org/ballots/</a> - as of 2026-11-29</li>
+<li id="src-8">Network Security Working Group ballots - CA/Browser Forum - <a
+href="https://cabforum.org/working-groups/netsec/ballots/"
+class="uri">https://cabforum.org/working-groups/netsec/ballots/</a> - as
+of 2026-11-29</li>
+<li id="src-9">Ballot NS-010 v2 notice of review period - netsec list - <a
 href="https://groups.google.com/a/groups.cabforum.org/g/netsec/c/uRbBKE47e_g"
 class="uri">https://groups.google.com/a/groups.cabforum.org/g/netsec/c/uRbBKE47e_g</a>
 - as of 2026-11-01</li>
-<li id="src-8">Network security working group list - CA/Browser Forum - <a
+<li id="src-10">Network security working group list - CA/Browser Forum - <a
 href="https://groups.google.com/a/groups.cabforum.org/g/netsec"
 class="uri">https://groups.google.com/a/groups.cabforum.org/g/netsec</a>
 - as of 2026-11-01</li>
-<li id="src-9">Pull requests, cabforum/netsec - GitHub - <a
-href="https://github.com/cabforum/netsec/pulls?q=is%3Apr+sort%3Aupdated-desc"
-class="uri">https://github.com/cabforum/netsec/pulls?q=is%3Apr+sort%3Aupdated-desc</a>
-- as of 2026-11-01</li>
-<li id="src-10">Network Security Working Group - CA/Browser Forum - <a
-href="https://cabforum.org/working-groups/netsec/"
-class="uri">https://cabforum.org/working-groups/netsec/</a> - as of
-2026-11-01</li>
-<li id="src-11">Ballot NS-009 threads - netsec list - <a
+<li id="src-11">Commit 17e2b624, cabforum/netsec - GitHub - <a
+href="https://github.com/cabforum/netsec/commit/17e2b624edf5702981f463909f58e5dd8d13368e"
+class="uri">https://github.com/cabforum/netsec/commit/17e2b624edf5702981f463909f58e5dd8d13368e</a>
+- as of 2026-11-22</li>
+<li id="src-12">Ballot NS-009 threads - netsec list - <a
 href="https://groups.google.com/a/groups.cabforum.org/g/netsec/search?q=NS-009"
 class="uri">https://groups.google.com/a/groups.cabforum.org/g/netsec/search?q=NS-009</a>
 - as of 2026-10-25</li>
-<li id="src-12">Network Security Working Group ballots - CA/Browser Forum - <a
-href="https://cabforum.org/working-groups/netsec/ballots/"
-class="uri">https://cabforum.org/working-groups/netsec/ballots/</a> - as
-of 2026-11-01</li>
-<li id="src-13">All CA/Browser Forum Ballots - CA/Browser Forum - <a
-href="https://cabforum.org/ballots/"
-class="uri">https://cabforum.org/ballots/</a> - as of 2026-11-01</li>
-<li id="src-14">Special election results - CA/Browser Forum public list - <a
+<li id="src-13">Special election results - CA/Browser Forum public list - <a
 href="https://groups.google.com/a/groups.cabforum.org/g/public/c/M_iG_HzoPXs"
 class="uri">https://groups.google.com/a/groups.cabforum.org/g/public/c/M_iG_HzoPXs</a>
 - as of 2026-09-24</li>
-<li id="src-15">Vice-chair confirmation ballot results and corrected chair slate -
+<li id="src-14">Vice-chair confirmation ballot results and corrected chair slate -
 CA/Browser Forum public list - <a
 href="https://groups.google.com/a/groups.cabforum.org/g/public/c/2ObYpN5OY6k"
 class="uri">https://groups.google.com/a/groups.cabforum.org/g/public/c/2ObYpN5OY6k</a>
 - as of 2026-10-15</li>
-<li id="src-16">Tim Callan moving from Sectigo to Microsoft PKI Services -
+<li id="src-15">Tim Callan moving from Sectigo to Microsoft PKI Services -
 CA/Browser Forum public list - <a
 href="https://groups.google.com/a/groups.cabforum.org/g/public/c/oHUjzMvuOVM"
 class="uri">https://groups.google.com/a/groups.cabforum.org/g/public/c/oHUjzMvuOVM</a>
 - as of 2026-10-26</li>
-<li id="src-17">Minutes of the F2F 68 meeting in Vienna, Server Certificate Working
+<li id="src-16">Minutes of the F2F 68 meeting in Vienna, Server Certificate Working
 Group, 23 September 2026 - CA/Browser Forum - <a
 href="https://cabforum.org/2026/09/23/minutes-of-the-f2f-68-meeting-in-vienna-austria-scwg-september-23-2026/"
 class="uri">https://cabforum.org/2026/09/23/minutes-of-the-f2f-68-meeting-in-vienna-austria-scwg-september-23-2026/</a>
 - as of 2026-10-25</li>
-<li id="src-18">Draft agenda, Server Certificate Working Group teleconference of 22
+<li id="src-17">Draft agenda, Server Certificate Working Group teleconference of 22
 October 2026 - servercert-wg list - <a
 href="https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/1h3qWT99Rt8"
 class="uri">https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/1h3qWT99Rt8</a>
 - as of 2026-10-25</li>
-<li id="src-19">GeeRoam search - servercert-wg list - <a
+<li id="src-18">GeeRoam search - servercert-wg list - <a
 href="https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/search?q=GeeRoam"
 class="uri">https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/search?q=GeeRoam</a>
 - as of 2026-11-01</li>
-<li id="src-20">clientAuth Working Group charter discussion - CA/Browser Forum
+<li id="src-19">clientAuth Working Group charter discussion - CA/Browser Forum
 public list - <a
 href="https://groups.google.com/a/groups.cabforum.org/g/public/c/m6yFd9cyUes"
 class="uri">https://groups.google.com/a/groups.cabforum.org/g/public/c/m6yFd9cyUes</a>
 - as of 2026-10-25</li>
-<li id="src-21">eMudhra compromised intermediate CA private keys - mozilla
-dev-security-policy - <a
-href="https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/0R3XLJL6FuE"
-class="uri">https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/0R3XLJL6FuE</a>
-- as of 2026-10-25</li>
-<li id="src-22">IPR Policy - CA/Browser Forum - <a
-href="https://cabforum.org/about/ipr-policy/"
-class="uri">https://cabforum.org/about/ipr-policy/</a> - as of
-2026-09-27</li>
-<li id="src-23">Commits, cabforum/forum - GitHub - <a
-href="https://github.com/cabforum/forum/commits/main"
-class="uri">https://github.com/cabforum/forum/commits/main</a> - as of
-2026-11-01</li>
-<li id="src-24">Forum minutes - CA/Browser Forum - <a
-href="https://cabforum.org/about/forum-minutes/"
-class="uri">https://cabforum.org/about/forum-minutes/</a> - as of
-2026-11-01</li>
-<li id="src-25">Members - CA/Browser Forum - <a
-href="https://cabforum.org/about/membership/members/"
-class="uri">https://cabforum.org/about/membership/members/</a> - as of
-2026-11-01</li>
-<li id="src-26">Election status search - CA/Browser Forum public list - <a
-href="https://groups.google.com/a/groups.cabforum.org/g/public/search?q=election%20OR%20nominations%20OR%20chair"
-class="uri">https://groups.google.com/a/groups.cabforum.org/g/public/search?q=election%20OR%20nominations%20OR%20chair</a>
-- as of 2026-11-01</li>
-<li id="src-27">Question on the meaning of promptly in subscriber obligations -
-CA/Browser Forum public list - <a
-href="https://groups.google.com/a/groups.cabforum.org/g/public/c/HSNsVmj4X_k"
-class="uri">https://groups.google.com/a/groups.cabforum.org/g/public/c/HSNsVmj4X_k</a>
-- as of 2026-10-25</li>
-<li id="src-28">Notice of IPR review period, CSC-034 - cscwg-public list - <a
-href="https://groups.google.com/a/groups.cabforum.org/g/cscwg-public/c/VfzL8AxLjuE"
-class="uri">https://groups.google.com/a/groups.cabforum.org/g/cscwg-public/c/VfzL8AxLjuE</a>
-- as of 2026-10-27</li>
-<li id="src-29">draft-ietf-lamps-pq-composite-sigs, history - IETF Datatracker - <a
-href="https://datatracker.ietf.org/doc/draft-ietf-lamps-pq-composite-sigs/history/"
-class="uri">https://datatracker.ietf.org/doc/draft-ietf-lamps-pq-composite-sigs/history/</a>
-- as of 2026-11-01</li>
-<li id="src-30">draft-ietf-lamps-pq-composite-kem, history - IETF Datatracker - <a
-href="https://datatracker.ietf.org/doc/draft-ietf-lamps-pq-composite-kem/history/"
-class="uri">https://datatracker.ietf.org/doc/draft-ietf-lamps-pq-composite-kem/history/</a>
-- as of 2026-11-01</li>
-<li id="src-31">LAMPS working group documents - IETF Datatracker - <a
-href="https://datatracker.ietf.org/wg/lamps/documents/"
-class="uri">https://datatracker.ietf.org/wg/lamps/documents/</a> - as of
-2026-11-01</li>
-<li id="src-32">draft-ietf-tls-mlkem, history - IETF Datatracker - <a
-href="https://datatracker.ietf.org/doc/draft-ietf-tls-mlkem/history/"
-class="uri">https://datatracker.ietf.org/doc/draft-ietf-tls-mlkem/history/</a>
-- as of 2026-11-01</li>
-<li id="src-33">draft-ietf-tls-mldsa, history - IETF Datatracker - <a
-href="https://datatracker.ietf.org/doc/draft-ietf-tls-mldsa/history/"
-class="uri">https://datatracker.ietf.org/doc/draft-ietf-tls-mldsa/history/</a>
-- as of 2026-10-25</li>
-<li id="src-34">TLS working group documents - IETF Datatracker - <a
-href="https://datatracker.ietf.org/wg/tls/documents/"
-class="uri">https://datatracker.ietf.org/wg/tls/documents/</a> - as of
-2026-11-01</li>
-<li id="src-35">draft-ietf-lamps-csr-attestation, history - IETF Datatracker - <a
-href="https://datatracker.ietf.org/doc/draft-ietf-lamps-csr-attestation/history/"
-class="uri">https://datatracker.ietf.org/doc/draft-ietf-lamps-csr-attestation/history/</a>
-- as of 2026-11-01</li>
-<li id="src-36">draft-ietf-acme-dns-account-label, history - IETF Datatracker - <a
-href="https://datatracker.ietf.org/doc/draft-ietf-acme-dns-account-label/history/"
-class="uri">https://datatracker.ietf.org/doc/draft-ietf-acme-dns-account-label/history/</a>
-- as of 2026-10-25</li>
-<li id="src-37">draft-ietf-plants-merkle-tree-certs, history - IETF Datatracker - <a
-href="https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/history/"
-class="uri">https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/history/</a>
-- as of 2026-11-01</li>
-<li id="src-38">Chrome Root Program commit 5f8d529, quantum-resistant root program
-testing FAQ - GitHub - <a
-href="https://api.github.com/repos/GoogleChrome/chromerootprogram/commits/5f8d529"
-class="uri">https://api.github.com/repos/GoogleChrome/chromerootprogram/commits/5f8d529</a>
-- as of 2026-10-16</li>
-<li id="src-39">Chrome Quantum-resistant Root Program draft policy - Google Chrome -
-<a
-href="https://raw.githubusercontent.com/GoogleChrome/chromerootprogram/main/content/cqrp/draft-policy.md"
-class="uri">https://raw.githubusercontent.com/GoogleChrome/chromerootprogram/main/content/cqrp/draft-policy.md</a>
-- as of 2026-10-28</li>
-<li id="src-40">RFC 5280 errata search - RFC Editor - <a
-href="https://errata.rfc-editor.org/search/?rfc_number=5280"
-class="uri">https://errata.rfc-editor.org/search/?rfc_number=5280</a> -
-as of 2026-11-01</li>
-<li id="src-41">CAA documents search - IETF Datatracker - <a
-href="https://datatracker.ietf.org/doc/search?name=caa&amp;sort=&amp;rfcs=on&amp;activedrafts=on"
-class="uri">https://datatracker.ietf.org/doc/search?name=caa&amp;sort=&amp;rfcs=on&amp;activedrafts=on</a>
-- as of 2026-10-04</li>
-<li id="src-42">Bugs 2085436, 2086743, 2085712, 2085962, 2086471, 2086575 and
-2087542, comments - Mozilla Bugzilla - <a
-href="https://bugzilla.mozilla.org/rest/bug?id=2085436,2086743,2085712,2085962,2086471,2086575,2087542&amp;include_fields=id,summary,comments"
-class="uri">https://bugzilla.mozilla.org/rest/bug?id=2085436,2086743,2085712,2085962,2086471,2086575,2087542&amp;include_fields=id,summary,comments</a>
-- as of 2026-10-30</li>
-<li id="src-43">Bugs 2082782, 2082872 and 2080742, comments - Mozilla Bugzilla - <a
-href="https://bugzilla.mozilla.org/rest/bug?id=2082782,2082872,2080742&amp;include_fields=id,summary,comments"
-class="uri">https://bugzilla.mozilla.org/rest/bug?id=2082782,2082872,2080742&amp;include_fields=id,summary,comments</a>
-- as of 2026-10-30</li>
-<li id="src-44">RFC 9919, The Lightweight Online Certificate Status Protocol (OCSP)
-Profile for High-Volume Environments - IETF Datatracker - <a
-href="https://datatracker.ietf.org/doc/rfc9919/"
-class="uri">https://datatracker.ietf.org/doc/rfc9919/</a> - as of
-2026-07-01</li>
-<li id="src-45">ACME working group documents - IETF Datatracker - <a
-href="https://datatracker.ietf.org/wg/acme/documents/"
-class="uri">https://datatracker.ietf.org/wg/acme/documents/</a> - as of
-2026-10-25</li>
-<li id="src-46">CA Certificate Compliance bugs opened from 3 October 2026 - Mozilla
-Bugzilla - <a
-href="https://bugzilla.mozilla.org/rest/bug?product=CA%20Program&amp;component=CA%20Certificate%20Compliance&amp;creation_time=2026-10-03&amp;include_fields=id,summary,creation_time,status,whiteboard"
-class="uri">https://bugzilla.mozilla.org/rest/bug?product=CA%20Program&amp;component=CA%20Certificate%20Compliance&amp;creation_time=2026-10-03&amp;include_fields=id,summary,creation_time,status,whiteboard</a>
-- as of 2026-10-15</li>
-<li id="src-47">Bug 2082644, D-Trust ETSI audit finding on vulnerability management,
-comments - Mozilla Bugzilla - <a
-href="https://bugzilla.mozilla.org/rest/bug/2082644/comment"
-class="uri">https://bugzilla.mozilla.org/rest/bug/2082644/comment</a> -
-as of 2026-10-30</li>
-<li id="src-48">Bug 2082645, D-Trust ETSI audit finding on backup recovery testing,
-comments - Mozilla Bugzilla - <a
-href="https://bugzilla.mozilla.org/rest/bug/2082645/comment"
-class="uri">https://bugzilla.mozilla.org/rest/bug/2082645/comment</a> -
-as of 2026-10-30</li>
-<li id="src-49">CA Certificate Compliance bugs opened from 14 October 2026 - Mozilla
-Bugzilla - <a
-href="https://bugzilla.mozilla.org/rest/bug?product=CA%20Program&amp;component=CA%20Certificate%20Compliance&amp;creation_time=2026-10-14&amp;include_fields=id,summary,creation_time,status"
-class="uri">https://bugzilla.mozilla.org/rest/bug?product=CA%20Program&amp;component=CA%20Certificate%20Compliance&amp;creation_time=2026-10-14&amp;include_fields=id,summary,creation_time,status</a>
-- as of 2026-10-18</li>
-<li id="src-50">Bugs 2083075 to 2083078, 2082644 and 2082645, status - Mozilla
-Bugzilla - <a
-href="https://bugzilla.mozilla.org/rest/bug?id=2083075,2083076,2083077,2083078,2082644,2082645&amp;include_fields=id,summary,status,resolution,whiteboard,creation_time,last_change_time,assigned_to,comment_count"
-class="uri">https://bugzilla.mozilla.org/rest/bug?id=2083075,2083076,2083077,2083078,2082644,2082645&amp;include_fields=id,summary,status,resolution,whiteboard,creation_time,last_change_time,assigned_to,comment_count</a>
-- as of 2026-11-01</li>
-<li id="src-51">cabforum/servercert repository, BR.md - CA/Browser Forum - <a
-href="https://github.com/cabforum/servercert/blob/main/docs/BR.md"
-class="uri">https://github.com/cabforum/servercert/blob/main/docs/BR.md</a>
-- as of 2026-08-06</li>
-<li id="src-52">ETSI EN 319 411-1 delivery folder - ETSI - <a
-href="https://www.etsi.org/deliver/etsi_en/319400_319499/31941101/"
-class="uri">https://www.etsi.org/deliver/etsi_en/319400_319499/31941101/</a>
-- as of 2026-11-01</li>
-<li id="src-53">ETSI EN 319 401 delivery folder - ETSI - <a
-href="https://www.etsi.org/deliver/etsi_en/319400_319499/319401/"
-class="uri">https://www.etsi.org/deliver/etsi_en/319400_319499/319401/</a>
-- as of 2026-11-01</li>
-<li id="src-54">ETSI EN 319 411-2 delivery folder - ETSI - <a
-href="https://www.etsi.org/deliver/etsi_en/319400_319499/31941102/"
-class="uri">https://www.etsi.org/deliver/etsi_en/319400_319499/31941102/</a>
-- as of 2026-11-01</li>
-<li id="src-55">WebTrust principles and criteria - CPA Canada - <a
-href="https://cpacanada.ca/en/business-and-accounting-resources/audit-and-assurance/overview-of-webtrust-services/principles-and-criteria"
-class="uri">https://cpacanada.ca/en/business-and-accounting-resources/audit-and-assurance/overview-of-webtrust-services/principles-and-criteria</a>
-- as of 2026-10-15</li>
-<li id="src-56">WebTrust for Certification Authorities, Network Security v1.7 - CPA
-Canada - <a
-href="https://www.cpacanada.ca/-/media/site/operational/ms-member-services/docs/webtrust/01618-ms_24-3464_webtrust-for-ca-network-security-v1-7_final.pdf"
-class="uri">https://www.cpacanada.ca/-/media/site/operational/ms-member-services/docs/webtrust/01618-ms_24-3464_webtrust-for-ca-network-security-v1-7_final.pdf</a>
-- as of 2026-11-01</li>
-<li id="src-57">News - ACAB’c - <a href="https://acab-c.com/news/"
-class="uri">https://acab-c.com/news/</a> - as of 2026-11-01</li>
-<li id="src-58">WebTrust for Certification Authorities, Network Security v2.0.5 -
-CPA Canada - <a
-href="https://www.cpacanada.ca/-/media/site/operational/ms-member-services/docs/webtrust/01618-ms_web-trust-network-security_version-2-0-5.pdf?rev=-1&amp;hash=D1EBBA267F112FC7E4B763A6B0B1945D"
-class="uri">https://www.cpacanada.ca/-/media/site/operational/ms-member-services/docs/webtrust/01618-ms_web-trust-network-security_version-2-0-5.pdf?rev=-1&amp;hash=D1EBBA267F112FC7E4B763A6B0B1945D</a>
-- as of 2025-10-31</li>
-<li id="src-59">WebTrust for Certification Authorities, Network Security v1.7 - CPA
-Canada - <a
-href="https://www.cpacanada.ca/-/media/site/operational/ms-member-services/docs/webtrust/01618-ms_24-3464_webtrust-for-ca-network-security-v1-7_final.pdf"
-class="uri">https://www.cpacanada.ca/-/media/site/operational/ms-member-services/docs/webtrust/01618-ms_24-3464_webtrust-for-ca-network-security-v1-7_final.pdf</a>
-- as of 2026-10-18</li>
-<li id="src-60">Principles and criteria and practitioner guidance, engagement
-applicability matrix - CPA Canada - <a
-href="https://www.cpacanada.ca/business-and-accounting-resources/audit-and-assurance/overview-of-WebTrust-services/principles-and-criteria"
-class="uri">https://www.cpacanada.ca/business-and-accounting-resources/audit-and-assurance/overview-of-WebTrust-services/principles-and-criteria</a>
-- as of 2026-08-01</li>
-<li id="src-61">Draft charter for a proposed Entity Authentication Working Group -
+<li id="src-20">Draft charter for a proposed Entity Authentication Working Group -
 CA/Browser Forum public list - <a
 href="https://groups.google.com/a/groups.cabforum.org/g/public/search?q=EAWG%20charter"
 class="uri">https://groups.google.com/a/groups.cabforum.org/g/public/search?q=EAWG%20charter</a>
 - as of 2026-11-06</li>
-<li id="src-62">Draft agenda, S/MIME Certificate Working Group call of 4 November
+<li id="src-21">Draft agenda, S/MIME Certificate Working Group call of 4 November
 2026 - smcwg-public list - <a
 href="https://groups.google.com/a/groups.cabforum.org/g/smcwg-public"
 class="uri">https://groups.google.com/a/groups.cabforum.org/g/smcwg-public</a>
 - as of 2026-11-04</li>
-<li id="src-63">Final minutes for the CA/Browser Forum teleconference of 22 October
-2026 - CA/Browser Forum public list - <a
-href="https://groups.google.com/a/groups.cabforum.org/g/public"
-class="uri">https://groups.google.com/a/groups.cabforum.org/g/public</a>
-- as of 2026-11-05</li>
-<li id="src-64">draft-ietf-lamps-cms-composite-sigs, history - IETF Datatracker - <a
-href="https://datatracker.ietf.org/doc/draft-ietf-lamps-cms-composite-sigs/history/"
-class="uri">https://datatracker.ietf.org/doc/draft-ietf-lamps-cms-composite-sigs/history/</a>
-- as of 2026-11-07</li>
-<li id="src-65">Ballot FORUM-037, IPR Policy v1.4 adoption - CA/Browser Forum - <a
-href="https://cabforum.org/2026/04/09/ballot-forum-037-adopt-ipr-policy-v.-1.4-and-associated-documents/"
-class="uri">https://cabforum.org/2026/04/09/ballot-forum-037-adopt-ipr-policy-v.-1.4-and-associated-documents/</a>
-- as of 2026-11-15</li>
-<li id="src-66">Validation Subcommittee minutes thread, June 2026 - CA/Browser Forum
-public list - <a
-href="https://groups.google.com/a/groups.cabforum.org/g/validation/c/Xevp0JDDmgg"
-class="uri">https://groups.google.com/a/groups.cabforum.org/g/validation/c/Xevp0JDDmgg</a>
-- as of 2026-11-15</li>
-<li id="src-67">All CA/Browser Forum Ballots - CA/Browser Forum - <a
-href="https://cabforum.org/ballots/"
-class="uri">https://cabforum.org/ballots/</a> - as of 2026-11-15</li>
-<li id="src-68">RFC 10073, composite ML-DSA in X.509 - RFC Editor - <a
-href="https://www.rfc-editor.org/rfc/rfc10073"
-class="uri">https://www.rfc-editor.org/rfc/rfc10073</a> - as of
-2026-11-15</li>
-<li id="src-69">Bug 2082644, D-Trust ETSI audit finding on vulnerability management
-- Mozilla Bugzilla - <a
-href="https://bugzilla.mozilla.org/show_bug.cgi?id=2082644"
-class="uri">https://bugzilla.mozilla.org/show_bug.cgi?id=2082644</a> -
-as of 2026-11-15</li>
-<li id="src-70">Bug 2082645, D-Trust ETSI audit finding on backup recovery testing -
-Mozilla Bugzilla - <a
-href="https://bugzilla.mozilla.org/show_bug.cgi?id=2082645"
-class="uri">https://bugzilla.mozilla.org/show_bug.cgi?id=2082645</a> -
-as of 2026-11-15</li>
-<li id="src-71">CA Certificate Compliance bugs changed from 7 to 15 November 2026 -
-Mozilla Bugzilla - <a
-href="https://bugzilla.mozilla.org/buglist.cgi?product=CA%20Program&amp;component=CA%20Certificate%20Compliance&amp;chfieldfrom=2026-11-07&amp;chfieldto=2026-11-15&amp;order=changeddate%20DESC"
-class="uri">https://bugzilla.mozilla.org/buglist.cgi?product=CA%20Program&amp;component=CA%20Certificate%20Compliance&amp;chfieldfrom=2026-11-07&amp;chfieldto=2026-11-15&amp;order=changeddate%20DESC</a>
-- as of 2026-11-15</li>
-<li id="src-72">News - ACAB’c - <a href="https://acab-c.com/news/"
-class="uri">https://acab-c.com/news/</a> - as of 2026-11-15</li>
-<li id="src-73">Public list plenary minutes of 5 November 2026 - CA/Browser Forum
+<li id="src-22">Public list plenary minutes of 5 November 2026 - CA/Browser Forum
 public list - <a
 href="https://groups.google.com/a/groups.cabforum.org/g/public/c/hrrX_9jIy1U"
 class="uri">https://groups.google.com/a/groups.cabforum.org/g/public/c/hrrX_9jIy1U</a>
 - as of 2026-11-22</li>
-<li id="src-74">CA/Browser Forum news page - CA/Browser Forum - <a
+<li id="src-23">Minutes of the Server Certificate Working Group, 5 November 2026 -
+CA/Browser Forum - <a
+href="https://cabforum.org/2026/11/05/2026-11-05-minutes-of-the-server-certificate-working-group/"
+class="uri">https://cabforum.org/2026/11/05/2026-11-05-minutes-of-the-server-certificate-working-group/</a>
+- as of 2026-11-29</li>
+<li id="src-24">eMudhra compromised intermediate CA private keys - mozilla
+dev-security-policy - <a
+href="https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/0R3XLJL6FuE"
+class="uri">https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/0R3XLJL6FuE</a>
+- as of 2026-10-25</li>
+<li id="src-25">IPR Policy - CA/Browser Forum - <a
+href="https://cabforum.org/about/ipr-policy/"
+class="uri">https://cabforum.org/about/ipr-policy/</a> - as of
+2026-09-27</li>
+<li id="src-26">Ballot FORUM-037, IPR Policy v1.4 adoption - CA/Browser Forum - <a
+href="https://cabforum.org/2026/04/09/ballot-forum-037-adopt-ipr-policy-v.-1.4-and-associated-documents/"
+class="uri">https://cabforum.org/2026/04/09/ballot-forum-037-adopt-ipr-policy-v.-1.4-and-associated-documents/</a>
+- as of 2026-11-15</li>
+<li id="src-27">Commits, cabforum/forum - GitHub - <a
+href="https://github.com/cabforum/forum/commits/main"
+class="uri">https://github.com/cabforum/forum/commits/main</a> - as of
+2026-11-01</li>
+<li id="src-28">CA/Browser Forum news page - CA/Browser Forum - <a
 href="https://cabforum.org/" class="uri">https://cabforum.org/</a> - as
-of 2026-11-22</li>
-<li id="src-75">Network Security Working Group ballots - CA/Browser Forum - <a
-href="https://cabforum.org/working-groups/netsec/ballots/"
-class="uri">https://cabforum.org/working-groups/netsec/ballots/</a> - as
-of 2026-11-22</li>
-<li id="src-76">Commit 17e2b624, cabforum/netsec - GitHub - <a
-href="https://github.com/cabforum/netsec/commit/17e2b624edf5702981f463909f58e5dd8d13368e"
-class="uri">https://github.com/cabforum/netsec/commit/17e2b624edf5702981f463909f58e5dd8d13368e</a>
-- as of 2026-11-22</li>
-<li id="src-77">RFC 10073, composite ML-DSA in X.509 - RFC Editor - <a
+of 2026-11-29</li>
+<li id="src-29">Forum minutes - CA/Browser Forum - <a
+href="https://cabforum.org/about/forum-minutes/"
+class="uri">https://cabforum.org/about/forum-minutes/</a> - as of
+2026-11-01</li>
+<li id="src-30">Final minutes for the CA/Browser Forum teleconference of 22 October
+2026 - CA/Browser Forum public list - <a
+href="https://groups.google.com/a/groups.cabforum.org/g/public"
+class="uri">https://groups.google.com/a/groups.cabforum.org/g/public</a>
+- as of 2026-11-05</li>
+<li id="src-31">Members - CA/Browser Forum - <a
+href="https://cabforum.org/about/membership/members/"
+class="uri">https://cabforum.org/about/membership/members/</a> - as of
+2026-11-01</li>
+<li id="src-32">Election status search - CA/Browser Forum public list - <a
+href="https://groups.google.com/a/groups.cabforum.org/g/public/search?q=election%20OR%20nominations%20OR%20chair"
+class="uri">https://groups.google.com/a/groups.cabforum.org/g/public/search?q=election%20OR%20nominations%20OR%20chair</a>
+- as of 2026-11-01</li>
+<li id="src-33">Validation Subcommittee page - CA/Browser Forum - <a
+href="https://cabforum.org/working-groups/server/validation-subcommittee/"
+class="uri">https://cabforum.org/working-groups/server/validation-subcommittee/</a>
+- as of 2026-11-29</li>
+<li id="src-34">Validation Subcommittee minutes thread, June 2026 - CA/Browser Forum
+public list - <a
+href="https://groups.google.com/a/groups.cabforum.org/g/validation/c/Xevp0JDDmgg"
+class="uri">https://groups.google.com/a/groups.cabforum.org/g/validation/c/Xevp0JDDmgg</a>
+- as of 2026-11-15</li>
+<li id="src-35">Question on the meaning of promptly in subscriber obligations -
+CA/Browser Forum public list - <a
+href="https://groups.google.com/a/groups.cabforum.org/g/public/c/HSNsVmj4X_k"
+class="uri">https://groups.google.com/a/groups.cabforum.org/g/public/c/HSNsVmj4X_k</a>
+- as of 2026-10-25</li>
+<li id="src-36">Notice of IPR review period, CSC-034 - cscwg-public list - <a
+href="https://groups.google.com/a/groups.cabforum.org/g/cscwg-public/c/VfzL8AxLjuE"
+class="uri">https://groups.google.com/a/groups.cabforum.org/g/cscwg-public/c/VfzL8AxLjuE</a>
+- as of 2026-10-27</li>
+<li id="src-37">draft-ietf-lamps-pq-composite-sigs, history - IETF Datatracker - <a
+href="https://datatracker.ietf.org/doc/draft-ietf-lamps-pq-composite-sigs/history/"
+class="uri">https://datatracker.ietf.org/doc/draft-ietf-lamps-pq-composite-sigs/history/</a>
+- as of 2026-11-01</li>
+<li id="src-38">RFC 10073, composite ML-DSA in X.509 - RFC Editor - <a
 href="https://www.rfc-editor.org/rfc/rfc10073"
 class="uri">https://www.rfc-editor.org/rfc/rfc10073</a> - as of
-2026-11-22</li>
-<li id="src-78">All CA/Browser Forum Ballots - CA/Browser Forum - <a
-href="https://cabforum.org/ballots/"
-class="uri">https://cabforum.org/ballots/</a> - as of 2026-11-22</li>
-<li id="src-79">Bug 2082644, D-Trust ETSI audit finding on vulnerability management
+2026-11-29</li>
+<li id="src-39">draft-ietf-lamps-cms-composite-sigs, history - IETF Datatracker - <a
+href="https://datatracker.ietf.org/doc/draft-ietf-lamps-cms-composite-sigs/history/"
+class="uri">https://datatracker.ietf.org/doc/draft-ietf-lamps-cms-composite-sigs/history/</a>
+- as of 2026-11-07</li>
+<li id="src-40">draft-ietf-lamps-pq-composite-kem, history - IETF Datatracker - <a
+href="https://datatracker.ietf.org/doc/draft-ietf-lamps-pq-composite-kem/history/"
+class="uri">https://datatracker.ietf.org/doc/draft-ietf-lamps-pq-composite-kem/history/</a>
+- as of 2026-11-01</li>
+<li id="src-41">LAMPS working group documents - IETF Datatracker - <a
+href="https://datatracker.ietf.org/wg/lamps/documents/"
+class="uri">https://datatracker.ietf.org/wg/lamps/documents/</a> - as of
+2026-11-01</li>
+<li id="src-42">draft-ietf-tls-mlkem, history - IETF Datatracker - <a
+href="https://datatracker.ietf.org/doc/draft-ietf-tls-mlkem/history/"
+class="uri">https://datatracker.ietf.org/doc/draft-ietf-tls-mlkem/history/</a>
+- as of 2026-11-01</li>
+<li id="src-43">draft-ietf-tls-mldsa, history - IETF Datatracker - <a
+href="https://datatracker.ietf.org/doc/draft-ietf-tls-mldsa/history/"
+class="uri">https://datatracker.ietf.org/doc/draft-ietf-tls-mldsa/history/</a>
+- as of 2026-10-25</li>
+<li id="src-44">TLS working group documents - IETF Datatracker - <a
+href="https://datatracker.ietf.org/wg/tls/documents/"
+class="uri">https://datatracker.ietf.org/wg/tls/documents/</a> - as of
+2026-11-01</li>
+<li id="src-45">draft-ietf-lamps-csr-attestation, history - IETF Datatracker - <a
+href="https://datatracker.ietf.org/doc/draft-ietf-lamps-csr-attestation/history/"
+class="uri">https://datatracker.ietf.org/doc/draft-ietf-lamps-csr-attestation/history/</a>
+- as of 2026-11-01</li>
+<li id="src-46">draft-ietf-acme-dns-account-label, history - IETF Datatracker - <a
+href="https://datatracker.ietf.org/doc/draft-ietf-acme-dns-account-label/history/"
+class="uri">https://datatracker.ietf.org/doc/draft-ietf-acme-dns-account-label/history/</a>
+- as of 2026-10-25</li>
+<li id="src-47">draft-ietf-plants-merkle-tree-certs, history - IETF Datatracker - <a
+href="https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/history/"
+class="uri">https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/history/</a>
+- as of 2026-11-01</li>
+<li id="src-48">Chrome Root Program commit 5f8d529, quantum-resistant root program
+testing FAQ - GitHub - <a
+href="https://api.github.com/repos/GoogleChrome/chromerootprogram/commits/5f8d529"
+class="uri">https://api.github.com/repos/GoogleChrome/chromerootprogram/commits/5f8d529</a>
+- as of 2026-10-16</li>
+<li id="src-49">Chrome Quantum-resistant Root Program draft policy - Google Chrome -
+<a
+href="https://raw.githubusercontent.com/GoogleChrome/chromerootprogram/main/content/cqrp/draft-policy.md"
+class="uri">https://raw.githubusercontent.com/GoogleChrome/chromerootprogram/main/content/cqrp/draft-policy.md</a>
+- as of 2026-10-28</li>
+<li id="src-50">RFC 5280 errata search - RFC Editor - <a
+href="https://errata.rfc-editor.org/search/?rfc_number=5280"
+class="uri">https://errata.rfc-editor.org/search/?rfc_number=5280</a> -
+as of 2026-11-01</li>
+<li id="src-51">RFC 10007, Clarification to Processing Key Usage Values During
+Certificate Revocation List (CRL) Validation - RFC Editor - <a
+href="https://www.rfc-editor.org/rfc/rfc10007"
+class="uri">https://www.rfc-editor.org/rfc/rfc10007</a> - as of
+2026-11-29</li>
+<li id="src-52">CAA documents search - IETF Datatracker - <a
+href="https://datatracker.ietf.org/doc/search?name=caa&amp;sort=&amp;rfcs=on&amp;activedrafts=on"
+class="uri">https://datatracker.ietf.org/doc/search?name=caa&amp;sort=&amp;rfcs=on&amp;activedrafts=on</a>
+- as of 2026-10-04</li>
+<li id="src-53">draft-jenkins-cnsa2-pkix-profile - IETF Datatracker - <a
+href="https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/"
+class="uri">https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/</a>
+- as of 2026-11-29</li>
+<li id="src-54">Bugs 2085436, 2086743, 2085712, 2085962, 2086471, 2086575 and
+2087542, comments - Mozilla Bugzilla - <a
+href="https://bugzilla.mozilla.org/rest/bug?id=2085436,2086743,2085712,2085962,2086471,2086575,2087542&amp;include_fields=id,summary,comments"
+class="uri">https://bugzilla.mozilla.org/rest/bug?id=2085436,2086743,2085712,2085962,2086471,2086575,2087542&amp;include_fields=id,summary,comments</a>
+- as of 2026-10-30</li>
+<li id="src-55">Bugs 2082782, 2082872 and 2080742, comments - Mozilla Bugzilla - <a
+href="https://bugzilla.mozilla.org/rest/bug?id=2082782,2082872,2080742&amp;include_fields=id,summary,comments"
+class="uri">https://bugzilla.mozilla.org/rest/bug?id=2082782,2082872,2080742&amp;include_fields=id,summary,comments</a>
+- as of 2026-10-30</li>
+<li id="src-56">RFC 9919, The Lightweight Online Certificate Status Protocol (OCSP)
+Profile for High-Volume Environments - IETF Datatracker - <a
+href="https://datatracker.ietf.org/doc/rfc9919/"
+class="uri">https://datatracker.ietf.org/doc/rfc9919/</a> - as of
+2026-07-01</li>
+<li id="src-57">ACME working group documents - IETF Datatracker - <a
+href="https://datatracker.ietf.org/wg/acme/documents/"
+class="uri">https://datatracker.ietf.org/wg/acme/documents/</a> - as of
+2026-10-25</li>
+<li id="src-58">CA Certificate Compliance bugs opened from 3 October 2026 - Mozilla
+Bugzilla - <a
+href="https://bugzilla.mozilla.org/rest/bug?product=CA%20Program&amp;component=CA%20Certificate%20Compliance&amp;creation_time=2026-10-03&amp;include_fields=id,summary,creation_time,status,whiteboard"
+class="uri">https://bugzilla.mozilla.org/rest/bug?product=CA%20Program&amp;component=CA%20Certificate%20Compliance&amp;creation_time=2026-10-03&amp;include_fields=id,summary,creation_time,status,whiteboard</a>
+- as of 2026-10-15</li>
+<li id="src-59">Bug 2082644, D-Trust ETSI audit finding on vulnerability management,
+comments - Mozilla Bugzilla - <a
+href="https://bugzilla.mozilla.org/rest/bug/2082644/comment"
+class="uri">https://bugzilla.mozilla.org/rest/bug/2082644/comment</a> -
+as of 2026-10-30</li>
+<li id="src-60">Bug 2082645, D-Trust ETSI audit finding on backup recovery testing,
+comments - Mozilla Bugzilla - <a
+href="https://bugzilla.mozilla.org/rest/bug/2082645/comment"
+class="uri">https://bugzilla.mozilla.org/rest/bug/2082645/comment</a> -
+as of 2026-10-30</li>
+<li id="src-61">Bug 2082644, D-Trust ETSI audit finding on vulnerability management
 - Mozilla Bugzilla - <a
 href="https://bugzilla.mozilla.org/show_bug.cgi?id=2082644"
 class="uri">https://bugzilla.mozilla.org/show_bug.cgi?id=2082644</a> -
-as of 2026-11-22</li>
-<li id="src-80">Bug 2082645, D-Trust ETSI audit finding on backup recovery testing -
+as of 2026-11-29</li>
+<li id="src-62">Bug 2082645, D-Trust ETSI audit finding on backup recovery testing -
 Mozilla Bugzilla - <a
 href="https://bugzilla.mozilla.org/show_bug.cgi?id=2082645"
 class="uri">https://bugzilla.mozilla.org/show_bug.cgi?id=2082645</a> -
-as of 2026-11-22</li>
-<li id="src-81">Bug 2083076, MULTICERT standard audit statement - Mozilla Bugzilla -
-<a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2083076"
-class="uri">https://bugzilla.mozilla.org/show_bug.cgi?id=2083076</a> -
-as of 2026-11-22</li>
-<li id="src-82">Bugs 2083075, 2083077 and 2083078, status - Mozilla Bugzilla - <a
+as of 2026-11-29</li>
+<li id="src-63">Bug 2082644, D-Trust ETSI audit finding on vulnerability management
+- Mozilla Bugzilla - <a
+href="https://bugzilla.mozilla.org/show_bug.cgi?id=2082644"
+class="uri">https://bugzilla.mozilla.org/show_bug.cgi?id=2082644</a> -
+as of 2026-11-15</li>
+<li id="src-64">Bug 2082645, D-Trust ETSI audit finding on backup recovery testing -
+Mozilla Bugzilla - <a
+href="https://bugzilla.mozilla.org/show_bug.cgi?id=2082645"
+class="uri">https://bugzilla.mozilla.org/show_bug.cgi?id=2082645</a> -
+as of 2026-11-15</li>
+<li id="src-65">CA Certificate Compliance bugs opened from 14 October 2026 - Mozilla
+Bugzilla - <a
+href="https://bugzilla.mozilla.org/rest/bug?product=CA%20Program&amp;component=CA%20Certificate%20Compliance&amp;creation_time=2026-10-14&amp;include_fields=id,summary,creation_time,status"
+class="uri">https://bugzilla.mozilla.org/rest/bug?product=CA%20Program&amp;component=CA%20Certificate%20Compliance&amp;creation_time=2026-10-14&amp;include_fields=id,summary,creation_time,status</a>
+- as of 2026-10-18</li>
+<li id="src-66">Bugs 2083075, 2083077 and 2083078, status - Mozilla Bugzilla - <a
 href="https://bugzilla.mozilla.org/rest/bug?id=2083075,2083076,2083077,2083078,2082644,2082645&amp;include_fields=id,summary,status,resolution,whiteboard,creation_time,last_change_time,assigned_to,comment_count"
 class="uri">https://bugzilla.mozilla.org/rest/bug?id=2083075,2083076,2083077,2083078,2082644,2082645&amp;include_fields=id,summary,status,resolution,whiteboard,creation_time,last_change_time,assigned_to,comment_count</a>
-- as of 2026-11-22</li>
-<li id="src-83">ETSI EN 319 411-1 delivery folder - ETSI - <a
+- as of 2026-11-29</li>
+<li id="src-67">Bug 2083076, MULTICERT standard audit statement - Mozilla Bugzilla -
+<a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2083076"
+class="uri">https://bugzilla.mozilla.org/show_bug.cgi?id=2083076</a> -
+as of 2026-11-29</li>
+<li id="src-68">CA Certificate Compliance bugs changed from 7 to 15 November 2026 -
+Mozilla Bugzilla - <a
+href="https://bugzilla.mozilla.org/buglist.cgi?product=CA%20Program&amp;component=CA%20Certificate%20Compliance&amp;chfieldfrom=2026-11-07&amp;chfieldto=2026-11-15&amp;order=changeddate%20DESC"
+class="uri">https://bugzilla.mozilla.org/buglist.cgi?product=CA%20Program&amp;component=CA%20Certificate%20Compliance&amp;chfieldfrom=2026-11-07&amp;chfieldto=2026-11-15&amp;order=changeddate%20DESC</a>
+- as of 2026-11-15</li>
+<li id="src-69">cabforum/servercert repository, BR.md - CA/Browser Forum - <a
+href="https://github.com/cabforum/servercert/blob/main/docs/BR.md"
+class="uri">https://github.com/cabforum/servercert/blob/main/docs/BR.md</a>
+- as of 2026-08-06</li>
+<li id="src-70">ETSI EN 319 411-1 delivery folder - ETSI - <a
 href="https://www.etsi.org/deliver/etsi_en/319400_319499/31941101/"
 class="uri">https://www.etsi.org/deliver/etsi_en/319400_319499/31941101/</a>
-- as of 2026-11-22</li>
-<li id="src-84">WebTrust principles and criteria - CPA Canada - <a
+- as of 2026-11-29</li>
+<li id="src-71">ETSI EN 319 401 delivery folder - ETSI - <a
+href="https://www.etsi.org/deliver/etsi_en/319400_319499/319401/"
+class="uri">https://www.etsi.org/deliver/etsi_en/319400_319499/319401/</a>
+- as of 2026-11-01</li>
+<li id="src-72">ETSI EN 319 411-2 delivery folder - ETSI - <a
+href="https://www.etsi.org/deliver/etsi_en/319400_319499/31941102/"
+class="uri">https://www.etsi.org/deliver/etsi_en/319400_319499/31941102/</a>
+- as of 2026-11-01</li>
+<li id="src-73">WebTrust principles and criteria - CPA Canada - <a
 href="https://cpacanada.ca/en/business-and-accounting-resources/audit-and-assurance/overview-of-webtrust-services/principles-and-criteria"
 class="uri">https://cpacanada.ca/en/business-and-accounting-resources/audit-and-assurance/overview-of-webtrust-services/principles-and-criteria</a>
-- as of 2026-11-22</li>
+- as of 2026-11-29</li>
+<li id="src-74">News - ACAB’c - <a href="https://acab-c.com/news/"
+class="uri">https://acab-c.com/news/</a> - as of 2026-11-29</li>
+<li id="src-75">WebTrust for Certification Authorities, Network Security v2.0.5 -
+CPA Canada - <a
+href="https://www.cpacanada.ca/-/media/site/operational/ms-member-services/docs/webtrust/01618-ms_web-trust-network-security_version-2-0-5.pdf?rev=-1&amp;hash=D1EBBA267F112FC7E4B763A6B0B1945D"
+class="uri">https://www.cpacanada.ca/-/media/site/operational/ms-member-services/docs/webtrust/01618-ms_web-trust-network-security_version-2-0-5.pdf?rev=-1&amp;hash=D1EBBA267F112FC7E4B763A6B0B1945D</a>
+- as of 2025-10-31</li>
+<li id="src-76">WebTrust for Certification Authorities, Network Security v1.7 - CPA
+Canada - <a
+href="https://www.cpacanada.ca/-/media/site/operational/ms-member-services/docs/webtrust/01618-ms_24-3464_webtrust-for-ca-network-security-v1-7_final.pdf"
+class="uri">https://www.cpacanada.ca/-/media/site/operational/ms-member-services/docs/webtrust/01618-ms_24-3464_webtrust-for-ca-network-security-v1-7_final.pdf</a>
+- as of 2026-11-01</li>
+<li id="src-77">WebTrust for Certification Authorities, Network Security v1.7 - CPA
+Canada - <a
+href="https://www.cpacanada.ca/-/media/site/operational/ms-member-services/docs/webtrust/01618-ms_24-3464_webtrust-for-ca-network-security-v1-7_final.pdf"
+class="uri">https://www.cpacanada.ca/-/media/site/operational/ms-member-services/docs/webtrust/01618-ms_24-3464_webtrust-for-ca-network-security-v1-7_final.pdf</a>
+- as of 2026-10-18</li>
+<li id="src-78">Principles and criteria and practitioner guidance, engagement
+applicability matrix - CPA Canada - <a
+href="https://www.cpacanada.ca/business-and-accounting-resources/audit-and-assurance/overview-of-WebTrust-services/principles-and-criteria"
+class="uri">https://www.cpacanada.ca/business-and-accounting-resources/audit-and-assurance/overview-of-WebTrust-services/principles-and-criteria</a>
+- as of 2026-08-01</li>
 </ol>
   <p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p></article>
 

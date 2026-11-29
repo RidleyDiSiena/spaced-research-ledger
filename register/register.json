@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "register": "PQC Readiness Register",
-  "generated": "2026-11-22",
-  "commit": "4d25ce9",
+  "generated": "2026-11-29",
+  "commit": "c7dbd8a",
   "statuses": [
     "none",
     "planned",
@@ -6038,6 +6038,22 @@
       "version_pattern": null,
       "releases": [
         {
+          "version": "3.4.9",
+          "date": "2026-11-26",
+          "lts": true,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://www.haproxy.org/download/3.4/src/CHANGELOG",
+              "url": null,
+              "as_of": "2026-11-26",
+              "confidence": null,
+              "checked_on": "2026-11-29",
+              "note": "Patrol R3 2026-11-29. Maintenance release headed 3.4.9, dated 2026/11/26 (3.3.19 the same day on the 3.3 branch). Ssl fixes only: crt-list and ckch fixes, kTLS record trimming, OCSP output, an AWS-LC API 38 cipher workaround, errno reporting in tcp-check-ssl regtests. No entry in the 3.4.9 section names curves, groups, ML-KEM, MLKEM or X25519MLKEM768. Cells unchanged."
+            }
+          ]
+        },
+        {
           "version": "3.4.8",
           "date": "2026-11-18",
           "lts": true,
@@ -6318,6 +6334,22 @@
       ],
       "version_pattern": "JDK\\s+(\\d+(?:\\.\\d+)*)",
       "releases": [
+        {
+          "version": "25.0.5.1",
+          "date": "2026-11-15",
+          "lts": true,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://github.com/openjdk/jdk25u/commits/jdk-25.0.5.1-ga",
+              "url": null,
+              "as_of": "2026-11-15",
+              "confidence": null,
+              "checked_on": "2026-11-29",
+              "note": "Patrol R3 2026-11-29. Update tag jdk-25.0.5.1-ga (2026-11-15) on openjdk/jdk25u, after 'Bump update version for OpenJDK: jdk-25.0.5.1' (2026-10-30). Subjects on the branch include tzdata2026f, FreeType 2.15.0, libpng 1.6.59 and generic 'Enhance' items. Two TLS-titled subjects, 8387351 'Enhance TLS connections' and 8393456 'Improve TLS client connections', were not read for content. No subject names NamedGroup, ML-KEM, MLKEM or hybrid key exchange. The 25.0.5 backport of JEP 527 is carried into this line, so the default-list cell is unchanged. Cells unchanged."
+            }
+          ]
+        },
         {
           "version": "25.0.5",
           "date": "2026-10-20",
@@ -8552,6 +8584,22 @@
       "version_pattern": "mlkem-native\\s+v?(\\d+\\.\\d+(?:\\.\\d+)?)",
       "releases": [
         {
+          "version": "2.1.0",
+          "date": "2026-11-26",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://github.com/pq-code-package/mlkem-native/releases/tag/v2.1.0",
+              "url": null,
+              "as_of": "2026-11-26",
+              "confidence": null,
+              "checked_on": "2026-11-29",
+              "note": "Patrol 2026-11-29 (R4). v2.1.0 published 26 Nov 09:40, marked Latest, not prerelease (the release page shows day and month only; the year 2026 is inferred from the releases sequence after v2.0.0 on 2026-08-07). Notes: a new FIPS 202 backend accelerating Keccak on AVX-512 targets; NEON polynomial compression, decompression and decoding completing the arithmetic backend; HOLTrace proof capture and replay replacing trust in HOL Light proof scripts; ML-KEM-1024 keygen, encaps and decaps speedups on x86_64 and AArch64. Caveat in the notes: portable builds selecting AVX-512, AVX2 or C backends by host need custom dispatch logic. No change to the ml-kem primitive cell (available since 1.0.0); no ML-DSA or SLH-DSA line."
+            }
+          ]
+        },
+        {
           "version": "2.0.0",
           "date": "2026-08-07",
           "lts": false,
@@ -8849,6 +8897,31 @@
       ],
       "version_pattern": null,
       "releases": [
+        {
+          "version": "1.31.10",
+          "date": "2026-11-23",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://nginx.org/en/CHANGES",
+              "url": null,
+              "as_of": "2026-11-23",
+              "confidence": null,
+              "checked_on": "2026-11-29",
+              "note": "Patrol 2026-11-29 (R5). \"Changes with nginx 1.31.10 ... 23 Nov 2026\": Security, a client could cause excessive CPU use with ssl_early_data (CVE-2026-132779); Bugfix, nginx might hog CPU with SSL connections to backends. Nothing post-quantum: no change to ssl_ecdh_curve or to the OpenSSL the binary links. Stable 1.30.8 shipped the same day (tag release-1.30.8); not recorded because the register records mainline only."
+            },
+            {
+              "claim": null,
+              "source": "https://github.com/nginx/nginx/tags.atom",
+              "url": null,
+              "as_of": "2026-11-23",
+              "confidence": null,
+              "checked_on": "2026-11-29",
+              "note": "Patrol 2026-11-29: release-1.31.10 (2026-11-23T15:39:30Z) is the newest tag; release-1.30.8 (2026-11-23T15:37:37Z) the same day; release-1.31.9 and release-1.30.7 2026-11-18 before it."
+            }
+          ]
+        },
         {
           "version": "1.31.9",
           "date": "2026-11-18",
@@ -12466,6 +12539,38 @@
       "version_pattern": "swift-nio-ssl\\s+(\\d+\\.\\d+(?:\\.\\d+)?)",
       "releases": [
         {
+          "version": "2.37.8",
+          "date": "2026-11-26",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://github.com/apple/swift-nio-ssl/releases/tag/2.37.8",
+              "url": null,
+              "as_of": "2026-11-26",
+              "confidence": null,
+              "checked_on": "2026-11-29",
+              "note": "Patrol 2026-11-29 (R6). New stable release (GitHub published_at 2026-11-26T16:00:29Z, not a prerelease). Items: #617 CMake support; #619 fix crash on non-ASCII passphrases in the passphrase callback. No re-vendor line, no ML-KEM, NIOTLSCurve or group item. Package.swift at the tag reads \"// BoringSSL Commit: 8eb25be6fa18d475291122887a7bccd3762ff236\". No cell changes."
+            }
+          ]
+        },
+        {
+          "version": "2.37.7",
+          "date": "2026-11-23",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://github.com/apple/swift-nio-ssl/releases/tag/2.37.7",
+              "url": null,
+              "as_of": "2026-11-23",
+              "confidence": null,
+              "checked_on": "2026-11-29",
+              "note": "Patrol 2026-11-29 (R6). New stable release (published_at 2026-11-23T13:25:48Z, not a prerelease). Only item: #614 guard Security.framework usage with canImport(Security). No BoringSSL or post-quantum item. No cell changes."
+            }
+          ]
+        },
+        {
           "version": "2.37.6",
           "date": "2026-11-02",
           "lts": false,
@@ -12671,7 +12776,7 @@
           "capabilities": [
             "fips"
           ],
-          "pinned": "BoringSSL commit 817ab07ebb53da35afea409ab9328f578492832d",
+          "pinned": "BoringSSL commit 8eb25be6fa18d475291122887a7bccd3762ff236",
           "pinned_version": null,
           "reviewed": "2026-09-13",
           "why": "The package vendors BoringSSL as CNIOBoringSSL rather than linking it, and Package.swift records the exact commit. A BoringSSL release therefore does NOT reach swift-nio-ssl until the project re-vendors, which is why the pin is the load-bearing part of this record. The TLS surface is swift-nio-ssl's own and is not inherited.",
@@ -12692,7 +12797,7 @@
               "as_of": null,
               "confidence": null,
               "checked_on": "2026-10-15",
-              "note": "On main the line now reads // BoringSSL Commit: 8eb25be6fa18d475291122887a7bccd3762ff236 (PR 607, merged 2026-10-09). The `pinned` value above is kept at 817ab07 because that is the pin of the newest RELEASE (2.37.5); update it when the next tag ships."
+              "note": "On main the line now reads // BoringSSL Commit: 8eb25be6fa18d475291122887a7bccd3762ff236 (PR 607, merged 2026-10-09). Released first in 2.37.6 (2026-11-02). Patrol 2026-11-29 (R6): `pinned` moved to 8eb25be6 because 2.37.8 (2026-11-26), the newest release, carries that pin (read at the tag); the earlier 817ab07 pin was the 2.37.5 pin."
             },
             {
               "claim": null,

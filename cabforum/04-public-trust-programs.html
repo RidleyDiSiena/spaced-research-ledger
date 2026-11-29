@@ -17,7 +17,7 @@
   <div class="titleblock">
     <p class="kicker">CA/Browser Forum Tracker &middot; Part 4</p>
     <h1>Public Trust Programs</h1>
-    <p class="updated">Last updated: 2026-11-22</p>
+    <p class="updated">Last updated: 2026-11-29</p>
     <p class="actions"><a class="pdf" href="latest/04-public-trust-programs.pdf">Download PDF</a></p>
   </div>
 
@@ -59,7 +59,7 @@ that the public record shows a change.</p>
 <p>The Forum writes the rules, and the root programs decide who is
 trusted. A root program can and does demand more than the Baseline
 Requirements, often a year or more ahead of them. This part covers that
-enforcement layer as it stood on 22 November 2026.</p>
+enforcement layer as it stood on 29 November 2026.</p>
 <p>Section 1 covers the four root store policies. Section 2 follows the
 separate post-quantum trust path that Chrome and Apple are designing.
 Section 3 covers which authorities are entering and leaving the stores,
@@ -75,7 +75,9 @@ September and 19 October no program took either kind of action.</p>
 <p>On 20 October Mozilla took the first kind. Chrome and Microsoft
 followed, and by 1 November all three had removed the same root. Apple
 removed five roots from macOS on 9 November, including emSign Root CA -
-G1 <a class="cite" href="#src-82">[82]</a>.</p>
+G1 <a class="cite" href="#src-82">[82]</a>. On 16 November Microsoft’s deployment notice documented the
+release of the removal of ten more eMudhra roots from Windows and Edge,
+but device completion is not confirmed <a class="cite" href="#src-95">[95]</a>.</p>
 <p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="root-store-policies">1. Root Store Policies</h2>
 <p><em>Four organisations run root programs that matter for the public
 web, and their policies are converging on dedicated hierarchies, bounded
@@ -119,12 +121,17 @@ requires hierarchies in its store to serve website authentication alone
 <a class="cite" href="#src-4">[4]</a>.</p>
 <p>The policy texts themselves have been quiet since September. The
 Mozilla, Chrome, Apple and Microsoft policy repositories had no policy
-commits between 2 October and 25 October <a class="cite" href="#src-9">[9]</a> <a class="cite" href="#src-10">[10]</a>. Chrome Root Program
-Policy is still version 1.8, and Apple’s newest commit is still from 16
-October, with the policy at version 2.0 <a class="cite" href="#src-55">[55]</a> <a class="cite" href="#src-57">[57]</a>. The Mozilla,
-Microsoft and CCADB repository paths could not be read in the latest
-check. For those three, unchanged rests on the absence of any
-announcement on the public lists <a class="cite" href="#src-36">[36]</a>.</p>
+commits between 2 October and 25 October <a class="cite" href="#src-9">[9]</a> <a class="cite" href="#src-10">[10]</a>. Apple’s newest
+commit, as of 22 November, was dated 16 October, with the policy at
+version 2.0 <a class="cite" href="#src-57">[57]</a>. The Chrome Root Program Policy page returned no
+content on 29 November, so its version is not verified this week <a class="cite" href="#src-4">[4]</a>.
+The version 1.8 figure comes from the configuration file as of 28
+October <a class="cite" href="#src-55">[55]</a>.</p>
+<p>The Microsoft commit list read on 29 November holds the eMudhra
+deployment notice, described in Section 3 <a class="cite" href="#src-95">[95]</a>. The Mozilla and CCADB
+repository paths could not be read in the latest check. For those two,
+unchanged rests on the absence of any announcement on the public lists
+<a class="cite" href="#src-36">[36]</a>.</p>
 <p>Chrome also publishes a statement of direction called Moving Forward,
 Together <a class="cite" href="#src-12">[12]</a>. It names automation, term limits for roots, linting,
 stronger domain validation and shorter lifetimes as goals <a class="cite" href="#src-12">[12]</a>. It
@@ -233,6 +240,11 @@ bug had found seven undisclosed subordinate authorities run by a United
 Arab Emirates provider under one of eMudhra’s roots <a class="cite" href="#src-25">[25]</a>. The inclusion
 request still shows as pending approval, and no program has posted a
 decision on it <a class="cite" href="#src-26">[26]</a> <a class="cite" href="#src-76">[76]</a>.</p>
+<p>Mozilla’s bug 2018979 is still open. Its latest comment says the
+changes requested for 15 June 2026, for emSign C1 and C3, “have not been
+implemented” <a class="cite" href="#src-97">[97]</a>. The same comment says the seven undisclosed
+subordinates appear to sit under emSign Root CA - C1, not a G1 root
+<a class="cite" href="#src-97">[97]</a>. No new date has been set <a class="cite" href="#src-97">[97]</a>.</p>
 <p>GoDaddy’s two new web roots cleared public discussion on 29 September
 with no objections <a class="cite" href="#src-27">[27]</a>. Mozilla posted its intent to approve on 2
 October, then deferred approval until seven days after GoDaddy filed an
@@ -257,11 +269,11 @@ from five of its roots <a class="cite" href="#src-34">[34]</a>.</p>
 November, and one authority’s root was removed. GoDaddy filed its full
 incident report on 29 October, but its inclusion request has not changed
 since 19 October and has no decision <a class="cite" href="#src-66">[66]</a> <a class="cite" href="#src-76">[76]</a>. The IdenTrust discussion
-has drawn no posts on the shared list since 9 October, and it is open
-until 20 November <a class="cite" href="#src-36">[36]</a>. IdenTrust’s bug on its two off-profile
-subordinate authorities has no comment after 23 October, so no
-revocation plan has been posted <a class="cite" href="#src-75">[75]</a>. ISRG’s two-root request and
-Amazon’s Extended Validation request are unchanged <a class="cite" href="#src-76">[76]</a>.</p>
+has drawn no posts on the shared list since 9 October and was due to run
+until 20 November, with no outcome recorded this week <a class="cite" href="#src-36">[36]</a>. IdenTrust’s
+bug on its two off-profile subordinate authorities has no comment after
+23 October, so no revocation plan has been posted <a class="cite" href="#src-75">[75]</a>. ISRG’s two-root
+request and Amazon’s Extended Validation request are unchanged <a class="cite" href="#src-76">[76]</a>.</p>
 <p>The remaining eMudhra root is the one to watch. Chrome said it is
 “closely investigating the ongoing inclusion of eMudhra’s remaining CA
 certificates” and promised updates on the CCADB public list, where none
@@ -275,9 +287,14 @@ macOS update that also removes four other eMudhra and AAA roots <a class="cite" 
 is one vendor’s system store, not a Mozilla or Chrome decision.
 Microsoft has announced the removal of ten remaining eMudhra roots from
 Windows and Edge. Its heading gives 10 November and its body 16
-November, so the dates conflict <a class="cite" href="#src-84">[84]</a> <a class="cite" href="#src-85">[85]</a>. That 16 November date has now
-passed with no recorded completion, and two searches found no source
-confirming the removal <a class="cite" href="#src-91">[91]</a>.</p>
+November, so the dates conflict <a class="cite" href="#src-84">[84]</a> <a class="cite" href="#src-85">[85]</a>. The earlier commit 4b65c4c
+gave 16 November as the removal date <a class="cite" href="#src-91">[91]</a>.</p>
+<p>A deployment notice dated 16 November, committed on 17 November, now
+documents the release of that removal on 16 November <a class="cite" href="#src-95">[95]</a>. It says the
+roots “will no longer be trusted by default” once the update reaches a
+device, and it does not confirm that this has happened <a class="cite" href="#src-95">[95]</a>. The same
+notice describes the changes as made in October 2026, which conflicts
+with its own 16 November date <a class="cite" href="#src-95">[95]</a>.</p>
 <p>One older question is open. In September a participant asked Mozilla
 what action it considers appropriate over NETLOCK’s incident handling
 <a class="cite" href="#src-37">[37]</a>. Mozilla replied on 5 October that it is weighing the concerns in
@@ -287,11 +304,12 @@ publicly <a class="cite" href="#src-37">[37]</a>. No later action was found.</p>
 Mozilla root store was posted, and the thread was last active on 7
 November <a class="cite" href="#src-79">[79]</a>. A thread titled “Netlock Issues List: Near-Final Draft
 and Proposed Removal from the Mozilla Root Store” was posted on 14
-November <a class="cite" href="#src-92">[92]</a>. It is a proposal, not a decision, and no Mozilla decision
-is visible. Two more NETLOCK bugs changed on 13 November. Bug 2092715
-concerns 2026 audit statements that were not filed on time, and bug
-2092773 concerns two Gold subordinate CAs that were not disclosed
-<a class="cite" href="#src-89">[89]</a>.</p>
+November <a class="cite" href="#src-92">[92]</a>. The list head shows it last active on 14 November as of
+29 November, with no later reply visible <a class="cite" href="#src-101">[101]</a>. It is a proposal, not a
+decision, and no Mozilla decision is visible <a class="cite" href="#src-92">[92]</a> <a class="cite" href="#src-101">[101]</a>.</p>
+<p>Two more NETLOCK bugs changed on 13 November. Bug 2092715 concerns
+2026 audit statements that were not filed on time, and bug 2092773
+concerns two Gold subordinate CAs that were not disclosed <a class="cite" href="#src-89">[89]</a>.</p>
 <p>The precedents are older. In April 2026 Mozilla and Chrome removed
 DigiCert’s three G1 roots for age, not misconduct <a class="cite" href="#src-38">[38]</a>. The punitive
 precedent remains the 2024 distrust of Entrust, which Chrome applied by
@@ -306,15 +324,19 @@ programs judge.</em></p>
 <h3 id="recent-developments-3">Recent Developments</h3>
 <p>The CA Certificate Compliance component recorded 196 bugs with a
 change on or after 14 November, a changes feed rather than a count of
-new filings <a class="cite" href="#src-94">[94]</a>. BJCA’s bug 2096163 concerns serial numbers drawn from
-a random number generator seeded with insufficient entropy, and it is
-unconfirmed <a class="cite" href="#src-94">[94]</a>. DigiCert’s bugs 2092247 and 2078824 are both assigned,
+new filings <a class="cite" href="#src-94">[94]</a>. DigiCert’s bugs 2092247 and 2078824 are both assigned,
 one on a certificate issued with a previously compromised key and the
 other on certificates for sanctioned entities <a class="cite" href="#src-94">[94]</a>. Four others were
 resolved in the window. They are the Government of Korea’s KLID bug
 2032478 (22 November), GoDaddy’s 2066489 and Let’s Encrypt’s 2074944 (20
 November), and eMudhra’s InCommon IGTF SSL CPS bug 2073583 (20 November)
 <a class="cite" href="#src-94">[94]</a>.</p>
+<p>Between 21 and 29 November, 185 CA Certificate Compliance bugs
+changed. That is a changes feed, not a count of new filings <a class="cite" href="#src-102">[102]</a>.
+Twenty-two were resolved in the window, including the two D-Trust audit
+bugs noted below <a class="cite" href="#src-98">[98]</a> <a class="cite" href="#src-99">[99]</a>. BJCA’s bug 2096163 concerns serial numbers
+drawn from a random number generator seeded with insufficient entropy.
+It is now assigned and was last changed on 28 November <a class="cite" href="#src-102">[102]</a>.</p>
 <p>Twenty-one compliance bugs were opened between 24 October and 1
 November, a quieter week than the 33 before it <a class="cite" href="#src-61">[61]</a> <a class="cite" href="#src-40">[40]</a>. Thirteen are
 unconfirmed and eight are assigned <a class="cite" href="#src-61">[61]</a>. One theme runs through them,
@@ -384,8 +406,8 @@ title. Three bugs were closed in the window: Chunghwa Telecom’s delayed
 audit seals (2067968, 9 November), D-Trust’s delayed attestation letters
 (2011430, 12 November) and eMudhra’s invalid CRL bug (1970728, 11
 November) <a class="cite" href="#src-89">[89]</a>. CCADB’s incident report page lists no incident report,
-distrust or removal item dated 7 to 22 November, and two checks found
-none <a class="cite" href="#src-93">[93]</a>.</p>
+distrust or removal item dated after 14 November, and two checks found
+none as of 29 November <a class="cite" href="#src-93">[93]</a> <a class="cite" href="#src-100">[100]</a>.</p>
 <p>Follow-through on earlier bugs is uneven. TrustAsia’s full report
 says a code change on 29 July let a record check for a parent domain be
 stored under a subdomain <a class="cite" href="#src-69">[69]</a>. Of the 19,237 certificates, 194 were for
@@ -408,7 +430,9 @@ finding <a class="cite" href="#src-73">[73]</a>.</p>
 procedure to its audit body for approval, with a further update promised
 by 16 November <a class="cite" href="#src-86">[86]</a>. On 10 November the backup and recovery finding
 moved, with its guideline revision still open and its 31 December due
-date unchanged <a class="cite" href="#src-87">[87]</a>.</p>
+date unchanged <a class="cite" href="#src-87">[87]</a>. Both D-Trust finding bugs have since closed as
+fixed: the vulnerability-management bug on 25 November and the backup
+recovery bug on 24 November <a class="cite" href="#src-98">[98]</a> <a class="cite" href="#src-99">[99]</a>.</p>
 <p>On 3 November the three companion late-audit bugs against ITI Brazil,
 Consorci AOC and Entrust were reassigned to CCADB incident reporting
 <a class="cite" href="#src-71">[71]</a>. The MULTICERT bug is unchanged and still assigned to Mozilla <a class="cite" href="#src-71">[71]</a>.
@@ -489,9 +513,12 @@ covers revocations on 18 October and 7 November, and it ends G1 issuance
 by 16 November <a class="cite" href="#src-81">[81]</a>. Commenters have challenged its review scope, why
 the keys were extractable, and whether it matches the 2 November
 statements. These are commenters’ assertions, not root program findings.
-The bug was last changed on 19 November and is still assigned, though
-its comment feed could not be read past 29 October in this pass
-<a class="cite" href="#src-21">[21]</a>.</p>
+The bug was last changed on 23 November and is still assigned <a class="cite" href="#src-96">[96]</a>.</p>
+<p>Its most recent comment on the page as read is from the Chrome Root
+Program. It calls Chrome’s CRLSet blocking “emergency containment” and
+gives no new revocation date. The comment shows only “1 month ago” as
+its date, so that date and the 23 November change are not the same <a class="cite" href="#src-96">[96]</a>.
+The comment feed was not read in full, so later comments may exist.</p>
 <p>Thirty minutes after that statement a reply counted 107,107
 certificates logged on 20 and 21 October under the revoked keys <a class="cite" href="#src-23">[23]</a>. Of
 these, 106,050 were proofs of concept carrying a Google name <a class="cite" href="#src-23">[23]</a>.
@@ -515,11 +542,12 @@ after 16 November 2026 <a class="cite" href="#src-78">[78]</a>.</p>
 <p>The CCADB notice aims to coincide with Chrome 158 on 17 November
 <a class="cite" href="#src-78">[78]</a>. Chrome’s 4 November notice still names only Chrome 153 <a class="cite" href="#src-83">[83]</a>, so
 the two version numbers remain unreconciled, and the window brought no
-change to it. Microsoft’s removal of the remaining ten eMudhra roots
-from Windows and Edge gives 16 November in its body <a class="cite" href="#src-84">[84]</a> <a class="cite" href="#src-85">[85]</a>, and that
-date has passed without a recorded completion <a class="cite" href="#src-91">[91]</a>. Apple’s macOS
-removal of 9 November is the first recorded vendor removal of G1, and
-its removal page is unchanged in the window <a class="cite" href="#src-82">[82]</a>.</p>
+change to it. Microsoft’s deployment notice dated 16 November documents
+the release of its removal of the remaining ten eMudhra roots from
+Windows and Edge <a class="cite" href="#src-95">[95]</a>. Device completion is not confirmed, and the
+notice’s own description of October 2026 conflicts with its date <a class="cite" href="#src-95">[95]</a>.
+Apple’s macOS removal of 9 November is the first recorded vendor removal
+of G1, and its removal page gives no calendar date <a class="cite" href="#src-82">[82]</a>.</p>
 <p>Before its full report, eMudhra had said its G1 roots “remain active
 and continue to be fully supported” <a class="cite" href="#src-60">[60]</a>. The 10 November report says G1
 issuance ends by 16 November <a class="cite" href="#src-81">[81]</a>. One commenter wrote that there is no
@@ -1014,6 +1042,44 @@ Mozilla Bugzilla - <a
 href="https://bugzilla.mozilla.org/rest/bug?product=CA%20Program&amp;component=CA%20Certificate%20Compliance&amp;chfieldfrom=2026-11-14&amp;include_fields=id,summary,status,whiteboard,last_change_time"
 class="uri">https://bugzilla.mozilla.org/rest/bug?product=CA%20Program&amp;component=CA%20Certificate%20Compliance&amp;chfieldfrom=2026-11-14&amp;include_fields=id,summary,status,whiteboard,last_change_time</a>
 - as of 2026-11-22</li>
+<li id="src-95">Microsoft Trusted Root Program, deployment notice commit efbee3e
+(November 2026 release, dated 16 November 2026) - GitHub - <a
+href="https://github.com/TrustedRootProgram/Program-Requirements/commit/efbee3e"
+class="uri">https://github.com/TrustedRootProgram/Program-Requirements/commit/efbee3e</a>
+- as of 2026-11-29</li>
+<li id="src-96">Mozilla Bugzilla 2083449, eMudhra private key compromise of
+intermediate certificates - Mozilla Bugzilla - <a
+href="https://bugzilla.mozilla.org/show_bug.cgi?id=2083449"
+class="uri">https://bugzilla.mozilla.org/show_bug.cgi?id=2083449</a> -
+as of 2026-11-29</li>
+<li id="src-97">Mozilla Bugzilla 2018979, eMudhra transition plan for existing
+dual-purpose roots - Mozilla Bugzilla - <a
+href="https://bugzilla.mozilla.org/show_bug.cgi?id=2018979"
+class="uri">https://bugzilla.mozilla.org/show_bug.cgi?id=2018979</a> -
+as of 2026-11-29</li>
+<li id="src-98">Mozilla Bugzilla 2082644, D-Trust ETSI audit finding 1, resolved
+fixed - Mozilla Bugzilla - <a
+href="https://bugzilla.mozilla.org/show_bug.cgi?id=2082644"
+class="uri">https://bugzilla.mozilla.org/show_bug.cgi?id=2082644</a> -
+as of 2026-11-29</li>
+<li id="src-99">Mozilla Bugzilla 2082645, D-Trust ETSI audit finding 2, resolved
+fixed - Mozilla Bugzilla - <a
+href="https://bugzilla.mozilla.org/show_bug.cgi?id=2082645"
+class="uri">https://bugzilla.mozilla.org/show_bug.cgi?id=2082645</a> -
+as of 2026-11-29</li>
+<li id="src-100">CCADB incident report page - CCADB - <a
+href="https://www.ccadb.org/cas/incident-report"
+class="uri">https://www.ccadb.org/cas/incident-report</a> - as of
+2026-11-29</li>
+<li id="src-101">Netlock Issues List thread, dev-security-policy list - Mozilla - <a
+href="https://groups.google.com/a/mozilla.org/g/dev-security-policy"
+class="uri">https://groups.google.com/a/mozilla.org/g/dev-security-policy</a>
+- as of 2026-11-29</li>
+<li id="src-102">CA Certificate Compliance bugs changed since 21 November 2026 -
+Mozilla Bugzilla - <a
+href="https://bugzilla.mozilla.org/rest/bug?product=CA%20Program&amp;component=CA%20Certificate%20Compliance&amp;chfieldfrom=2026-11-21&amp;include_fields=id,summary,status,resolution,last_change_time"
+class="uri">https://bugzilla.mozilla.org/rest/bug?product=CA%20Program&amp;component=CA%20Certificate%20Compliance&amp;chfieldfrom=2026-11-21&amp;include_fields=id,summary,status,resolution,last_change_time</a>
+- as of 2026-11-29</li>
 </ol>
   <p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p></article>
 
