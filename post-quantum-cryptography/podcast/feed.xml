@@ -18,6 +18,15 @@
       <itunes:category text="Mathematics" />
     </itunes:category>
     <item>
+      <title>PQC Migration: State of Affairs Since the October Update</title>
+      <description>## About This Report</description>
+      <guid isPermaLink="false">https://research.perikron.com/pqc/podcast/diff-2026-12-05/post-quantum-cryptography-state-2026-12-05.mp3</guid>
+      <pubDate>Sat, 05 Dec 2026 20:00:00 -0400</pubDate>
+      <enclosure url="https://research.perikron.com/pqc/podcast/diff-2026-12-05/post-quantum-cryptography-state-2026-12-05.mp3" length="12136749" type="audio/mpeg" />
+      <itunes:duration>0:25:17</itunes:duration>
+      <podcast:transcript url="https://research.perikron.com/pqc/podcast/diff-2026-12-05/post-quantum-cryptography-state-2026-12-05.vtt" type="text/vtt" />
+    </item>
+    <item>
       <title>PQC Mathematics: State of Affairs Since the October Update</title>
       <description>## About This Report</description>
       <guid isPermaLink="false">https://research.perikron.com/pqm/podcast/diff-2026-12-05/post-quantum-mathematics-state-2026-12-05.mp3</guid>
