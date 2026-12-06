@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "register": "PQC Readiness Register",
-  "generated": "2026-11-29",
-  "commit": "c7dbd8a",
+  "generated": "2026-12-05",
+  "commit": "1317666",
   "statuses": [
     "none",
     "planned",
