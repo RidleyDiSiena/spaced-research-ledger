@@ -1,0 +1,122 @@
+/* Spaced Research Ledger -- console skin (added 2026-12-05).
+   The look of the PQC-Card and PQC Tutorial sites: a left rail with
+   sub-menus, two themes (Blue, Classic), Antonio / Figtree / JetBrains Mono.
+   It loads AFTER site.css and works by restating site.css's custom
+   properties per theme, so the page components (cards, tables, chips,
+   pager) keep their rules and only change colour. Both themes are dark. */
+
+:root {
+  --f-display: "Antonio", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --f-body: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-ui: var(--f-body);
+  --font-mono: var(--f-mono);
+  /* Classic (original console colours) is the base; Blue overrides below. */
+  color-scheme: dark;
+  --ground: #000000; --panel: #0c0b14; --panel-2: #17152a; --line: #2a2740;
+  --peach: #ff9966; --gold: #ffcc66; --lavender: #cc99cc; --sky: #99ccff;
+  --rail-1: var(--peach); --rail-2: var(--sky); --rail-3: var(--gold);
+  --rail-trim: var(--lavender); --rail-ink: #000000; --rail-on: #f3e9dc;
+  --rail-sub: var(--panel-2); --rail-sub-ink: #f3e9dc;
+  --head: var(--peach); --head-2: var(--gold);
+  --ink: #f3e9dc; --ink-strong: #ffffff; --ink-2: #eadfce; --ink-3: #c8b9a9;
+  --ink-mute: #8f8577; --rule: #2a2740; --rule-soft: #1d1b30;
+  --paper: var(--ground); --paper-2: var(--panel);
+  --link: var(--sky); --link-visited: #b9a5d8;
+  --glow: transparent;
+}
+:root[data-theme="blue"] {
+  --ground: #01030a; --panel: #050d1e; --panel-2: #0b1834; --line: #1a2b52;
+  --rail-1: #1f47bf; --rail-2: #1f47bf; --rail-3: #1f47bf;
+  --rail-trim: #2a2f8c; --rail-ink: #eef5ff; --rail-on: #8ccfff;
+  --rail-sub: #2c62dc; --rail-sub-ink: #eef5ff;
+  --head: #78b4ff; --head-2: #9cccff;
+  --ink: #e4efff; --ink-strong: #ffffff; --ink-2: #d3e3fb; --ink-3: #a6bcdc;
+  --ink-mute: #7f95b5; --rule: #1a2b52; --rule-soft: #0f1d3c;
+  --link: #8ccfff; --link-visited: #a9a3ff;
+  --glow: rgba(70, 150, 255, .45);
+}
+:root[data-theme="blue"] body {
+  background: radial-gradient(1200px 600px at 20% -10%, #081a3d 0%, transparent 60%), var(--ground);
+}
+
+body { background: var(--ground); color: var(--ink); font-family: var(--f-body); font-size: 1.0625rem; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- shell */
+.shell { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 22px;
+         max-width: 1320px; margin: 0 auto; padding: 0 16px 48px; align-items: start; }
+.pane { min-width: 0; }
+
+/* ----------------------------------------------------------------- rail */
+nav.rail { position: sticky; top: 12px; align-self: start; display: flex; flex-direction: column; gap: 4px;
+           max-height: calc(100vh - 24px); overflow-y: auto; padding-bottom: 4px; scrollbar-width: thin; }
+nav.rail .cap { height: 52px; background: var(--rail-trim); border-radius: 26px 26px 0 26px; flex: 0 0 auto; }
+nav.rail .foot { height: 36px; background: var(--rail-trim); border-radius: 0 0 0 26px; flex: 0 0 auto; }
+nav.rail a { display: block; text-decoration: none; color: var(--rail-ink); background: var(--rail-2);
+             font: 600 .9rem/1 var(--f-display); letter-spacing: .08em; text-transform: uppercase;
+             text-align: right; padding: 11px 12px 9px; }
+nav.rail > a:nth-of-type(3n+1), nav.rail .grp:nth-of-type(3n+1) > a.g { background: var(--rail-1); }
+nav.rail > a:nth-of-type(3n), nav.rail .grp:nth-of-type(3n) > a.g { background: var(--rail-3); }
+nav.rail a:hover, nav.rail a.on { background: var(--ink); color: var(--ground); }
+nav.rail .lbl { font: 600 .68rem/1 var(--f-display); letter-spacing: .14em; text-transform: uppercase;
+                color: var(--ink-mute); text-align: right; padding: 12px 12px 2px; }
+nav.rail .grp { display: flex; flex-direction: column; gap: 2px; }
+nav.rail .grp .sub { display: none; flex-direction: column; gap: 2px; padding-left: 10px; }
+nav.rail .grp.open .sub { display: flex; }
+nav.rail .grp .sub a { background: var(--rail-sub); color: var(--rail-sub-ink); font-size: .74rem;
+                       padding: 7px 10px 6px; letter-spacing: .05em; line-height: 1.15; }
+nav.rail .grp .sub a:hover { background: var(--ink); color: var(--ground); }
+nav.rail .grp .sub a.on { background: var(--rail-on); color: var(--ground); font-weight: 700; }
+nav.rail .grp .g { position: relative; }
+nav.rail .grp.open .g::before { content: ""; position: absolute; left: 6px; top: 50%; width: 6px; height: 6px;
+                                border-radius: 3px; background: var(--ground); transform: translateY(-50%); }
+:root[data-theme="blue"] nav.rail a { box-shadow: inset 0 0 12px rgba(110, 170, 255, .35); }
+:root[data-theme="blue"] nav.rail a:hover, :root[data-theme="blue"] nav.rail a.on { background: var(--rail-on); color: #021024; }
+nav.rail a.ext { background: transparent; color: var(--link); box-shadow: none; border: 1px solid var(--line);
+                 font-size: .78rem; }
+nav.rail a.ext:hover { background: var(--ink); color: var(--ground); }
+nav.rail a.ext::after { content: " \2197"; }
+
+/* --------------------------------------------------------------- header */
+.masthead { border-bottom: 0; padding: 22px 0 6px; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+            gap: 4px 16px; align-items: center; }
+.masthead .bar { grid-column: 1 / -1; display: flex; align-items: flex-end; gap: 10px; margin-bottom: 6px; }
+.masthead .bar i { display: block; height: 34px; }
+.masthead .bar .elbow { width: 110px; background: var(--rail-1); border-radius: 17px 0 0 17px; flex: 0 0 auto; }
+.masthead .bar .seg { flex: 1 1 auto; background: var(--rail-trim); border-radius: 0 17px 17px 0; min-width: 40px; }
+.masthead .bar .seg.b { flex: 0 0 90px; background: var(--rail-3); border-radius: 0; }
+:root[data-theme="blue"] .masthead .bar .elbow { background: linear-gradient(180deg, #5c9ef2, #2f6fd8); box-shadow: 0 0 14px var(--glow); }
+.wordmark { color: var(--head); font: 700 1.1rem/1 var(--f-display); letter-spacing: .14em; }
+.crumbs { grid-column: 1 / -1; color: var(--ink-mute); }
+.crumbs a { color: var(--ink-mute); }
+.thm { display: inline-flex; gap: 6px; }
+.thm button { font: 600 .74rem/1 var(--f-display); letter-spacing: .1em; text-transform: uppercase; cursor: pointer;
+              border: 0; border-radius: 999px; padding: 8px 14px 7px; background: var(--panel-2); color: var(--ink-3); }
+.thm button[aria-pressed="true"] { background: var(--rail-on); color: var(--ground); }
+:root:not([data-theme="blue"]) .thm button[aria-pressed="true"] { background: var(--gold); }
+
+/* --------------------------------------------------------------- content */
+h1, h2, h3 { font-family: var(--f-display); text-transform: uppercase; letter-spacing: .04em; }
+h1 { color: var(--head); text-shadow: 0 0 18px var(--glow); }
+h2 { color: var(--ink); }
+h3, h4 { color: var(--head-2); }
+main { margin: 0; max-width: var(--measure); padding: 2rem 0 3rem; }
+body.wide main { max-width: none; }
+.kicker, .updated { font-family: var(--f-mono); color: var(--ink-mute); }
+footer.colophon { border-top: 6px solid var(--rail-trim); margin-top: 2rem; }
+.banner img, .mark img { max-width: 100%; height: auto; background: #fff; border-radius: 6px; padding: 6px; }
+code, pre, .mono { font-family: var(--f-mono); }
+
+/* ---------------------------------------------------------------- narrow */
+@media (max-width: 860px) {
+  .shell { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  nav.rail { position: static; flex-direction: row; flex-wrap: wrap; gap: 6px; max-height: none; overflow: visible; }
+  nav.rail .cap, nav.rail .foot { display: none; }
+  nav.rail .grp { flex-direction: row; flex-wrap: wrap; }
+  nav.rail .grp .sub { padding-left: 0; flex-direction: row; flex-wrap: wrap; }
+  nav.rail a { border-radius: 999px; padding: 7px 11px; font-size: .74rem; text-align: center; }
+  nav.rail .lbl { display: none; }
+  .masthead .bar .elbow { width: 70px; }
+}
+@media print { nav.rail, .thm { display: none; } .shell { display: block; } }
