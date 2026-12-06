@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "register": "PQC Readiness Register",
-  "generated": "2026-12-05",
+  "generated": "2026-12-06",
   "commit": "11d1b22",
   "statuses": [
     "none",
@@ -3165,7 +3165,7 @@
               "as_of": "2026-11-11",
               "confidence": null,
               "checked_on": "2026-11-15",
-              "note": "Patrol R2 2026-11-15 (register slice R2). Maven Central bcprov-jdk18on latest and release 1.87, lastUpdated 2026-11-11. bc-java tags list r1rv87 dated Nov 12, 2026 (first tag after r1rv86v2 of 2026-10-07). No release notes for 1.87 were readable (GitHub releases page empty; bouncycastle.org download page truncated; search found nothing), so the post-quantum and TLS group content of 1.87 is UNCHECKED. No cell moves on this pass: the ml-kem/fips experimental cell rests on bc-fips, and bc-fips is still 2.1.3 on Maven. Re-check 1.87 release notes before any cell change."
+              "note": "Patrol R2 2026-11-15 (register slice R2). Maven Central bcprov-jdk18on latest and release 1.87, lastUpdated 2026-11-11. bc-java tags list r1rv87 dated Nov 12, 2026 (first tag after r1rv86v2 of 2026-10-07). No release notes for 1.87 were readable (GitHub releases page empty; bouncycastle.org download page truncated; search found nothing), so the post-quantum and TLS group content of 1.87 was UNCHECKED on that pass. Read 2026-12-06 from the bouncycastle.org 1.87 release page (dated 2026-11-11): BCJSSE now offers the X25519MLKEM768 hybrid first by default; HPKE gains new ML-KEM hybrids; ML-KEM and ML-DSA keys from other providers are accepted; no pure ML-KEM group and no SLH-DSA item is named. No status changes. The ml-kem/fips experimental cell rests on bc-fips, and bc-fips is still 2.1.3 on Maven."
             }
           ]
         },
@@ -3516,7 +3516,7 @@
               "note": ""
             }
           ],
-          "note": "CANDIDATES_DEFAULT ends with X25519MLKEM768 at 1.85 (r1rv85); still there at 1.86."
+          "note": "CANDIDATES_DEFAULT ends with X25519MLKEM768 at 1.85 (r1rv85); still there at 1.86. Patrol 2026-12-06: the 1.87 release page (2026-11-11) says BCJSSE now offers this hybrid first by default, with no extra round trip; the status is unchanged, only its position in the offer."
         },
         {
           "algorithm": "secp256r1mlkem768",
@@ -4491,8 +4491,8 @@
         }
       ],
       "current": {
-        "version": "10.0.14",
-        "as_of": "2026-10-25",
+        "version": "11.0.0",
+        "as_of": "2026-11-10",
         "evidence": [
           {
             "claim": null,
@@ -4531,7 +4531,7 @@
             "note": "Patrol 2026-11-01, two passes: releases-index.json now has 11.0 at 11.0.0-rc.3 (go-live), 10.0 at 10.0.14 (active), 9.0.22 and 8.0.33 (maintenance), all 2026-10-25; dotnet/core's commit log has the matching OOB security release commit (#10661, 2026-10-25) and nothing release-related after it. No GA yet; the SYSLIB5006 gate re-check still waits for it."
           }
         ],
-        "note": "Newest STABLE on 2026-11-01: 10.0.14 (2026-10-25, an out-of-band security release, nothing post-quantum); 11.0 is at 11.0.0-rc.3 (2026-10-25, go-live, security-only), GA still expected November 2026. The rest of this note is the 2026-10-15 reading. Newest STABLE on 2026-10-15 (the releases index: 10.0 is the active channel at 10.0.13; 11.0 is at 11.0.0-rc.2, support phase go-live, GA expected November 2026). The .NET 11 RC 2 post-quantum additions (CompositeMLKem, Hpke, EnvelopedCms ML-KEM recipients) are in `releases` and are not cells: the first is not a row, the second has no ML-KEM suite yet, and the third has no column (CMS KEM recipients are the proposed `kem-recipient` column of the 2026-10-04 review, still the user's decision)."
+        "note": "Newest STABLE on 2026-12-06: 11.0.0 GA (2026-11-10, releases-index.json, channel 11.0 active; the 10.0 line is at 10.0.15, same date, security release). Gate check 2026-12-06: release/11.0 Experimentals.cs still defines SYSLIB5006 as the PQC diagnostic, so MLDsa, SlhDsa and CompositeMLDsa stay experimental at GA; the Learn .NET 11 libraries page marks CompositeMLKem (SYSLIB5006) and Hpke (SYSLIB5009) experimental. Earlier reading: Newest STABLE on 2026-11-01: 10.0.14 (2026-10-25, an out-of-band security release, nothing post-quantum); 11.0 is at 11.0.0-rc.3 (2026-10-25, go-live, security-only), GA still expected November 2026. The rest of this note is the 2026-10-15 reading. Newest STABLE on 2026-10-15 (the releases index: 10.0 is the active channel at 10.0.13; 11.0 is at 11.0.0-rc.2, support phase go-live, GA expected November 2026). The .NET 11 RC 2 post-quantum additions (CompositeMLKem, Hpke, EnvelopedCms ML-KEM recipients) are in `releases` and are not cells: the first is not a row, the second has no ML-KEM suite yet, and the third has no column (CMS KEM recipients are the proposed `kem-recipient` column of the 2026-10-04 review, still the user's decision)."
       },
       "roll_up": {
         "kem": "available",
@@ -6037,6 +6037,22 @@
       ],
       "version_pattern": null,
       "releases": [
+        {
+          "version": "3.5.0",
+          "date": "2026-12-02",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://www.haproxy.org/download/3.5/src/CHANGELOG",
+              "url": null,
+              "as_of": "2026-12-02",
+              "confidence": null,
+              "checked_on": "2026-12-06",
+              "note": "Patrol R3 2026-12-06. Feature release headed 3.5.0, dated 2026/12/02, the first stable line of the 3.5 branch (previously 3.5-dev). Its section has 15 ssl/TLS subject lines (SSLKEYLOGFILE warnings, crt-list duplicate-config verify and ALPN fixes, session resumption and client-cert fixes, EC point check in jwe); none names ML-KEM, MLKEM, X25519MLKEM768, SecP groups or AWS-LC/OpenSSL group names. The 3.5-dev9 registered-group table (commit c808988fa187, 2026-10-06) is not confirmed as a 3.5.0 subject line; a search for a 3.5.0 post-quantum announcement found none. Cells unchanged; the post-quantum availability note (Enterprise 3.2+, Community Performance Packages from 3.3) is re-confirmed by the vendor blog, updated 2026-12-03."
+            }
+          ]
+        },
         {
           "version": "3.4.9",
           "date": "2026-11-26",
@@ -9189,6 +9205,38 @@
       "version_pattern": "Node\\.js\\s+v?(\\d+\\.\\d+(?:\\.\\d+)?)",
       "releases": [
         {
+          "version": "26.14.0",
+          "date": "2026-11-30",
+          "lts": true,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://nodejs.org/en/blog/release/v26.14.0",
+              "url": null,
+              "as_of": "2026-11-30",
+              "confidence": null,
+              "checked_on": "2026-12-06",
+              "note": "Patrol 2026-12-06 (R5). Node.js 26.14.0 'Lithium' (LTS), 2026-11-30; no security-release notice or CVE list on the post. dist/index.json: openssl 3.5.9 (unchanged from 26.13.1). Crypto lines are Web Crypto, BoringSSL-path and provider-isolation work (e.g. 'crypto: remove KEM key locking', 'crypto: wire up SHA-3 with BoringSSL', 'tls: configure TLS 1.3 ciphers with BoringSSL'). No changelog line names ML-KEM, ML-DSA, X25519, hybrid or a TLS group. Nothing post-quantum changes."
+            }
+          ]
+        },
+        {
+          "version": "24.23.0",
+          "date": "2026-11-30",
+          "lts": true,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://nodejs.org/en/blog/release/v24.23.0",
+              "url": null,
+              "as_of": "2026-11-30",
+              "confidence": null,
+              "checked_on": "2026-12-06",
+              "note": "Patrol 2026-12-06 (R5). Node.js 24.23.0 'Krypton' (LTS), 2026-11-30. One CVE referenced (CVE-2026-106072, in a changelog doc commit). dist/index.json: openssl 3.5.9 (unchanged from 24.22.x). No changelog line names ML-KEM or a hybrid group; the 'split hybrid keys' and 'skip DH checks for recognized groups' lines are Web Crypto housekeeping. Nothing post-quantum changes."
+            }
+          ]
+        },
+        {
           "version": "26.13.1",
           "date": "2026-11-10",
           "lts": true,
@@ -10344,6 +10392,22 @@
       "version_pattern": "OpenSSL\\s+(\\d+\\.\\d+(?:\\.\\d+)?)",
       "releases": [
         {
+          "version": "4.1.1",
+          "date": "2026-12-01",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://groups.google.com/a/openssl.org/g/openssl-announce/c/sMop1tjEs90",
+              "url": null,
+              "as_of": "2026-12-01",
+              "confidence": null,
+              "checked_on": "2026-12-06",
+              "note": "Patrol 2026-12-06 (R5). OpenSSL Release Announcement for 4.1.1, 4.0.4, 3.5.10, 3.0.24, 1.1.1zk and 1.0.2zt, dated 2026-12-01 on openssl-announce. 16 unique CVEs on 4.1.1 and 4.0.4; 3.5.10 carries 13; 3.0.24, 1.1.1zk and 1.0.2zt are premium-support-only fixes. Five CVEs have QUIC in their titles (CVE-2026-88822, -95691, -124709, -107494, -84785); CVE-2026-123780 (ECH transcript buffer) covers TLS and DTLS servers. Two known DTLS 1.3 issues fixed (secondary report). No CVE title read names ML-KEM or ML-DSA; CHANGES.md and NEWS.md at the 4.1.1 tag were not read, so the post-quantum cells are unchanged on the evidence read, not checked line by line. openssl-library.org post not found by search."
+            }
+          ]
+        },
+        {
           "version": "4.1.0",
           "date": "2026-10-23",
           "lts": false,
@@ -10850,8 +10914,8 @@
       "rejected": [],
       "derives_from": [],
       "current": {
-        "version": "4.1.0",
-        "as_of": "2026-10-23",
+        "version": "4.1.1",
+        "as_of": "2026-12-01",
         "evidence": [
           {
             "claim": null,
@@ -10962,7 +11026,7 @@
             "note": ""
           }
         ],
-        "note": "The newest STABLE release tag: 4.1.0, a feature release published 2026-10-23 (patrol 2026-10-25; was 4.0.3 of 2026-09-29 from 2026-10-04 to 2026-10-18, and 4.0.2 before that). 4.1.0 follows alpha1 (09-09), beta1 (09-23) and beta2 (10-09); no beta3 was cut. No 4.0.4, 3.6.6 or 3.5.10 exists on 2026-10-25 (GitHub releases and tags both read). What 4.1 changes for post-quantum, from NEWS.md at the tag and the 4.1 branch's CHANGES.md: performance only (\"Added optimized ML-DSA and ML-KEM NTT operations on ppc64le; optimized ML-DSA operations on x86_64; AVX-512-optimized SHAKE x4 operations for ML-DSA on x86_64\"), plus a FIPS provider change that makes every fips=yes algorithm expose the fips-indicator and notes that algorithms advertised fips=no, \"including X448MLKEM1024, remain unapproved\". The 4.1.0 TLS group table (providers/common/capabilities.c) and TLS_DEFAULT_GROUP_LIST (ssl/t1_lib.c, read at the tag) are the same as 4.0's: X25519MLKEM768, SecP256r1MLKEM768, curveSM2MLKEM768 lead the default list; MLKEM512/768/1024 available, not default. The MLKEM512X25519 and SecP256r1MLKEM512 groups are on master (4.2) only. Note that OpenSSL maintains several branches at once -- 3.4.8, 3.5.9, 3.6.5 and 4.0.3 all shipped on 2026-09-29, fixing the same set of CVEs (the 3.0 series, end of life since 2026-09-07, got none of them) -- so \"current\" here means the newest line, and a downstream pinned to 3.5 is on a SUPPORTED branch rather than an abandoned one (3.5 is LTS to 2030-04-08); a downstream on 4.0 is one feature release behind, not unsupported. The 3.0 series reached end of life on 2026-09-07 (3.0.22 was its last release), so a downstream still on 3.0 IS on an abandoned branch. Propagation should be read with that in mind: behind is not the same as unsupported, except for 3.0."
+        "note": "Patrol 2026-12-06 (R5): the newest STABLE release is 4.1.1, announced 2026-12-01 (see releases). The text below was written for 4.1.0 and is kept as history. The newest STABLE release tag: 4.1.0, a feature release published 2026-10-23 (patrol 2026-10-25; was 4.0.3 of 2026-09-29 from 2026-10-04 to 2026-10-18, and 4.0.2 before that). 4.1.0 follows alpha1 (09-09), beta1 (09-23) and beta2 (10-09); no beta3 was cut. No 4.0.4, 3.6.6 or 3.5.10 exists on 2026-10-25 (GitHub releases and tags both read). What 4.1 changes for post-quantum, from NEWS.md at the tag and the 4.1 branch's CHANGES.md: performance only (\"Added optimized ML-DSA and ML-KEM NTT operations on ppc64le; optimized ML-DSA operations on x86_64; AVX-512-optimized SHAKE x4 operations for ML-DSA on x86_64\"), plus a FIPS provider change that makes every fips=yes algorithm expose the fips-indicator and notes that algorithms advertised fips=no, \"including X448MLKEM1024, remain unapproved\". The 4.1.0 TLS group table (providers/common/capabilities.c) and TLS_DEFAULT_GROUP_LIST (ssl/t1_lib.c, read at the tag) are the same as 4.0's: X25519MLKEM768, SecP256r1MLKEM768, curveSM2MLKEM768 lead the default list; MLKEM512/768/1024 available, not default. The MLKEM512X25519 and SecP256r1MLKEM512 groups are on master (4.2) only. Note that OpenSSL maintains several branches at once -- 3.4.8, 3.5.9, 3.6.5 and 4.0.3 all shipped on 2026-09-29, fixing the same set of CVEs (the 3.0 series, end of life since 2026-09-07, got none of them) -- so \"current\" here means the newest line, and a downstream pinned to 3.5 is on a SUPPORTED branch rather than an abandoned one (3.5 is LTS to 2030-04-08); a downstream on 4.0 is one feature release behind, not unsupported. The 3.0 series reached end of life on 2026-09-07 (3.0.22 was its last release), so a downstream still on 3.0 IS on an abandoned branch. Propagation should be read with that in mind: behind is not the same as unsupported, except for 3.0."
       },
       "roll_up": {
         "kem": "available",
@@ -11113,6 +11177,22 @@
       ],
       "version_pattern": "cryptography\\s*>?=?\\s*(\\d+(?:\\.\\d+)*)",
       "releases": [
+        {
+          "version": "51.0.1",
+          "date": "2026-12-04",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://pypi.org/pypi/cryptography/51.0.1/json",
+              "url": null,
+              "as_of": "2026-12-04",
+              "confidence": null,
+              "checked_on": "2026-12-06",
+              "note": "Stable on PyPI: info.version 51.0.1, first wheel uploaded 2026-12-04T04:08:48Z, not yanked. The project changelog's 51.0.1 section (read 2026-12-06) names no ML-KEM, ML-DSA or SLH-DSA item. The 52.0.0 section on main (unreleased) names only OpenSSH ssh-mldsa44-ed25519 certificate keys. No cell changed."
+            }
+          ]
+        },
         {
           "version": "50.0.2",
           "date": "2026-09-30",
@@ -11633,6 +11713,38 @@
       "version_pattern": "[Rr]ustls\\s+(\\d+\\.\\d+(?:\\.\\d+)?)",
       "releases": [
         {
+          "version": "0.23.48",
+          "date": "2026-12-03",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://github.com/rustls/rustls/releases/tag/v%2F0.23.48",
+              "url": null,
+              "as_of": "2026-12-03",
+              "confidence": null,
+              "checked_on": "2026-12-06",
+              "note": "Stable (GitHub published_at 2026-12-03T18:59:08Z). Post-quantum items: \"Always prefer post-quantum key exchange\" (#3484); the aws-lc-rs provider prefers X25519MLKEM768 regardless of crate features; rustls::crypto::ring::default_provider() deprecated because ring has no post-quantum algorithms (#3487). Default-group item: \"Prefer P-384 for classical key exchange\" (#3491), P-384 now ahead of X25519 and P-256 in the classical preference; the release page says the hybrid still comes first for aws-lc-rs. No cell changed; the default-group order is for the user's check."
+            }
+          ]
+        },
+        {
+          "version": "0.23.47",
+          "date": "2026-12-02",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://github.com/rustls/rustls/releases/tag/v%2F0.23.47",
+              "url": null,
+              "as_of": "2026-12-02",
+              "confidence": null,
+              "checked_on": "2026-12-06",
+              "note": "Stable (published_at 2026-12-02T12:05:25Z). Bug fixes and QUIC API items: TLS 1.3 server early-data EndOfEarlyData check (related advisory GHSA-2mjx-qc3c-rqvc), QUIC NewSessionTicket with max_early_data_size 0, read_hs deprecation. No post-quantum or key-exchange-group item. No cell changed."
+            }
+          ]
+        },
+        {
           "version": "0.23.46",
           "date": "2026-10-14",
           "lts": false,
@@ -11977,6 +12089,22 @@
       ],
       "version_pattern": null,
       "releases": [
+        {
+          "version": "1.7.15",
+          "date": "2026-12-04",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://github.com/aws/s2n-tls/releases/tag/v1.7.15",
+              "url": null,
+              "as_of": "2026-12-04",
+              "confidence": null,
+              "checked_on": "2026-12-06",
+              "note": "Stable (published_at 2026-12-04T21:54:18Z, not a prerelease). Release summary: the Rust crate exports s2n_tls::PKG_VERSION. Post-quantum items: #6150 \"feat: add CloudFront upstream PQ-KX security policies\"; #6206 \"enable ML-DSA with AWS-LC-FIPS 4 and stop offering it when unsupported\"; #6194 ML-DSA certificate-key metrics. No ML-KEM or groups-offered item on the page. Cells were not re-read this pass; no cell changed here."
+            }
+          ]
+        },
         {
           "version": "1.7.14",
           "date": "2026-11-13",

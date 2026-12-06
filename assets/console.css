@@ -71,6 +71,14 @@ nav.rail .grp .sub a.on { background: var(--rail-on); color: var(--ground); font
 nav.rail .grp .g { position: relative; }
 nav.rail .grp.open .g::before { content: ""; position: absolute; left: 6px; top: 50%; width: 6px; height: 6px;
                                 border-radius: 3px; background: var(--ground); transform: translateY(-50%); }
+/* Blue theme: categories cycle through blues, purples and cyans so the groups read as separate. */
+:root[data-theme="blue"] nav.rail > a:nth-of-type(5n+1), :root[data-theme="blue"] nav.rail .grp:nth-of-type(5n+1) { --c: #1f47bf; }
+:root[data-theme="blue"] nav.rail > a:nth-of-type(5n+2), :root[data-theme="blue"] nav.rail .grp:nth-of-type(5n+2) { --c: #5a3fc0; }
+:root[data-theme="blue"] nav.rail > a:nth-of-type(5n+3), :root[data-theme="blue"] nav.rail .grp:nth-of-type(5n+3) { --c: #0d7a99; }
+:root[data-theme="blue"] nav.rail > a:nth-of-type(5n+4), :root[data-theme="blue"] nav.rail .grp:nth-of-type(5n+4) { --c: #2f6fd8; }
+:root[data-theme="blue"] nav.rail > a:nth-of-type(5n), :root[data-theme="blue"] nav.rail .grp:nth-of-type(5n) { --c: #7a3fa8; }
+:root[data-theme="blue"] nav.rail > a, :root[data-theme="blue"] nav.rail .grp > a.g { background: var(--c, #1f47bf); }
+:root[data-theme="blue"] nav.rail .grp .sub a:not(.on):not(:hover) { background: color-mix(in srgb, var(--c, #1f47bf) 72%, #ffffff); }
 :root[data-theme="blue"] nav.rail a { box-shadow: inset 0 0 12px rgba(110, 170, 255, .35); }
 :root[data-theme="blue"] nav.rail a:hover, :root[data-theme="blue"] nav.rail a.on { background: var(--rail-on); color: #021024; }
 nav.rail a.ext { background: transparent; color: var(--link); box-shadow: none; border: 1px solid var(--line);

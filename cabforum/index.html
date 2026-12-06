@@ -28,33 +28,33 @@
     <p class="kicker">Research Topic</p>
     <h1>CA/Browser Forum Tracker</h1>
     <p class="standfirst">A five-part survey of the body that decides what a publicly trusted certificate may contain and how long it may live: the ballots of each working group, the browser root programs that enforce them, and the revocation and transparency mechanisms underneath. Tracks the five states a rule passes through, because a ballot that passes its vote is not yet a requirement.</p>
-    <p class="updated">Last updated: 2026-11-29</p>
+    <p class="updated">Last updated: 2026-12-06</p>
   </div>
 
 <ul class="cards">
   <li class="card">
     <p class="card-title"><a href="01-server-certificate-working-group.html">Part 1 &mdash; Server Certificate Working Group</a></p>
-    <p class="card-meta"><a href="latest/01-server-certificate-working-group.pdf">PDF</a> <span>Last updated: 2026-11-29</span></p>
+    <p class="card-meta"><a href="latest/01-server-certificate-working-group.pdf">PDF</a> <span>Last updated: 2026-12-06</span></p>
   </li>
   <li class="card">
     <p class="card-title"><a href="02-code-signing-working-group.html">Part 2 &mdash; Code Signing Working Group</a></p>
-    <p class="card-meta"><a href="latest/02-code-signing-working-group.pdf">PDF</a> <span>Last updated: 2026-11-29</span></p>
+    <p class="card-meta"><a href="latest/02-code-signing-working-group.pdf">PDF</a> <span>Last updated: 2026-12-06</span></p>
   </li>
   <li class="card">
     <p class="card-title"><a href="03-smime-working-group.html">Part 3 &mdash; S/MIME Working Group</a></p>
-    <p class="card-meta"><a href="latest/03-smime-working-group.pdf">PDF</a> <span>Last updated: 2026-11-29</span></p>
+    <p class="card-meta"><a href="latest/03-smime-working-group.pdf">PDF</a> <span>Last updated: 2026-12-06</span></p>
   </li>
   <li class="card">
     <p class="card-title"><a href="04-public-trust-programs.html">Part 4 &mdash; Public Trust Programs</a></p>
-    <p class="card-meta"><a href="latest/04-public-trust-programs.pdf">PDF</a> <span>Last updated: 2026-11-29</span></p>
+    <p class="card-meta"><a href="latest/04-public-trust-programs.pdf">PDF</a> <span>Last updated: 2026-12-06</span></p>
   </li>
   <li class="card">
     <p class="card-title"><a href="05-revocation-and-transparency.html">Part 5 &mdash; Revocation and Transparency</a></p>
-    <p class="card-meta"><a href="latest/05-revocation-and-transparency.pdf">PDF</a> <span>Last updated: 2026-11-29</span></p>
+    <p class="card-meta"><a href="latest/05-revocation-and-transparency.pdf">PDF</a> <span>Last updated: 2026-12-06</span></p>
   </li>
   <li class="card">
     <p class="card-title"><a href="06-governance-security-and-standards.html">Part 6 &mdash; Governance, Network Security and Standards</a></p>
-    <p class="card-meta"><a href="latest/06-governance-security-and-standards.pdf">PDF</a> <span>Last updated: 2026-11-29</span></p>
+    <p class="card-meta"><a href="latest/06-governance-security-and-standards.pdf">PDF</a> <span>Last updated: 2026-12-06</span></p>
   </li>
 </ul>
 
@@ -80,29 +80,34 @@ its rules <a class="cite" href="#src-1">[1]</a>.</p>
 <p>The collection has six parts. Every part stands on its own, and every
 statement carries a numbered citation to a public source. Where two
 sources disagree, the disagreement is reported rather than resolved.
-This edition replaces the one of 22 November, and it is refreshed each
+This edition replaces the one of 29 November, and it is refreshed each
 week that the Forum’s public record shows a change.</p>
-<p>The eMudhra key compromise is still the thread that runs through this
-edition. A certificate authority’s intermediate keys turned out to be
-recoverable. Three programs removed one of its roots, and Apple has
-since removed five macOS roots.</p>
-<p>The authority has announced its exit from public website
-certificates. Its full incident report was posted on 10 November, one
-day after the date it had promised. The bug that tracks the compromise
-remains open.</p>
-<p>Parts 4 and 5 carry that story, and Part 1 carries the first draft
-rule written in response to it.</p>
-<p>Several items moved in the week to 29 November, and some still
-conflict. Mozilla’s distrust bug for the eMudhra G1 root was resolved,
-with a TLS distrust date of 16 November. Microsoft’s deployment notice
-of 16 November documents the release of the removal of ten eMudhra
-roots, but device completion is not confirmed. Its description dates the
-changes to October, which conflicts with its own date.</p>
-<p>The D-Trust audit bugs have closed, and no new ETSI version or
-code-signing version has appeared. SC-105 is in intellectual property
-review until 2 December. The S/MIME group’s SMC020 is shown as Passed
-with no adoption date. The composite-signature standards are published
-as RFCs 10073 and 10082.</p>
+<p>The headline of this edition is a change in what the root programs
+will trust. On 3 December Chrome said it intends to stop trusting
+certificate authority keys that use ECDSA P-256 from 15 March 2027 <a class="cite" href="#src-4">[4]</a>.
+On 4 December Microsoft announced the same removal, for Windows on 23
+February 2027 and for Microsoft Edge on 15 March 2027 <a class="cite" href="#src-5">[5]</a>. Other
+Microsoft products have dates still being evaluated. Part 4 carries the
+decisions.</p>
+<p>The second item is a rule release. Ballot SC105 removes the High Risk
+Certificate Request language from the server certificate rules and from
+the extended validation rules. Its release on 2 December produced
+Baseline Requirements version 2.3.2 and Extended Validation Guidelines
+version 2.0.5 <a class="cite" href="#src-3">[3]</a>. The Forum’s own ballots page still prints the ballot
+under intellectual property review. Part 1 reports that gap.</p>
+<p>The eMudhra key compromise is still open behind these items. Three
+programs removed one of its roots, and Apple removed five macOS roots on
+9 November. Microsoft’s 16 November notice documents the removal of ten
+more, but device completion is not confirmed. The bug that tracks the
+compromise was changed again on 4 December and is still assigned. Parts
+4 and 5 carry that story.</p>
+<p>Several smaller items stand as they were. The network security ballot
+NS-010 version 2 is still listed in voting on the Forum’s pages, while
+the mailing list shows it passed in October. The code signing ballot
+CSC-034 is still shown in review, with no new version published. The
+S/MIME ballot SMC020 is still shown as Passed with no adoption date.</p>
+<p>A new cluster of DigiCert audit-finding bugs was filed from 2 to 4
+December. The new officers took office on 1 December.</p>
 <h2 id="how-to-read-a-forum-decision">1. How To Read a Forum
 Decision</h2>
 <p><em>One distinction governs this whole subject, and getting it wrong
@@ -123,6 +128,11 @@ be made about the same ballot, and only one of them means certificate
 authorities must do anything. This collection states the stage every
 time. Where a requirement has a future effective date, that date is
 given.</p>
+<p>SC105 shows the point. It passed its vote on 28 October, finished its
+review on 2 December, and published the same day. The release page
+states no effective date. The root program removals are a different kind
+of decision. They are not ballots at all, and they carry their own
+dates.</p>
 <p>The unit that carries through all of it is the ballot identifier.
 Those identifiers are stable and prefixed by working group, so SC is the
 Server Certificate group, CSC is Code Signing, SMC is S/MIME, NS is
@@ -134,57 +144,59 @@ layer.</em></p>
 busiest group, governing the certificates that secure websites. It
 covers the ballots and document versions, domain control validation, and
 certificate profiles, including the schedule that is cutting certificate
-lifetimes toward 47 days by 2029. One ballot, on removing high-risk
-language, passed on 28 October with 27 issuers in favour, and its
-intellectual property review runs from 2 November to 2 December.</p>
-<p>The post-quantum draft has been taken off the working group’s list.
-Ballot SC-107, a second version of the problem-report ballot, was opened
-for comments at the 5 November meeting. It is still in discussion on the
-Forum’s page, with no new date. This is the part to read first if you
-only read one.</p>
+lifetimes toward 47 days by 2029. This edition adds the SC105 release
+and version 2.3.2.</p>
+<p>Ballots SC-103 and SC-107 are still in discussion. The post-quantum
+draft is closed, and a new draft on key quality is open. The next hard
+deadline in validation falls on 15 December. This is the part to read
+first if you only read one.</p>
 <p><strong>Part 2, Code Signing Working Group.</strong> The rules for
-certificates that sign software. A smaller group, with one ballot that
-passed its vote on 27 October and is in intellectual property review,
-and one that is absent from the Forum’s public ballots page. The review
-notice for version 3.12.0 ended on 26 November, and the Documents page
-does not yet show it.</p>
+certificates that sign software. A smaller group, with nothing that
+moved in the week.</p>
+<p>Ballot CSC-034 passed its vote on 27 October and its review notice
+ran to 26 November. The ballots page still lists it in review. The
+Documents page still shows version 3.11, and version 3.12.0 has not
+appeared. The Forum’s own pages disagree about which version is current,
+so the part opens with a sourcing warning.</p>
 <p><strong>Part 3, S/MIME Working Group.</strong> The rules for
 certificates that sign and encrypt email. It is the one place in the
 Forum where post-quantum algorithms are already permitted in published
-requirements. Its newest ballot, SMC020, is shown as Passed on the
-ballot pages with no adoption date, and its release date of 20 November
-is a placeholder. The IETF has now published the composite-signature
-standards that its work relies on, RFC 10073 and RFC 10082.</p>
+requirements. The current published version is 1.0.16. Its newest
+ballot, SMC020, is shown as Passed, and version 1.0.17 carries a
+placeholder date of 20 November. The week was quiet, with no ballot in
+any stage before a vote, in voting, or in review.</p>
 <p><strong>Part 4, Public Trust Programs.</strong> The enforcement
 layer. Mozilla, Google, Microsoft and Apple each decide who is actually
 trusted, and their policies routinely demand more than the Forum does,
-earlier. This part covers their post-quantum plans, the incident record,
-and the emergency removal of the eMudhra root by three programs. It also
-covers Microsoft’s 16 November notice of the release of its ten-root
-eMudhra removal, with device completion not confirmed. It covers Apple’s
-removal of five macOS roots on 9 November, and the completion of the
-largest revocation, which now has its full incident report.</p>
+earlier. This edition adds the Chrome and Microsoft decisions to end
+trust in ECDSA P-256 CA keys.</p>
+<p>The part also covers the post-quantum trust path, the incident
+record, and the eMudhra removals. It records that the Microsoft
+announcement does not say whether code-signing chains are covered. No
+other root distrust, removal or inclusion decision dated 28 November to
+6 December was found.</p>
 <p><strong>Part 5, Revocation and Transparency.</strong> The two
 mechanisms for recovering from a certificate that should not exist. Both
 were exercised hard this autumn, revocation by a key compromise and a
 400,000-certificate clean-up, and transparency by a flood of
 proof-of-concept certificates that forced one operator to close its
-logs. This edition adds Chrome’s log-checkpoint rules, now in force, and
-an open argument over how fresh a log’s checkpoint must be. It also
-records the authorities whose bugs turned on blocking the tools that
-fetch their revocation lists, and the Let’s Encrypt production run
-planned for 10 November. The eMudhra key-compromise bug remains
-open.</p>
+logs. This edition records the eMudhra bug changing again on 4 December,
+GoDaddy’s delayed-revocation bug closing, and new bugs on revocation
+lists and status responses. No Chrome Certificate Transparency policy
+change was found in the window. The argument over how fresh a log’s
+checkpoint must be is still open.</p>
 <p><strong>Part 6, Governance, Network Security and Standards.</strong>
 It covers the Forum’s officers and new members, the network security
 requirements, and the IETF standards and audit regimes the guidelines
-depend on. Two composite-signature drafts have now received RFC numbers,
-RFC 10073 and RFC 10082. The network security ballot, NS-010 version 2,
-is the open conflict. The mailing list records a result of 14 October,
-with all sixteen voting issuers and all three voting consumers in
-favour. The Forum’s own pages still list the ballot in its voting
-period, while this tracker holds it as adopted, with its review ending
-13 November.</p>
+depend on. The officers elected in the autumn took office on 1
+December.</p>
+<p>The network security ballot, NS-010 version 2, is the open conflict.
+The mailing list records a result of 14 October, with all sixteen voting
+issuers and all three voting consumers in favour. The Forum’s own pages
+still list it in voting, while this tracker holds it as adopted, with
+its review having ended on 13 November. The part also records the new
+DigiCert audit-finding bugs and the composite-signature standards,
+published as RFCs 10073 and 10082.</p>
 <h2 id="what-this-collection-does-not-cover">3. What This Collection
 Does Not Cover</h2>
 <p><em>Scope boundaries, stated so that an absence is not read as a
@@ -196,7 +208,9 @@ Part 6 follows the IETF only where a draft becoming a standard changes
 what the Forum’s documents may cite.</p>
 <p>Each part records its own gaps in the relevant section, rather than
 leaving them silent. Where a Forum web page lags its own mailing list,
-the list is treated as the record and the lag is reported.</p>
+the list is treated as the record and the lag is reported. The Mozilla
+mailing list for security policy was not reachable in this edition’s
+window, so discussion there is not covered.</p>
 <h2 id="sources">Sources</h2>
 <ol type="1">
 <li id="src-1">CA/Browser Forum - CA/Browser Forum - <a
@@ -205,6 +219,19 @@ of 2026-11-01</li>
 <li id="src-2">All CA/Browser Forum Ballots - CA/Browser Forum - <a
 href="https://cabforum.org/ballots/"
 class="uri">https://cabforum.org/ballots/</a> - as of 2026-11-01</li>
+<li id="src-3">BRs/v2.3.2 Release - cabforum/servercert - <a
+href="https://github.com/cabforum/servercert/releases/tag/BRs/v2.3.2"
+class="uri">https://github.com/cabforum/servercert/releases/tag/BRs/v2.3.2</a>
+- as of 2026-12-06</li>
+<li id="src-4">Keeping HTTPS Connections Safe in Chrome - Google - <a
+href="https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+class="uri">https://blog.google/security/keeping-https-connections-safe-in-chrome/</a>
+- as of 2026-12-06</li>
+<li id="src-5">Program Requirements commit 1f1c79f - Microsoft Trusted Root Program
+- <a
+href="https://github.com/TrustedRootProgram/Program-Requirements/commit/1f1c79f"
+class="uri">https://github.com/TrustedRootProgram/Program-Requirements/commit/1f1c79f</a>
+- as of 2026-12-06</li>
 </ol>
   </article>
 

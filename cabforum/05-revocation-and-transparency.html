@@ -27,7 +27,7 @@
   <div class="titleblock">
     <p class="kicker">CA/Browser Forum Tracker &middot; Part 5</p>
     <h1>Revocation and Transparency</h1>
-    <p class="updated">Last updated: 2026-11-29</p>
+    <p class="updated">Last updated: 2026-12-06</p>
     <p class="actions"><a class="pdf" href="latest/05-revocation-and-transparency.pdf">Download PDF</a></p>
   </div>
 
@@ -66,14 +66,18 @@ public, so that a bad one can be found at all.</p>
 <p>Both were tested hard in October and November. Section 1 covers
 revocation. The eMudhra key compromise and GoDaddy’s mass revocation of
 more than 400,000 certificates came first, in October. Since then the
-work has moved into bugs about revocation lists and status responses.
-Between 22 and 29 November no revocation deadline and no Chrome
-Certificate Transparency policy changed, so the window’s news is bug
-movement and several closures.</p>
+work has moved into bugs about revocation lists and status
+responses.</p>
+<p>Between 29 November and 6 December no revocation deadline and no
+Chrome Certificate Transparency policy changed. The window’s news is bug
+movement, GoDaddy’s delayed-revocation bug closing, and a new Chrome and
+Microsoft decision to end trust in ECDSA P-256 CA keys, which Section 1
+records.</p>
 <p>Section 2 covers Certificate Transparency, where Chrome changed its
 policy on 1 November and an argument over how fresh a log’s checkpoint
-must be is still open. Section 3 covers Merkle Tree Certificates, a
-design that folds transparency into issuance itself.</p>
+must be is still open. No new Certificate Transparency news dated 29
+November to 6 December was found. Section 3 covers Merkle Tree
+Certificates, a design that folds transparency into issuance itself.</p>
 <p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="revocation-mechanisms-and-timelines">1. Revocation Mechanisms
 and Timelines</h2>
 <p><em>Revocation is the part of the certificate system that has never
@@ -102,17 +106,23 @@ The report also records revocations on 18 October and 7 November
 <p>Commenters then challenged the report on shared infrastructure, key
 extraction and consistency with its 2 November statements <a class="cite" href="#src-79">[79]</a>. These
 are commenters’ assertions, not findings by a root program. The bug was
-last changed on 23 November and is still assigned <a class="cite" href="#src-91">[91]</a>. Its most recent
-comment, from the Chrome Root Program, calls Chrome’s CRLSet blocking
-“emergency containment” and gives no new revocation date. That comment
-shows only a “1 month ago” posting date, so its date and the bug’s
-change date differ <a class="cite" href="#src-91">[91]</a>.</p>
+last changed on 23 November in the 29 November read <a class="cite" href="#src-91">[91]</a>. It was changed
+again on 4 December at 15:31 UTC and is still assigned <a class="cite" href="#src-97">[97]</a>. The comment
+feed read on 6 December shows no new revocation date, and the 4 December
+change is not tied to a visible comment, because the read was cut off at
+comment 65 <a class="cite" href="#src-97">[97]</a>.</p>
+<p>The most recent comment seen, from the Chrome Root Program, calls
+Chrome’s CRLSet blocking “emergency containment” and gives no new
+revocation date. That comment shows only a “1 month ago” posting date,
+so its date and the bug’s change date differ <a class="cite" href="#src-91">[91]</a>.</p>
 <p>Microsoft’s deployment notice, dated 16 November, documents a release
 that removes the remaining ten eMudhra roots from the Windows and
 Microsoft Edge trusted root lists <a class="cite" href="#src-90">[90]</a>. Its description dates the
 changes to October 2026, which conflicts with its own 16 November date
-<a class="cite" href="#src-90">[90]</a>. No source in the 29 November update shows that the removal has
-reached devices <a class="cite" href="#src-90">[90]</a>.</p>
+<a class="cite" href="#src-90">[90]</a>. No source read since then shows that the removal has reached
+devices <a class="cite" href="#src-90">[90]</a>. Apple’s removal page for the eMudhra roots still shows its
+9 November publication date and its macOS 27.2.1 wording, with no update
+in the window <a class="cite" href="#src-99">[99]</a>.</p>
 <p>Mozilla removed the root above the eight on 20 October, and Part 4
 records the other root program responses <a class="cite" href="#src-1">[1]</a>. Let’s Encrypt’s issuance
 software gained a check for small ECDSA scalars on 20 October, the first
@@ -152,10 +162,10 @@ theme <a class="cite" href="#src-11">[11]</a> <a class="cite" href="#src-12">[12
 <p>HARICA published two truncated lists after a disk filled on 29
 October, with a full report due 11 November <a class="cite" href="#src-8">[8]</a>. The bug was changed on
 14 November, when its next CRL update was due 20 November <a class="cite" href="#src-80">[80]</a>. It was
-changed again on 27 November, and its whiteboard now reads “Next update
+changed again on 27 November, and its whiteboard then read “Next update
 2027-01-22” <a class="cite" href="#src-88">[88]</a>. The 22 November update had recorded 20 November as
-that date <a class="cite" href="#src-82">[82]</a>. The bug is still assigned, and whether the full report
-was filed is not confirmed <a class="cite" href="#src-88">[88]</a>.</p>
+that date <a class="cite" href="#src-82">[82]</a>. The bug was still assigned in the 29 November read, and
+whether the full report was filed is not confirmed <a class="cite" href="#src-88">[88]</a>.</p>
 <p>DigiCert’s earlier report of a revocation list whose sequence number
 went backwards now has a full report, which traces it to two partitioned
 lists for one Cisco Meraki authority <a class="cite" href="#src-13">[13]</a>. DigiCert’s commitment to a
@@ -177,9 +187,9 @@ Firmaprofesional, FNMT and DigiCert each had a delayed revocation report
 open <a class="cite" href="#src-17">[17]</a> <a class="cite" href="#src-18">[18]</a>. October then brought thirteen bugs about faulty online
 status responses between 8 and 13 October <a class="cite" href="#src-19">[19]</a>.</p>
 <p>Bugs in Mozilla’s CA Certificate Compliance component kept changing
-through 28 November <a class="cite" href="#src-89">[89]</a>. Five bugs are now resolved. DigiCert’s bug
-2073668, on the revocation of SHA-1 issuing CAs, was last changed on 24
-November <a class="cite" href="#src-89">[89]</a>. DigiCert’s bug 2072906, on an expired CRL, was last
+through 28 November <a class="cite" href="#src-89">[89]</a>. Five bugs were resolved by then. DigiCert’s
+bug 2073668, on the revocation of SHA-1 issuing CAs, was last changed on
+24 November <a class="cite" href="#src-89">[89]</a>. DigiCert’s bug 2072906, on an expired CRL, was last
 changed on 23 November <a class="cite" href="#src-89">[89]</a>.</p>
 <p>certSIGN’s bug 2084973, on delayed revocation of a set of test
 certificates, was last changed on 25 November <a class="cite" href="#src-89">[89]</a>. Microsec’s bug
@@ -189,23 +199,79 @@ certificates, was last changed on 25 November <a class="cite" href="#src-89">[89
 November <a class="cite" href="#src-89">[89]</a>.</p>
 <p>Whiteboard notes such as “close on 2026-11-23” are annotations, not
 closure dates <a class="cite" href="#src-89">[89]</a>.</p>
-<p>Delayed-revocation bugs remain assigned. GoDaddy’s bug 2083191 was
-last changed on 25 November, and its whiteboard reads “close on
-2026-12-01” <a class="cite" href="#src-89">[89]</a>. DVV’s bugs 2095094 and 2095095 were changed on 26
-November <a class="cite" href="#src-89">[89]</a>. Halcom’s bug 2095674 and IdenTrust’s bug 2095180 were
-changed on 26 November <a class="cite" href="#src-89">[89]</a>. CFCA’s bug 2092894 was changed on 28
-November <a class="cite" href="#src-89">[89]</a>.</p>
-<p>Several CRL and OCSP bugs also moved in the window. Actalis’s bug
-2075655, on incorrect revocation dates in CRL entries, was changed on 27
-November. Buypass’s bug 2088901, on a cRLNumber reused across Root CA
-CRLs, was changed on 25 November. GoDaddy’s bug 2091571, on previously
-revoked entries temporarily missing from CRLs, was changed on 23
-November <a class="cite" href="#src-89">[89]</a>. Many other CRL, OCSP and disclosure bugs changed in the
-window, most still assigned, and none of them changes a Baseline
+<p>Delayed-revocation bugs mostly remain assigned. GoDaddy’s bug 2083191
+was last changed on 25 November with a whiteboard reading “close on
+2026-12-01” <a class="cite" href="#src-89">[89]</a>. It is now resolved, last changed on 1 December
+<a class="cite" href="#src-97">[97]</a>.</p>
+<p>DVV’s bugs 2095094 and 2095095 were changed on 26 November and again
+on 3 December <a class="cite" href="#src-89">[89]</a> <a class="cite" href="#src-97">[97]</a>. Halcom’s bug 2095674 and IdenTrust’s bug
+2095180 were changed on 26 November and again on 4 December <a class="cite" href="#src-89">[89]</a> <a class="cite" href="#src-97">[97]</a>.
+CFCA’s bug 2092894 was changed on 28 November and again on 4 December,
+and it is linked to bugs 2091246 and 2090925 <a class="cite" href="#src-89">[89]</a> <a class="cite" href="#src-97">[97]</a>. IdenTrust’s bug
+2099447, on delayed revocation of S/MIME certificates, is new, created
+on 30 November and changed on 1 December <a class="cite" href="#src-97">[97]</a>.</p>
+<p>Several CRL and OCSP bugs also moved in the 21 to 28 November window.
+Actalis’s bug 2075655, on incorrect revocation dates in CRL entries, was
+changed on 27 November. Buypass’s bug 2088901, on a cRLNumber reused
+across Root CA CRLs, was changed on 25 November. GoDaddy’s bug 2091571,
+on previously revoked entries temporarily missing from CRLs, was changed
+on 23 November <a class="cite" href="#src-89">[89]</a>. Many other CRL, OCSP and disclosure bugs changed in
+that window, most still assigned, and none of them changes a Baseline
 Requirements revocation deadline <a class="cite" href="#src-89">[89]</a>.</p>
+<p>The window from 28 November to 6 December added more list and status
+bugs <a class="cite" href="#src-97">[97]</a>. ACCV’s bug 2064673, on delayed revocation, was changed on 1
+December and carries a whiteboard note “Next update 2026-12-14” <a class="cite" href="#src-97">[97]</a>.
+Actalis’s bug 2077464, on a root CRL not published within 24 hours of
+recording revocations, was changed on 1 December with a close date of 8
+December <a class="cite" href="#src-97">[97]</a>. Izenpe’s bug 2086000, on a CRL not published within 24
+hours of revocation, was resolved on 4 December <a class="cite" href="#src-97">[97]</a>.</p>
+<p>TrustAsia’s bug 2085366, on premature removal of CRL entries, was
+changed on 3 December with a close date of 10 December <a class="cite" href="#src-97">[97]</a>. DigiCert’s
+bug 2081712, on its CRL publishing timeline, was changed on 2 December
+and reads “Next update 2026-12-11” <a class="cite" href="#src-97">[97]</a>. GoDaddy’s bug 2091571 was
+changed again on 1 December <a class="cite" href="#src-97">[97]</a>.</p>
+<p>Several status and list defects were reported or changed in the same
+window. TWCA’s bugs 2093970 and 2093971 were changed on 4 December, one
+for OCSP responses that omit the next-update time for newly revoked
+certificates and one for the unspecified (0) revocation reason <a class="cite" href="#src-97">[97]</a>.
+IdenTrust’s bug 2095125, on a CRL inconsistent with OCSP for
+certificates on hold, was changed on 1 December <a class="cite" href="#src-97">[97]</a>.</p>
+<p>SHECA’s bug 2099078 reports two cross-certificates revoked on 6
+February 2026 that are absent from the UCA Global G2 Root CRL, created
+on 30 November <a class="cite" href="#src-97">[97]</a>. SHECA’s bug 2100820 reports OCSP failures for
+unexpired subscriber certificates, created on 3 December <a class="cite" href="#src-100">[100]</a>.
+GlobalSign’s bug 2101545 reports an expired OCSP response served,
+created on 4 December <a class="cite" href="#src-101">[101]</a>.</p>
+<p>Halcom opened three bugs on 2 December, 2100368 to 2100370, covering
+a CRL reference extension in OCSP responses, missing reason codes in
+CRLs and countryName values <a class="cite" href="#src-102">[102]</a>. Asseco DS and Certum’s bug 2099624
+reports OCSP responders accepting a nonce longer than 32 octets, created
+on 1 December <a class="cite" href="#src-103">[103]</a>.</p>
+<p>Tuntrust’s bug 2099373 reports an expired CRL published in place of
+the current one, created on 30 November <a class="cite" href="#src-104">[104]</a>. Microsoft PKI Services’
+bug 2099142 reports OCSP signing certificates with a term under eight
+hours, created on 30 November <a class="cite" href="#src-105">[105]</a>. None of these changes a Baseline
+Requirements revocation deadline <a class="cite" href="#src-97">[97]</a>. The grouping of the window’s 190
+changed bugs is a summary of the bug list, not a bug-by-bug check
+<a class="cite" href="#src-97">[97]</a>.</p>
 <p>NETLOCK’s bug 2092776, on its Gold hierarchy, changed on 17 November
 <a class="cite" href="#src-83">[83]</a>. Let’s Encrypt’s bug 2074944, on the reason code in its root CRL,
 was resolved on 20 November <a class="cite" href="#src-83">[83]</a>.</p>
+<p>Two root programs also moved on the keys behind the certificates. On
+3 December the Chrome Root Program said it intends to stop trusting CA
+keys using ECDSA P-256 (secp256r1) as of 15 March 2027 <a class="cite" href="#src-95">[95]</a>. Sites whose
+chain includes a P-256 CA will need a new certificate, and Chrome will
+show a full-page interstitial after that date <a class="cite" href="#src-95">[95]</a>. The post asks for a
+replacement from a CA without a P-256 key, “ideally one that is ‘CNSA
+1.0 compliant’”, and does not say what that requires <a class="cite" href="#src-95">[95]</a>.</p>
+<p>On 4 December Microsoft announced that it will remove trust in ECDSA
+P-256 root certificates, with Windows removal on 23 February 2027 and
+Microsoft Edge removal on 15 March 2027 <a class="cite" href="#src-96">[96]</a>. Other Microsoft products
+have plans and timelines still being evaluated <a class="cite" href="#src-96">[96]</a>. The Edge post that
+the announcement links to was not found, so the announcement is cited
+from its commit <a class="cite" href="#src-96">[96]</a>. The announcement names neither code signing nor
+Authenticode, and the page does not say whether code-signing chains are
+covered <a class="cite" href="#src-96">[96]</a>.</p>
 <p>The country-code registry hijacks of early October showed
 browser-side revocation at work. Chrome blocked the unauthorized
 certificates for Google properties through CRLSets at once, then worked
@@ -220,14 +286,14 @@ or six days instead, and no valid certificate will be revoked in the
 change <a class="cite" href="#src-22">[22]</a>. Staging switched to 64-day certificates on 14 October
 <a class="cite" href="#src-23">[23]</a>.</p>
 <p>The 10 February date was not re-verified in the 22 November pass,
-because the announcement page returned an error <a class="cite" href="#src-24">[24]</a>. The 29 November
-update does not address it.</p>
+because the announcement page returned an error <a class="cite" href="#src-24">[24]</a>. The later reads do
+not address it.</p>
 <p>Let’s Encrypt is also adding validation vantage points. Its staging
 environment has used six remote network perspectives since 27 October,
 and production was due to follow on Tuesday 10 November, if staging went
-well <a class="cite" href="#src-25">[25]</a>. No source read in the 22 or 29 November updates confirms that
-the switch happened. The Baseline Requirements require at least five
-remote perspectives from 15 December 2026 <a class="cite" href="#src-25">[25]</a>.</p>
+well <a class="cite" href="#src-25">[25]</a>. No source read in the 22 or 29 November editions or this one
+confirms that the switch happened. The Baseline Requirements require at
+least five remote perspectives from 15 December 2026 <a class="cite" href="#src-25">[25]</a>.</p>
 <h3 id="current-state">Current State</h3>
 <p>The online status protocol is being retired rather than repaired.
 Let’s Encrypt ended its responder service in August 2025, citing
@@ -239,22 +305,24 @@ profile for high-volume environments, RFC 9919, in July 2026 <a class="cite" hre
 <p>The Forum’s ballots page shows two ballots on the status protocol.
 SC063 would make OCSP optional, require CRLs and incentivize automation.
 SC076 version 2 would clarify and improve the OCSP requirements. Both
-were still shown as Passed on 29 November, with no stage or effective
-dates given <a class="cite" href="#src-84">[84]</a>. The unversioned SC076 is cancelled <a class="cite" href="#src-84">[84]</a>.</p>
+were still shown as Passed on 6 December, with no stage or effective
+dates given <a class="cite" href="#src-98">[98]</a>. The unversioned SC076 is cancelled <a class="cite" href="#src-84">[84]</a>.</p>
 <p>Short lifetimes are the replacement. Let’s Encrypt issued its first
 six-day certificate in February 2025, and those certificates carry no
 revocation addresses at all <a class="cite" href="#src-29">[29]</a>. Renewal is steered by the ACME renewal
 information protocol, published as RFC 9773 in June 2025, which lets an
-authority tell clients when to renew <a class="cite" href="#src-30">[30]</a>. Part 1 covers the Forum’s own
-lifetime schedule.</p>
-<p>RFC 10007 is new to this record. It is not news from the 22 to 29
-November window, since it was published as a Proposed Standard in June
-2026, but the 22 November record did not list it <a class="cite" href="#src-92">[92]</a>. It updates RFC
-5280 and concerns how key usage values are processed when a certificate
-revocation list is validated <a class="cite" href="#src-92">[92]</a>. A separate Internet-Draft,
-draft-jenkins-cnsa2-pkix-profile, is blocked at the RFC Editor in
-“Stream Hold”, last updated on 18 November. It is not an RFC, and
-whether the Baseline Requirements cite it is not established <a class="cite" href="#src-93">[93]</a>.</p>
+authority tell clients when to renew <a class="cite" href="#src-30">[30]</a>. No ballot on the Forum’s
+ballots page, in any stage, names that protocol, and two checks of the
+page and of Forum material found none <a class="cite" href="#src-98">[98]</a>. Part 1 covers the Forum’s
+own lifetime schedule.</p>
+<p>RFC 10007 is not news from the recent windows, since it was published
+as a Proposed Standard in June 2026, but the 22 November record did not
+list it <a class="cite" href="#src-92">[92]</a>. It updates RFC 5280 and concerns how key usage values are
+processed when a certificate revocation list is validated <a class="cite" href="#src-92">[92]</a>. A
+separate Internet-Draft, draft-jenkins-cnsa2-pkix-profile, is blocked at
+the RFC Editor in “Stream Hold”, last updated on 18 November. It is not
+an RFC, and whether the Baseline Requirements cite it is not established
+<a class="cite" href="#src-93">[93]</a>.</p>
 <p>Browser revocation summaries differ widely in coverage. Firefox’s
 CRLite has covered 99.84% of certificates visible in transparency logs
 since August 2025, with about 300 kB of daily updates checked locally
@@ -283,8 +351,14 @@ problem report <a class="cite" href="#src-36">[36]</a>.</p>
 A second version opened for discussion on 5 November, as the minutes
 record <a class="cite" href="#src-9">[9]</a>, and no vote date has been set <a class="cite" href="#src-73">[73]</a>. A draft on the Server
 Certificate list now separates revocation requests from problem reports
-<a class="cite" href="#src-14">[14]</a>. SC-107 is past its discussion end date, with its second version
-still open and no new date shown <a class="cite" href="#src-9">[9]</a> <a class="cite" href="#src-14">[14]</a>. Part 1 follows it.</p>
+<a class="cite" href="#src-14">[14]</a>.</p>
+<p>SC-107 is past its discussion end date, with its second version still
+open and no new date shown <a class="cite" href="#src-9">[9]</a> <a class="cite" href="#src-14">[14]</a>. The Forum’s ballots page on 6
+December still lists it in the discussion period with no stage date. The
+last working group minutes found for it, from 21 May 2026, have the
+drafter finalising the text <a class="cite" href="#src-98">[98]</a>. The ballot would require an authority
+to decide within 24 hours whether a problem report is actionable <a class="cite" href="#src-98">[98]</a>.
+Part 1 follows it.</p>
 <h3 id="unresolved-conflicts">Unresolved Conflicts</h3>
 <p>Three questions sit open. The first is whether blocking tools by name
 on list and status hosts breaches the Baseline Requirements. Sectigo
@@ -356,10 +430,10 @@ qualified on 30 September, and sixteen more logs qualified on 13 and 14
 October, from HARICA, Sectigo and Let’s Encrypt <a class="cite" href="#src-45">[45]</a>. Apple’s list
 rejected fifteen shards covering the first half of 2026 on 5 October and
 was not re-read this week <a class="cite" href="#src-46">[46]</a>.</p>
-<p>A new operator is arriving. On 30 October SwissSign launched two logs
-on the Tessera software, Eiger as its production log and Rotstock as a
-test log <a class="cite" href="#src-47">[47]</a>. SwissSign says it plans to apply to the Chrome and Apple
-programs, and it is not yet on Chrome’s list <a class="cite" href="#src-47">[47]</a> <a class="cite" href="#src-45">[45]</a>.</p>
+<p>Log operator arrivals continue. On 30 October SwissSign launched two
+logs on the Tessera software, Eiger as its production log and Rotstock
+as a test log <a class="cite" href="#src-47">[47]</a>. SwissSign says it plans to apply to the Chrome and
+Apple programs, and it is not yet on Chrome’s list <a class="cite" href="#src-47">[47]</a> <a class="cite" href="#src-45">[45]</a>.</p>
 <p>TrustAsia answered the complaints about its logs. On 18 October it
 hard-coded its block size <a class="cite" href="#src-48">[48]</a>. On 24 October it said it will launch no
 logs of the original design after its 2027 shards, keeping the current
@@ -371,7 +445,7 @@ Selene logs missed their maximum merge delay on 12 October and again on
 the crash cause, because the server logs were missing <a class="cite" href="#src-49">[49]</a>. On 12
 November a thread on the Selene log reported downtime and a
 maintenance-window violation, with an incident report, but its preview
-gave no figures <a class="cite" href="#src-77">[77]</a>. Maintenance on Selene is set for 16 November
+gave no figures <a class="cite" href="#src-77">[77]</a>. Maintenance on Selene was set for 16 November
 <a class="cite" href="#src-77">[77]</a>.</p>
 <p>A new incident began on 27 October at about 19:15 UTC, with error
 responses and failures to upload checkpoints, during a traffic surge
@@ -380,7 +454,7 @@ by the next morning <a class="cite" href="#src-50">[50]</a>. Earlier in the autu
 GoDaddy and Microsec each reported shorter outages, and IPng’s static
 logs were unreachable again for about 12 minutes on 27 October <a class="cite" href="#src-51">[51]</a> <a class="cite" href="#src-52">[52]</a>
 <a class="cite" href="#src-53">[53]</a> <a class="cite" href="#src-54">[54]</a> <a class="cite" href="#src-55">[55]</a>.</p>
-<p>The CT policy list shows more operator notices in the window. On 9
+<p>The CT policy list showed more operator notices in November. On 9
 November a thread reported an uplink upgrade on the Trastevere log
 server that day <a class="cite" href="#src-77">[77]</a>. GoDaddy finished CDN maintenance on its Aquamarine
 logs on 10 November, then reported a get-roots degradation on 11
@@ -388,16 +462,17 @@ November <a class="cite" href="#src-77">[77]</a>. On the same day Let’s Encryp
 submissions and duplicate certificate logging on its Willow and Sycamore
 logs <a class="cite" href="#src-77">[77]</a>. SSLMate reported on 13 November that its monitor had not kept
 up with the Microsec e-szigno 2027h1 log since 3 November <a class="cite" href="#src-77">[77]</a>.</p>
-<p>The CT policy group’s index shows five threads with a latest post
-from 18 to 26 November, and none of their titles suggests a policy
-change <a class="cite" href="#src-94">[94]</a>. DigiCert gave notice of planned log maintenance on 19
-November, from 18:00 to 21:00 UTC <a class="cite" href="#src-94">[94]</a>. Sectigo reported failed
-submissions after a Cloudflare Snippet deployment on 13 and 14 November,
-in a notice posted on 18 November <a class="cite" href="#src-94">[94]</a>. Geomys posted a log maintenance
-notice on 26 November <a class="cite" href="#src-94">[94]</a>. Two tooling announcements followed.</p>
+<p>The CT policy group’s index, read on 29 November, showed five threads
+with a latest post from 18 to 26 November, and none of their titles
+suggests a policy change <a class="cite" href="#src-94">[94]</a>. DigiCert gave notice of planned log
+maintenance on 19 November, from 18:00 to 21:00 UTC <a class="cite" href="#src-94">[94]</a>. Sectigo
+reported failed submissions after a Cloudflare Snippet deployment on 13
+and 14 November, in a notice posted on 18 November <a class="cite" href="#src-94">[94]</a>. Geomys posted a
+log maintenance notice on 26 November <a class="cite" href="#src-94">[94]</a>. Two tooling announcements
+followed.</p>
 <p>CF_CTreq, an edge validator for CT log submissions, on 18 November,
 and a CT-specialized X.509 chain verifier on 26 November <a class="cite" href="#src-94">[94]</a>. The 29
-November update reports no Chrome policy change, and the thread bodies
+November edition reported no Chrome policy change, and the thread bodies
 were not opened <a class="cite" href="#src-94">[94]</a>.</p>
 <p>Microsec’s e-szigno logs eszigno2026h2 and eszigno2027h1 were
 reported degraded on 17 November, and a thread of 16 November raised
@@ -406,10 +481,19 @@ log’s availability is dated 17 November <a class="cite" href="#src-85">[85]</a
 have titles that sound like policy changes, “Chrome CT Log Policy
 update: permitted key and signature algorithms” and “Rejecting
 Precertificate Signing Certificates”. Their content is not characterised
-here, because their bodies were not read <a class="cite" href="#src-85">[85]</a>. The 29 November update
-reports no Chrome policy change, but its index read did not cover these
+here, because their bodies were not read <a class="cite" href="#src-85">[85]</a>. The 29 November edition
+reported no Chrome policy change, but its index read did not cover these
 two threads, so whether either one changes policy is not established
 <a class="cite" href="#src-85">[85]</a> <a class="cite" href="#src-94">[94]</a>.</p>
+<p>The window from 29 November to 6 December added no Certificate
+Transparency news. No Forum ballot on the ballots page names Certificate
+Transparency in any stage, and a search for browser and log operator
+news dated in the window found nothing <a class="cite" href="#src-98">[98]</a> <a class="cite" href="#src-106">[106]</a>. A Chrome transparency
+team preview posted in July 2026 says the log policy will change before
+2028 log shards are accepted. The announcement was planned for August
+2026, with per-operator files accepted before a 1 February deadline
+<a class="cite" href="#src-106">[106]</a>. Whether the August announcement was made was not found, so it is
+not confirmed as news <a class="cite" href="#src-106">[106]</a>.</p>
 <h3 id="current-state-1">Current State</h3>
 <p>Both log designs are accepted, and neither is retired, though the
 original design is now closed to new logs from 2027. Chrome admits logs
@@ -433,10 +517,13 @@ no reply <a class="cite" href="#src-61">[61]</a> <a class="cite" href="#src-62">
 announced Apple CT Policy 1.1 and CT Log Program 1.1 <a class="cite" href="#src-74">[74]</a>. Apple’s own
 pages did not yet show a version 1.1 on 8 November, and the thread body
 was not readable, so the announcement is recorded as unconfirmed <a class="cite" href="#src-60">[60]</a>
-<a class="cite" href="#src-74">[74]</a>. On 15 November Apple’s CT policy page still showed its April 2025
+<a class="cite" href="#src-74">[74]</a>.</p>
+<p>On 15 November Apple’s CT policy page still showed its April 2025
 publication with no version number, and a second query found no 1.1
 document <a class="cite" href="#src-78">[78]</a>. Two checks on 22 November also found no Apple CT Policy
-1.1 <a class="cite" href="#src-86">[86]</a>.</p>
+1.1 <a class="cite" href="#src-86">[86]</a>. A search in the 6 December window found no new Apple change,
+and the snippet read says operators need 45 days’ notice before changing
+accepted end-entity certificate types <a class="cite" href="#src-106">[106]</a>.</p>
 <p>Obligations on both sides are tightening. Chrome’s root program has
 required authorities to log every web server precertificate since 15
 June 2026 <a class="cite" href="#src-63">[63]</a>. From 1 November, every newly added log must publish a
@@ -489,8 +576,8 @@ so new cosigner requests must follow it <a class="cite" href="#src-69">[69]</a>.
 <p>Apple’s own draft policy for these certificates has slipped. Apple
 wrote on 30 October that a WebPKI incident shifted the team’s focus. The
 draft will not appear by the end of October and will come as soon as
-possible, with no new date <a class="cite" href="#src-70">[70]</a>. As of 8 November no draft had appeared
-<a class="cite" href="#src-70">[70]</a>.</p>
+possible, with no new date <a class="cite" href="#src-70">[70]</a>. As of 8 November no draft had appeared,
+and no later draft has been found <a class="cite" href="#src-70">[70]</a>.</p>
 <p>Issuers are building to it. As of 25 October, Let’s Encrypt’s
 issuance software was landing code for Merkle certificate trees,
 including reading checkpoints from tiles and the use of relative object
@@ -499,10 +586,13 @@ mirroring cosigners and a new family of static transparency logs <a class="cite"
 Chrome’s testing program already requires every participant to operate
 both a log and a mirror <a class="cite" href="#src-72">[72]</a>.</p>
 <h3 id="current-state-2">Current State</h3>
-<p>None of this is yet a production requirement. Chrome plans the
-production phase of its quantum-resistant program for 2027 <a class="cite" href="#src-72">[72]</a>. Part 4
-covers the root program policies that will decide which of these
-authorities browsers trust.</p>
+<p>No ballot on the Forum’s ballots page covers ML-DSA or post-quantum
+TLS certificates, and May 2026 Server Certificate minutes seen only in a
+search result mention an unnumbered item on allowing ML-DSA <a class="cite" href="#src-98">[98]</a>. None
+of this is yet a production requirement. Chrome plans the production
+phase of its quantum-resistant program for 2027 <a class="cite" href="#src-72">[72]</a>. Part 4 covers the
+root program policies that will decide which of these authorities
+browsers trust.</p>
 <p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="sources">Sources</h2>
 <ol type="1">
 <li id="src-1">Bug 2083449, eMudhra intermediate CA private key compromise -
@@ -923,6 +1013,59 @@ class="uri">https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/</
 href="https://groups.google.com/a/chromium.org/g/ct-policy"
 class="uri">https://groups.google.com/a/chromium.org/g/ct-policy</a> -
 as of 2026-11-29</li>
+<li id="src-95">Keeping HTTPS connections safe in Chrome - Google Security Blog - <a
+href="https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+class="uri">https://blog.google/security/keeping-https-connections-safe-in-chrome/</a>
+- as of 2026-12-06</li>
+<li id="src-96">Microsoft Trusted Root Program, announcement of ECDSA P-256 root
+removal (commit 1f1c79f) - GitHub - <a
+href="https://github.com/TrustedRootProgram/Program-Requirements/commit/1f1c79f"
+class="uri">https://github.com/TrustedRootProgram/Program-Requirements/commit/1f1c79f</a>
+- as of 2026-12-06</li>
+<li id="src-97">CA Certificate Compliance bugs changed from 28 November 2026 -
+Mozilla Bugzilla - <a
+href="https://bugzilla.mozilla.org/rest/bug?product=CA%20Program&amp;component=CA%20Certificate%20Compliance&amp;chfieldfrom=2026-11-28&amp;include_fields=id,summary,status,whiteboard,last_change_time"
+class="uri">https://bugzilla.mozilla.org/rest/bug?product=CA%20Program&amp;component=CA%20Certificate%20Compliance&amp;chfieldfrom=2026-11-28&amp;include_fields=id,summary,status,whiteboard,last_change_time</a>
+- as of 2026-12-06</li>
+<li id="src-98">All CA/Browser Forum Ballots - CA/Browser Forum - <a
+href="https://cabforum.org/ballots/"
+class="uri">https://cabforum.org/ballots/</a> - as of 2026-12-06</li>
+<li id="src-99">Apple removal page for eMudhra roots - Apple Support - <a
+href="https://support.apple.com/en-us/149555"
+class="uri">https://support.apple.com/en-us/149555</a> - as of
+2026-12-06</li>
+<li id="src-100">Bug 2100820, SHECA OCSP response failures - Mozilla Bugzilla - <a
+href="https://bugzilla.mozilla.org/show_bug.cgi?id=2100820"
+class="uri">https://bugzilla.mozilla.org/show_bug.cgi?id=2100820</a> -
+as of 2026-12-06</li>
+<li id="src-101">Bug 2101545, GlobalSign expired OCSP response served - Mozilla
+Bugzilla - <a
+href="https://bugzilla.mozilla.org/show_bug.cgi?id=2101545"
+class="uri">https://bugzilla.mozilla.org/show_bug.cgi?id=2101545</a> -
+as of 2026-12-06</li>
+<li id="src-102">Bug 2100370, Halcom CRL and certificate defects - Mozilla Bugzilla -
+<a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2100370"
+class="uri">https://bugzilla.mozilla.org/show_bug.cgi?id=2100370</a> -
+as of 2026-12-06</li>
+<li id="src-103">Bug 2099624, Asseco DS and Certum OCSP nonce length - Mozilla
+Bugzilla - <a
+href="https://bugzilla.mozilla.org/show_bug.cgi?id=2099624"
+class="uri">https://bugzilla.mozilla.org/show_bug.cgi?id=2099624</a> -
+as of 2026-12-06</li>
+<li id="src-104">Bug 2099373, Tuntrust expired CRL published - Mozilla Bugzilla - <a
+href="https://bugzilla.mozilla.org/show_bug.cgi?id=2099373"
+class="uri">https://bugzilla.mozilla.org/show_bug.cgi?id=2099373</a> -
+as of 2026-12-06</li>
+<li id="src-105">Bug 2099142, Microsoft PKI Services OCSP signing certificates -
+Mozilla Bugzilla - <a
+href="https://bugzilla.mozilla.org/show_bug.cgi?id=2099142"
+class="uri">https://bugzilla.mozilla.org/show_bug.cgi?id=2099142</a> -
+as of 2026-12-06</li>
+<li id="src-106">Chrome CT team preview of log policy change - chromium ct-policy
+list - <a
+href="https://groups.google.com/a/chromium.org/g/ct-policy/c/lGGKD8qeVl8/m/j1EZFuq4AQAJ"
+class="uri">https://groups.google.com/a/chromium.org/g/ct-policy/c/lGGKD8qeVl8/m/j1EZFuq4AQAJ</a>
+- as of 2026-12-06</li>
 </ol>
   <p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p></article>
 
