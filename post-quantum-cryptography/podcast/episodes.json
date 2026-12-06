@@ -614,5 +614,19 @@
     "kind": "diff",
     "date": "2026-12-05",
     "transcript": "https://research.perikron.com/quantum/podcast/diff-2026-12-05/quantum-computing-state-2026-12-05.vtt"
+  },
+  {
+    "guid": "https://research.perikron.com/pqm/podcast/diff-2026-12-05/post-quantum-mathematics-state-2026-12-05.mp3",
+    "tag": "podcast-post-quantum-mathematics-diff-2026-12-05",
+    "file": "post-quantum-mathematics-state-2026-12-05.mp3",
+    "title": "PQC Mathematics: State of Affairs Since the October Update",
+    "description": "## About This Report",
+    "url": "https://research.perikron.com/pqm/podcast/diff-2026-12-05/post-quantum-mathematics-state-2026-12-05.mp3",
+    "size": 10664674,
+    "duration_s": 1333,
+    "pub_date": "2026-12-05T15:00:00-04:00",
+    "kind": "diff",
+    "date": "2026-12-05",
+    "transcript": "https://research.perikron.com/pqm/podcast/diff-2026-12-05/post-quantum-mathematics-state-2026-12-05.vtt"
   }
 ]
