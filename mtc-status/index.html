@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Merkle Tree Certificates | Spaced Research Ledger</title>
+  <meta name="description" content="Status of Merkle Tree Certificates for public-trust TLS: backers, testing, expected timing.">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/console.css">
+  <script>(function(){var t="blue";try{var s=localStorage.getItem("srl-theme");if(s==="blue"||s==="classic")t=s}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
+  <script src="../assets/menu.js" defer></script>
+  <script src="../assets/rail.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<nav class="rail" id="rail" aria-label="Site menu"><a href="../index.html">SRL Home</a></nav>
+<div class="pane">
+<header class="masthead">
+  <div class="bar" aria-hidden="true"><i class="elbow"></i><i class="seg b"></i><i class="seg"></i></div>
+  <a class="wordmark" href="../index.html">Spaced Research Ledger</a>
+  <span class="thm" id="theme" role="group" aria-label="Theme"><button type="button" data-t="blue" aria-pressed="true" title="Console blue (default)">Blue</button><button type="button" data-t="classic" aria-pressed="false" title="Classic console colours">Classic</button></span>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">SRL Home</a><span class="sep">/</span>Merkle Tree Certificates</nav>
+</header>
+
+<main>
+  <div class="titleblock">
+    <p class="kicker">Status</p>
+    <h1>Merkle Tree Certificates</h1>
+    <p class="updated">Last updated: 2026-12-06</p>
+  </div>
+
+
+  <article class="prose">
+<p><em>An experimental, AI-driven status page from SRL, rebuilt from
+public sources each week. AI makes mistakes: check the linked source
+before relying on any statement. Dates are plans unless stated
+otherwise.</em></p>
+<p>A Merkle Tree Certificate (MTC) replaces the chain of signatures in a
+TLS handshake with one signature, one public key and a short proof that
+the certificate sits in a signed public log. It exists because
+post-quantum signatures are too big to send five at a time. Chrome has
+said it will <strong>not</strong> put post-quantum X.509 certificates in
+its root store at all; MTCs are its path (<a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/faq/">Chrome
+FAQ</a>).</p>
+<h2 id="the-short-version">The short version</h2>
+<ul>
+<li><strong>Nobody has a production date yet.</strong> Every date below
+is a plan, not a commitment.</li>
+<li><strong>The CA/Browser Forum is probably not the gate.</strong>
+There is no MTC ballot, no draft ballot and no discussion item. The
+rules are being written by the root programs (Chrome, Apple) and the
+IETF. This is our reading, and the evidence is under “Forum vote”
+below.</li>
+<li><strong>Earliest realistic public-trust start: Q1 to Q3
+2027</strong>, first for new MTC-only CAs, not for today’s CAs.</li>
+</ul>
+<h2 id="who-is-backing-it">Who is backing it</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Who</th>
+<th>Position</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chrome</td>
+<td>Committed. Separate Quantum-resistant Root Store, MTC only. Draft
+policy 0.4.0 (28 Oct).</td>
+<td><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/draft-policy">Chrome
+policy draft</a></td>
+</tr>
+<tr>
+<td>Apple</td>
+<td>Committed (21 Sep). Draft policy promised for end of October,
+<strong>still not out</strong>.</td>
+<td><a
+href="https://groups.google.com/a/chromium.org/g/ct-policy/c/QGZw2ADMXvk">ct-policy
+post</a></td>
+</tr>
+<tr>
+<td>Let’s Encrypt</td>
+<td>Committed (3 Jun). Staging late 2026, production 2027.</td>
+<td><a href="https://letsencrypt.org/2026/06/03/pq-certs">LE
+blog</a></td>
+</tr>
+<tr>
+<td>Cloudflare</td>
+<td>Co-author; building its own public CA, applied to Chrome, Apple,
+Microsoft and Mozilla.</td>
+<td><a
+href="https://siliconangle.com/2026/09/29/cloudflare-to-become-a-public-certificate-authority-with-post-quantum-certificates/">SiliconANGLE</a></td>
+</tr>
+<tr>
+<td>Geomys (Filippo Valsorda)</td>
+<td>Co-author of the IETF draft.</td>
+<td><a
+href="https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/">datatracker</a></td>
+</tr>
+<tr>
+<td>TrustAsia</td>
+<td>First CA with a public test issuer in Chrome’s test store.</td>
+<td><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">Chrome
+testing page</a></td>
+</tr>
+<tr>
+<td>Microsoft</td>
+<td>Not committed. “Looking into them” (March, May). Separately deployed
+ML-DSA pilot roots on 27 Aug, which is a different track.</td>
+<td><a
+href="https://cabforum.org/2026/03/11/2026-03-11-minutes-of-the-forum-f2f-meeting-67/">F2F
+67 minutes</a></td>
+</tr>
+<tr>
+<td>Mozilla</td>
+<td><strong>No confirmed position.</strong> One glossary page claims a 3
+Dec statement backing MTCs; we found no primary source, so it is not
+counted.</td>
+<td><a
+href="https://www.tigertrust.io/glossary/merkle-tree-certificates">TigerTrust</a>
+(unconfirmed)</td>
+</tr>
+</tbody>
+</table>
+<p>Objections on record: Seo Suchan objected on ct-policy (29 Sep) to
+bringing in the 7-day certificate cap through MTC (<a
+href="https://groups.google.com/a/chromium.org/g/ct-policy/c/QGZw2ADMXvk">Apple
+thread</a>). An SSL.com support specialist asked how revocation and
+incident handling work when trust hangs on a tree head (<a
+href="https://www.infoq.com/news/2026/11/cloudflare-merkle-certificates/">InfoQ</a>).</p>
+<h2 id="forum-vote-when">Forum vote: when?</h2>
+<p><strong>No ballot exists and none is drafted.</strong> Our watch has
+checked every week since 26 Sep.</p>
+<ul>
+<li>The closest item is <strong>SC-106</strong>, “Enable Post-Quantum
+Key Pairs in TLS Server Certificates”. It is about pure ML-DSA X.509
+chains, <strong>not</strong> MTC. It is at “proposed”, with no update
+since the 10 Sep call, and Chrome and Mozilla representatives object to
+its pure-chain rule. See <a
+href="https://github.com/cabforum/servercert/pull/679">PR 679</a>.</li>
+<li>Microsoft and Apple both said in March they had nothing on MTC for
+the Forum (<a
+href="https://cabforum.org/2026/03/11/2026-03-11-minutes-of-the-forum-f2f-meeting-67/">F2F
+67 minutes</a>). The only mention since is a passing reference in the 27
+Aug Server Certificate minutes.</li>
+<li>Chrome’s draft <strong>exempts MTC CAs from the Baseline
+Requirements audit</strong> (section 8), so Chrome does not need the
+Forum’s rules to admit them.</li>
+</ul>
+<p><strong>Our estimate:</strong> no Forum vote on MTC before mid-2027,
+and it may never be needed. The Forum would matter if Baseline
+Requirements text must change to allow or constrain these certificates;
+nobody has proposed that yet. Treat this as a reading, not a report.</p>
+<h2 id="when-does-it-roll-out">When does it roll out?</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>When</th>
+<th>What</th>
+<th>Who says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Done (to Aug 2026)</td>
+<td>Chrome and Cloudflare experiment: billions of MTCs to 50% of Chrome
+Beta 146, 9% faster median, classical signatures only</td>
+<td><a
+href="https://www.infoq.com/news/2026/11/cloudflare-merkle-certificates/">InfoQ</a></td>
+</tr>
+<tr>
+<td>Now</td>
+<td>Test root store in Chrome Canary 152+ (two flags), test issuers
+open</td>
+<td><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">Chrome
+testing</a></td>
+</tr>
+<tr>
+<td>Late 2026</td>
+<td>Let’s Encrypt staging issues MTCs</td>
+<td><a href="https://letsencrypt.org/2026/06/03/pq-certs">LE
+blog</a></td>
+</tr>
+<tr>
+<td>Q1 2027</td>
+<td>Chrome Phase 2: existing CT log operators run first public MTC logs
+and mirrors. Cloudflare says production MTC issuance starts.</td>
+<td><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/faq/">Chrome
+FAQ</a>, <a
+href="https://siliconangle.com/2026/09/29/cloudflare-to-become-a-public-certificate-authority-with-post-quantum-certificates/">SiliconANGLE</a></td>
+</tr>
+<tr>
+<td>2027</td>
+<td>Let’s Encrypt production</td>
+<td><a href="https://letsencrypt.org/2026/06/03/pq-certs">LE
+blog</a></td>
+</tr>
+<tr>
+<td>Late summer 2027</td>
+<td>Apple opens MTC CA applications</td>
+<td><a
+href="https://postquantum.com/security-pqc/apple-mtc-policy-post-quantum/">Apple
+summary</a></td>
+</tr>
+<tr>
+<td>Q3 2027</td>
+<td>Chrome Phase 3: Quantum-resistant Root Store launches, first MTC CAs
+onboarded</td>
+<td><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/faq/">Chrome
+FAQ</a></td>
+</tr>
+<tr>
+<td>15 Sep 2027</td>
+<td>Chrome draft: mandatory pre-issuance linting</td>
+<td><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/draft-policy">Chrome
+policy draft</a></td>
+</tr>
+<tr>
+<td>1 Jan 2029</td>
+<td>Chrome draft: CMVP-certified post-quantum HSMs required</td>
+<td>same</td>
+</tr>
+</tbody>
+</table>
+<p>Not found anywhere: a date by which <strong>all</strong> public-trust
+CAs must support MTC. The plan is a new, separate store, so existing CAs
+are not required to move. Chrome says it expects classical X.509 to
+continue alongside it.</p>
+<p>Risks to these dates: the IETF draft is still moving (-09 on 2 Dec;
+no intended RFC status, no IESG stage) (<a
+href="https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/">datatracker</a>);
+Chrome’s test store accepts only draft -07 and later; Apple has already
+missed its own October draft date.</p>
+<h2 id="what-is-in-testing-right-now">What is in testing right now</h2>
+<ul>
+<li><strong>Chrome test root store</strong> (Canary 152+, flags
+<code>verify-mtcs</code> and <code>test-root-store</code>). Open to
+anyone running a Chrome-included root CA or CT log; requests processed
+since 31 Jul; testing page updated 4 Dec. Supports standalone and
+landmark-relative MTCs. Test keys cannot be reused in production. (<a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">Chrome
+testing</a>)</li>
+<li><strong>TrustAsia</strong> public test issuer. (<a
+href="https://postquantum.com/security-pqc/trustasia-mtc-chrome-test-root/">postquantum.com</a>)</li>
+<li><strong>Let’s Encrypt (Boulder)</strong>: MTC issuance code landing
+through 14 Oct; staging planned. (<a
+href="../cabforum/05-revocation-and-transparency.html">CA/Browser Forum
+Tracker, part 5</a>)</li>
+<li><strong>Cloudflare</strong>: the Chrome experiment wound down in
+Aug; its CA and mirroring cosigners are being built. (<a
+href="https://blog.cloudflare.com/pq-ca-with-mtcs/">Cloudflare
+blog</a>)</li>
+<li><strong>Specs</strong>: IETF PLANTS draft -09 (2 Dec); C2SP tagged
+the supporting log specs (tiles, mirrors, cosignatures, checkpoints,
+witnesses) on 7 Oct. (<a
+href="../cabforum/05-revocation-and-transparency.html">CA/Browser Forum
+Tracker, part 5</a>)</li>
+<li><strong>Private PKI</strong>: Chrome 150+ accepts ML-DSA in private
+hierarchies, so non-MTC post-quantum X.509 can be tried locally. This
+does not reach the public root store. (<a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/faq/">Chrome
+FAQ</a>)</li>
+</ul>
+<h2 id="what-to-watch-next">What to watch next</h2>
+<ol type="1">
+<li>Apple’s draft MTC policy (promised end of October, now “as soon as
+possible”).</li>
+<li>Chrome policy 0.4.0 moving to a numbered release, and the first
+Phase 2 log operators named.</li>
+<li>Any SCWG minutes or ballot that names MTC or changes BR section
+8.</li>
+<li>Mozilla and Microsoft stating a position in a primary source.</li>
+<li>Let’s Encrypt staging going live; Cloudflare CA acceptance by any
+root program.</li>
+</ol>
+<h2 id="where-this-connects-to-the-cabrowser-forum-tracker">Where this
+connects to the CA/Browser Forum Tracker</h2>
+<ul>
+<li><a href="../cabforum/05-revocation-and-transparency.html">Revocation
+and Transparency, section 3 (Merkle Tree Certificates)</a> holds the
+weekly record of the specification, Chrome and Apple policy moves from
+September to November.</li>
+<li><a href="../cabforum/04-public-trust-programs.html">Public Trust
+Programs</a> covers the root programs that decide which CAs browsers
+trust.</li>
+<li><a href="../cabforum/index.html">Tracker overview and updates</a>
+lists each week’s changes.</li>
+<li>The related but different ballot, SC-106 (pure ML-DSA chains), is
+tracked in the Server Certificate part of the same tracker.</li>
+</ul>
+<h2 id="new-since-the-last-watch-entry-2026-11-08">New since the last
+watch entry (2026-11-08)</h2>
+<p>The tracker’s last MTC text stops at 8 Nov. Since then: IETF draft
+-09 (2 Dec); Chrome’s testing page updated 4 Dec; Chrome announced it
+will distrust CA chains using P-256 keys from 15 Mar 2027, described by
+Chrome as an interim step before post-quantum (<a
+href="https://unmitigatedrisk.com/2026/12/why-your-ca-is-about-to-have-a-busy-december/">Unmitigated
+Risk</a>, secondary source; Chrome’s own post not read). Not yet folded
+into the tracker.</p>
+<h2 id="not-checked">Not checked</h2>
+<p>Chrome’s draft policy 0.4.0 and the Apple ct-policy post were not
+opened directly this session; their details come from our earlier patrol
+reads and secondary summaries. Mozilla’s and Microsoft’s own pages were
+not read.</p>
+  </article>
+
+
+</main>
+
+<footer class="colophon">
+  <p class="mark"><img src="../assets/mark.png" alt="Spaced Research Ledger" width="1381" height="237"></p>
+  <p>Published by the Spaced Research Ledger. Every statement is cited to a public source.
+     The ledger takes no editorial position and endorses no product.</p>
+</footer>
+</div>
+</div>
+</body>
+</html>
