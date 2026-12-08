@@ -89,16 +89,17 @@ nav.rail a.ext::after { content: " \2197"; }
 /* --------------------------------------------------------------- header */
 .masthead { border-bottom: 0; padding: 22px 0 6px; display: grid; grid-template-columns: minmax(0, 1fr) auto;
             gap: 4px 16px; align-items: center; }
-.masthead .bar { grid-column: 1 / -1; display: flex; align-items: flex-end; gap: 10px; margin-bottom: 6px; }
+.masthead .bar { grid-column: 1; display: flex; align-items: flex-end; gap: 10px; }
 .masthead .bar i { display: block; height: 34px; }
 .masthead .bar .elbow { width: 110px; background: var(--rail-1); border-radius: 17px 0 0 17px; flex: 0 0 auto; }
 .masthead .bar .seg { flex: 1 1 auto; background: var(--rail-trim); border-radius: 0 17px 17px 0; min-width: 40px; }
 .masthead .bar .seg.b { flex: 0 0 90px; background: var(--rail-3); border-radius: 0; }
 :root[data-theme="blue"] .masthead .bar .elbow { background: linear-gradient(180deg, #5c9ef2, #2f6fd8); box-shadow: 0 0 14px var(--glow); }
-/* No site name in the masthead (2026-12-07); the theme switch keeps the right-hand column. */
+/* No site name in the masthead (2026-12-07): the theme switch sits at the end of the bar's row,
+   so the masthead is one row and the heading starts close under it. */
 .crumbs { grid-column: 1 / -1; color: var(--ink-mute); }
 .crumbs a { color: var(--ink-mute); }
-.thm { display: inline-flex; gap: 6px; grid-column: 2; }
+.thm { display: inline-flex; gap: 6px; grid-column: 2; grid-row: 1; }
 .thm button { font: 600 .74rem/1 var(--f-display); letter-spacing: .1em; text-transform: uppercase; cursor: pointer;
               border: 0; border-radius: 999px; padding: 8px 14px 7px; background: var(--panel-2); color: var(--ink-3); }
 .thm button[aria-pressed="true"] { background: var(--rail-on); color: var(--ground); }
@@ -109,7 +110,10 @@ h1, h2, h3 { font-family: var(--f-display); text-transform: uppercase; letter-sp
 h1 { color: var(--head); text-shadow: 0 0 18px var(--glow); }
 h2 { color: var(--ink); }
 h3, h4 { color: var(--head-2); }
-main { margin: 0; max-width: var(--measure); padding: 2rem 0 3rem; }
+main { margin: 0; max-width: var(--measure); padding: 0.35rem 0 3rem; }
+.titleblock h1 { line-height: 1.05; }
+.titleblock { margin-bottom: 1.25rem; }
+.updated { margin-top: 0.4rem; }
 body.wide main { max-width: none; }
 .kicker, .updated { font-family: var(--f-mono); color: var(--ink-mute); }
 footer.colophon { border-top: 6px solid var(--rail-trim); margin-top: 2rem; }
@@ -118,6 +122,8 @@ code, pre, .mono { font-family: var(--f-mono); }
 
 /* ---------------------------------------------------------------- narrow */
 @media (max-width: 860px) {
+  .masthead .bar { grid-column: 1 / -1; }
+  .thm { grid-row: 2; }
   .shell { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   nav.rail { position: static; flex-direction: row; flex-wrap: wrap; gap: 6px; max-height: none; overflow: visible; }
   nav.rail .cap, nav.rail .foot { display: none; }
