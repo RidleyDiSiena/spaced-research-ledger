@@ -95,10 +95,10 @@ nav.rail a.ext::after { content: " \2197"; }
 .masthead .bar .seg { flex: 1 1 auto; background: var(--rail-trim); border-radius: 0 17px 17px 0; min-width: 40px; }
 .masthead .bar .seg.b { flex: 0 0 90px; background: var(--rail-3); border-radius: 0; }
 :root[data-theme="blue"] .masthead .bar .elbow { background: linear-gradient(180deg, #5c9ef2, #2f6fd8); box-shadow: 0 0 14px var(--glow); }
-.wordmark { color: var(--head); font: 700 1.1rem/1 var(--f-display); letter-spacing: .14em; }
+/* No site name in the masthead (2026-12-07); the theme switch keeps the right-hand column. */
 .crumbs { grid-column: 1 / -1; color: var(--ink-mute); }
 .crumbs a { color: var(--ink-mute); }
-.thm { display: inline-flex; gap: 6px; }
+.thm { display: inline-flex; gap: 6px; grid-column: 2; }
 .thm button { font: 600 .74rem/1 var(--f-display); letter-spacing: .1em; text-transform: uppercase; cursor: pointer;
               border: 0; border-radius: 999px; padding: 8px 14px 7px; background: var(--panel-2); color: var(--ink-3); }
 .thm button[aria-pressed="true"] { background: var(--rail-on); color: var(--ground); }
