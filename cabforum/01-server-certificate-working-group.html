@@ -24,7 +24,7 @@
 <main>
   <div class="titleblock">
     <h1>Server Certificate Working Group</h1>
-    <p class="updated">Last updated: 2026-12-06</p>
+    <p class="updated">Last updated: 2026-12-13</p>
     <p class="actions"><a class="pdf" href="latest/01-server-certificate-working-group.pdf">Download PDF</a></p>
   </div>
 
@@ -48,180 +48,160 @@ and Cryptography</a></li>
   <article class="prose">
 <h2 id="about-this-report">About This Report</h2>
 <p>This is an experimental, AI-driven research project from SRL. SRL is
-independent, with no outside funding and no sponsors. This tracker is a
-summarized pull of the public record, kept as a coherent, concise news
-update. It draws on the CA/Browser Forum’s own ballots, mailing lists
-and published documents, and on the public sources of the browser root
-programs.</p>
-<p>An AI model reads those sources and writes the summary, and every
-statement links to the source it came from. Where two sources disagree,
-both are reported. AI makes mistakes, so check the linked source before
-relying on any statement. The tracker is updated each week that the
-public record shows a change.</p>
-<p>The Server Certificate Working Group writes the rules for the
-certificates that secure the public web. It is the busiest of the
-Forum’s groups. Its Baseline Requirements reached version 2.3.2 on 2
-December 2026, after version 2.3.1 on 4 October <a class="cite" href="#src-61">[61]</a> <a class="cite" href="#src-1">[1]</a>.</p>
-<p>This part covers three strands of its work. Section 1 follows the
-ballots and the document versions they produce, including the release of
-SC105, which removes High Risk language. Section 2 covers domain control
-validation, where the next hard deadline falls on 15 December. Section 3
-covers certificate profiles and cryptography. That includes the
-shrinking validity schedule, the closed post-quantum draft, a new draft
-on key quality, and the plan by Chrome and Microsoft to end trust in
-ECDSA P-256 certificate authority keys.</p>
-<p>One distinction governs everything below. A ballot that passes its
-vote is not yet a requirement. It enters a 30-day intellectual property
-review, and only after that does the text publish into a numbered
-version. A separate effective date decides when certificate authorities
-must comply. This part states the stage of every ballot, because
-confusing those states produces confident statements about rules that
-bind no one yet.</p>
+independent, with no outside funding. An AI tool reads the CA/Browser
+Forum’s public sources and writes this summary, and every statement
+links to its source. AI makes mistakes, so check the linked source
+before relying on any statement. Updated each week the public record
+shows a change.</p>
 <p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="ballots-and-document-versions">1. Ballots and Document
 Versions</h2>
 <p><em>The Baseline Requirements move by ballot. Each ballot that
 changes the text produces a numbered version, and the Forum’s revision
 table is the authoritative record of what is in force.</em></p>
 <h3 id="recent-developments">Recent Developments</h3>
-<p>Ballot SC105 has now been published. Version 2.3.2 of the Baseline
+<p>Ballot SC105 has been released. Version 2.3.2 of the Baseline
 Requirements and version 2.0.5 of the Extended Validation Guidelines
-were released on 2 December 2026 <a class="cite" href="#src-61">[61]</a> <a class="cite" href="#src-55">[55]</a>. The release removes the High
-Risk Certificate Request language from both documents <a class="cite" href="#src-61">[61]</a>. The release
+were released on 2 December 2026 <a class="cite" href="#src-1">[1]</a> <a class="cite" href="#src-2">[2]</a>. The release removes the High
+Risk Certificate Request language from both documents <a class="cite" href="#src-1">[1]</a>. The release
 page states no effective date and does not say the ballot passed
-<a class="cite" href="#src-61">[61]</a>.</p>
+<a class="cite" href="#src-1">[1]</a>.</p>
 <p>The ballot’s path to that release is documented. Its results post,
-dated 28 October, records that it passed <a class="cite" href="#src-56">[56]</a>.</p>
+dated 28 October, records that it passed <a class="cite" href="#src-3">[3]</a>.</p>
 <p>Voting ran from 21 October at 16:00 UTC to 28 October at 16:00 UTC,
-after a discussion period with no replies <a class="cite" href="#src-3">[3]</a>. The results post counted
+after a discussion period with no replies <a class="cite" href="#src-4">[4]</a>. The results post counted
 27 certificate issuers in favour and two certificate consumers, Apple
-and Mozilla, with no votes against and no abstentions <a class="cite" href="#src-2">[2]</a>. The quorum of
-11 was met <a class="cite" href="#src-2">[2]</a>. The mirror of the post names only 25 of the 27 issuers,
-so two yes votes are unnamed here <a class="cite" href="#src-2">[2]</a>.</p>
+and Mozilla, with no votes against and no abstentions <a class="cite" href="#src-5">[5]</a>. The quorum of
+11 was met <a class="cite" href="#src-5">[5]</a>. The mirror of the post names only 25 of the 27 issuers,
+so two yes votes are unnamed here <a class="cite" href="#src-5">[5]</a>.</p>
 <p>The 30-day intellectual property review ran from 2 November at 11:00
-UTC to 2 December at 11:00 UTC <a class="cite" href="#src-56">[56]</a> <a class="cite" href="#src-48">[48]</a>. The release followed on the
-day the review ended <a class="cite" href="#src-61">[61]</a>. The concept the ballot removes came from the
+UTC to 2 December at 11:00 UTC <a class="cite" href="#src-3">[3]</a> <a class="cite" href="#src-6">[6]</a>. The release followed on the day
+the review ended <a class="cite" href="#src-1">[1]</a>. The concept the ballot removes came from the
 Validation Subcommittee, which judged it subjective and outdated in July
-<a class="cite" href="#src-5">[5]</a>. Section 3.2.2.12.1 of the Extended Validation Guidelines goes away
-with this release <a class="cite" href="#src-2">[2]</a> <a class="cite" href="#src-6">[6]</a>.</p>
+<a class="cite" href="#src-7">[7]</a>. Section 3.2.2.12.1 of the Extended Validation Guidelines goes away
+with this release <a class="cite" href="#src-5">[5]</a> <a class="cite" href="#src-8">[8]</a>.</p>
 <p>The group published the minutes of its September face-to-face meeting
-on 23 October <a class="cite" href="#src-8">[8]</a>. The chair’s report lists four ballots under
+on 23 October <a class="cite" href="#src-9">[9]</a>. The chair’s report lists four ballots under
 consideration, a proposal to issue formal revisions of the Baseline
-Requirements only once or twice a year, and 74 open issues <a class="cite" href="#src-8">[8]</a>. The
+Requirements only once or twice a year, and 74 open issues <a class="cite" href="#src-9">[9]</a>. The
 minutes also carry the first full record of Chrome’s proposal to
-modernise certificate profiles, which Section 3 describes <a class="cite" href="#src-8">[8]</a>.</p>
+modernise certificate profiles, which Section 3 describes <a class="cite" href="#src-9">[9]</a>.</p>
 <p>A draft ballot answers the key compromise. On 22 October Aaron Gable
 of Let’s Encrypt opened a draft that reorganises the key quality checks
 and adds a test for ECDSA private scalars smaller than 256, effective 15
-January 2027 <a class="cite" href="#src-9">[9]</a>. It names “the recent compromise of eight ECDSA
+January 2027 <a class="cite" href="#src-10">[10]</a>. It names “the recent compromise of eight ECDSA
 Subordinate CA private keys” as its motive and asks the list for
-endorsers <a class="cite" href="#src-9">[9]</a>. Part 4 covers that compromise.</p>
-<p>The draft is pull request 683, and it still has no endorsers or
-ballot number <a class="cite" href="#src-10">[10]</a>. On 23 October Dimitris Zacharopoulos reviewed it
-with two requests <a class="cite" href="#src-10">[10]</a>.</p>
+endorsers <a class="cite" href="#src-10">[10]</a>. Part 4 covers that compromise.</p>
+<p>The draft is pull request 683. Dimitris Zacharopoulos reviewed it on
+23 October with two requests <a class="cite" href="#src-11">[11]</a>.</p>
 <p>He asked how the changes to Section 6.1.6 would avoid forcing
-revocation of certificates issued before the cut-off dates <a class="cite" href="#src-10">[10]</a>. He also
+revocation of certificates issued before the cut-off dates <a class="cite" href="#src-11">[11]</a>. He also
 proposed a further requirement, effective 15 March 2027, that the RSA
-public exponent be 65537 or greater <a class="cite" href="#src-10">[10]</a>. On 5 November Aaron Gable
+public exponent be 65537 or greater <a class="cite" href="#src-11">[11]</a>. On 5 November Aaron Gable
 answered in the same review that retroactive revocation would not be
-required under the new version <a class="cite" href="#src-10">[10]</a>. No numbered key quality ballot
-appeared on the Forum’s ballots pages by 6 December <a class="cite" href="#src-63">[63]</a>.</p>
+required under the new version <a class="cite" href="#src-11">[11]</a>. No numbered key quality ballot
+appeared on the Forum’s ballots page on 13 December <a class="cite" href="#src-12">[12]</a>.</p>
 <p>A second unnumbered draft, pull request 682, clarifies the allowances
-for the country name field <a class="cite" href="#src-11">[11]</a>. It has five commits, the newest on 20
+for the country name field <a class="cite" href="#src-13">[13]</a>. It has five commits, the newest on 20
 October, and it now also changes the country name rules in the Extended
-Validation Guidelines <a class="cite" href="#src-12">[12]</a>. A reviewer noted a typo in the Baseline
-Requirements text on 5 November <a class="cite" href="#src-11">[11]</a>. On 28 October Martijn Katerbarg
+Validation Guidelines <a class="cite" href="#src-14">[14]</a>. A reviewer noted a typo in the Baseline
+Requirements text on 5 November <a class="cite" href="#src-13">[13]</a>. On 28 October Martijn Katerbarg
 pointed the list’s “Definition of Country” thread to the revised draft,
 saying he had made a few changes after the Validation Subcommittee
-discussion <a class="cite" href="#src-12">[12]</a>.</p>
+discussion <a class="cite" href="#src-14">[14]</a>.</p>
 <p>Two earlier ballots published into the Baseline Requirements this
 autumn. Version 2.3.0 took effect on 7 September 2026, carrying Ballot
-SC100 on DNSSEC clarification and consolidation <a class="cite" href="#src-13">[13]</a>. Version 2.3.1
+SC100 on DNSSEC clarification and consolidation <a class="cite" href="#src-15">[15]</a>. Version 2.3.1
 followed on 4 October and carries Ballot SC104, which turns the
 Authority Information Access extension in subscriber certificates from a
-requirement into a recommendation <a class="cite" href="#src-1">[1]</a> <a class="cite" href="#src-14">[14]</a>. SC104 passed on 3 September
+requirement into a recommendation <a class="cite" href="#src-16">[16]</a> <a class="cite" href="#src-17">[17]</a>. SC104 passed on 3 September
 with 21 issuer votes and five consumer votes, and its review ended with
-no exclusion notices <a class="cite" href="#src-14">[14]</a> <a class="cite" href="#src-15">[15]</a>. Ballot SC102 was published as version
+no exclusion notices <a class="cite" href="#src-17">[17]</a> <a class="cite" href="#src-18">[18]</a>. Ballot SC102 was published as version
 2.0.4 of the Extended Validation Guidelines, effective 13 August
-<a class="cite" href="#src-6">[6]</a>.</p>
+<a class="cite" href="#src-8">[8]</a>.</p>
 <p>A proposal outside any ballot reached the list on 16 October. It
 would require an authority to revoke a certificate on an actionable
 notice that the subscriber appears on a terrorism, sanctions or war
-crimes list <a class="cite" href="#src-16">[16]</a>. The replies were sceptical, asking who would maintain
+crimes list <a class="cite" href="#src-19">[19]</a>. The replies were sceptical, asking who would maintain
 such a list and arguing that the Baseline Requirements are the wrong
-home for it <a class="cite" href="#src-16">[16]</a>. The thread grew to six messages and has been quiet
-since 18 October <a class="cite" href="#src-16">[16]</a>. It leaned on the High Risk language that SC105
-has now deleted, so the two discussions touched <a class="cite" href="#src-16">[16]</a> <a class="cite" href="#src-2">[2]</a>.</p>
+home for it <a class="cite" href="#src-19">[19]</a>. The thread grew to six messages and has been quiet
+since 18 October <a class="cite" href="#src-19">[19]</a>. It leaned on the High Risk language that SC105
+has now deleted, so the two discussions touched <a class="cite" href="#src-19">[19]</a> <a class="cite" href="#src-5">[5]</a>.</p>
 <p>A public objection to the validity schedule reached the group on 22
 October. An IT director at an electrical contractor wrote that the
 reductions under Ballot SC-081v3 are unsustainable, and the chair
-forwarded the message for the group’s consideration <a class="cite" href="#src-17">[17]</a>. A reply noted
+forwarded the message for the group’s consideration <a class="cite" href="#src-20">[20]</a>. A reply noted
 that the 47-day maximum does not apply until 15 March 2029 and asked for
-an assessment of operational impact <a class="cite" href="#src-17">[17]</a>.</p>
+an assessment of operational impact <a class="cite" href="#src-20">[20]</a>.</p>
+<p>No Server Certificate ballot moved into a new stage in the window.
+The 13 December read of the ballots page showed no TLS ballot in a draft
+or pre-ballot state <a class="cite" href="#src-12">[12]</a>.</p>
 <h3 id="current-state">Current State</h3>
 <p>The ballot with the widest reach is SC-107, proposed by Sectigo and
 endorsed by Google and DigiCert. It would tighten certificate problem
-reports and define what revocation means <a class="cite" href="#src-18">[18]</a>. A report would need at
+reports and define what revocation means <a class="cite" href="#src-21">[21]</a>. A report would need at
 least a serial number or hash, plus a described violation or a
 revocation reason, and the authority would have 24 hours to judge it
-actionable <a class="cite" href="#src-18">[18]</a>. The same ballot defines a certificate as revoked once
+actionable <a class="cite" href="#src-21">[21]</a>. The same ballot defines a certificate as revoked once
 its serial number appears in a revocation list or draws a revoked status
-response, from 15 February 2027 <a class="cite" href="#src-18">[18]</a>. Its redline adds a 120-hour window
+response, from 15 February 2027 <a class="cite" href="#src-21">[21]</a>. Its redline adds a 120-hour window
 to check the rest of an authority’s certificates for the same fault
-<a class="cite" href="#src-19">[19]</a>.</p>
-<p>Its first discussion period closed on 1 October with no vote <a class="cite" href="#src-18">[18]</a>. A
+<a class="cite" href="#src-22">[22]</a>.</p>
+<p>Its first discussion period closed on 1 October with no vote <a class="cite" href="#src-21">[21]</a>. A
 second version was posted on 5 November, and the 8 November update gave
-its discussion period as opening at 12:00 UTC that day <a class="cite" href="#src-50">[50]</a>. The 5
+its discussion period as opening at 12:00 UTC that day <a class="cite" href="#src-23">[23]</a>. The 5
 November minutes say SC-107v2 was opened for comments, and Martijn
 Katerbarg was to address the latest comments before a new discussion
-period of about a week and a half <a class="cite" href="#src-57">[57]</a>. The Forum’s ballots page, read
-on 22 and 29 November and again on 6 December, still lists the ballot in
-discussion with no end date <a class="cite" href="#src-58">[58]</a> <a class="cite" href="#src-59">[59]</a> <a class="cite" href="#src-62">[62]</a>.</p>
-<p>The redline has 65 commits and no approvals <a class="cite" href="#src-19">[19]</a>. One reply on the
-thread says the sender cannot support the ballot in its current state,
-though the snippet is partial <a class="cite" href="#src-50">[50]</a>. No voting thread or withdrawal has
-been posted <a class="cite" href="#src-20">[20]</a>. The ballot has no new stage since the November reads
-<a class="cite" href="#src-62">[62]</a>.</p>
+period of about a week and a half <a class="cite" href="#src-24">[24]</a>. The Forum’s ballots page, read
+again on 13 December, still lists the ballot in discussion with no end
+date <a class="cite" href="#src-12">[12]</a>.</p>
+<p>The redline has no approvals <a class="cite" href="#src-22">[22]</a>. One reply on the thread says the
+sender cannot support the ballot in its current state, though the
+snippet is partial <a class="cite" href="#src-23">[23]</a>. No voting thread or withdrawal has been posted
+<a class="cite" href="#src-25">[25]</a>. No stage change appeared in the window <a class="cite" href="#src-12">[12]</a>.</p>
 <p>Two other server ballots sit short of a vote. SC-103 would require
 Extended Key Usage extensions on cross-certified subordinate
 authorities. The 5 November minutes say it requires further revision,
-and Aaron Gable is preparing SC103v2 with the intention of updating the
-text within about one to two weeks <a class="cite" href="#src-57">[57]</a>. On 6 December the ballots page
-still listed SC-103 in discussion with no date and showed no SC103v2
-entry <a class="cite" href="#src-62">[62]</a>. SC-106, the post-quantum ballot covered in Section 3, has no
-live draft text <a class="cite" href="#src-22">[22]</a> <a class="cite" href="#src-23">[23]</a>.</p>
+and Aaron Gable was preparing SC103v2 with the intention of updating the
+text within about one to two weeks <a class="cite" href="#src-24">[24]</a>. On 13 December the ballots page
+still listed SC-103 in discussion with no date and no SC103v2 entry
+<a class="cite" href="#src-12">[12]</a>. SC-106, the post-quantum ballot covered in Section 3, has no live
+draft text <a class="cite" href="#src-26">[26]</a> <a class="cite" href="#src-27">[27]</a>.</p>
 <p>A draft omnibus ballot would reshape the extended validation rules.
 It moves the EV certificate profile from the Extended Validation
 Guidelines into the Baseline Requirements and turns the guidelines into
-a validation methods document <a class="cite" href="#src-24">[24]</a>. It has no ballot number, and its
-text was revised on 20 October to clarify wording <a class="cite" href="#src-24">[24]</a>. On 27 October
+a validation methods document <a class="cite" href="#src-28">[28]</a>. It has no ballot number, and its
+text was revised on 20 October to clarify wording <a class="cite" href="#src-28">[28]</a>. On 27 October
 its author said he had updated it after the Vienna feedback and asked
 for endorsers, and it was on the Validation Subcommittee’s 29 October
-agenda <a class="cite" href="#src-25">[25]</a> <a class="cite" href="#src-21">[21]</a>. The 6 December read of the ballots pages shows no
-extended validation ballot in draft, discussion or voting <a class="cite" href="#src-63">[63]</a>.</p>
+agenda <a class="cite" href="#src-29">[29]</a> <a class="cite" href="#src-30">[30]</a>. On 13 December no extended validation ballot was in a
+draft, discussion or voting period <a class="cite" href="#src-31">[31]</a>.</p>
 <p>The group’s 22 October call deferred the topics carried over from the
-face-to-face meeting, with one Chrome representative absent <a class="cite" href="#src-26">[26]</a> <a class="cite" href="#src-4">[4]</a>. It
-added a new item on ECDSA key size requirements <a class="cite" href="#src-26">[26]</a>. The minutes of
-that call were posted on 5 November <a class="cite" href="#src-51">[51]</a> <a class="cite" href="#src-27">[27]</a> <a class="cite" href="#src-53">[53]</a>, and the final agenda
-for the 5 November call followed the same day <a class="cite" href="#src-49">[49]</a>.</p>
+face-to-face meeting, with one Chrome representative absent <a class="cite" href="#src-32">[32]</a> <a class="cite" href="#src-33">[33]</a>.
+It added a new item on ECDSA key size requirements <a class="cite" href="#src-32">[32]</a>. The minutes of
+that call were posted on 5 November <a class="cite" href="#src-34">[34]</a> <a class="cite" href="#src-35">[35]</a> <a class="cite" href="#src-36">[36]</a>, and the final agenda
+for the 5 November call followed the same day <a class="cite" href="#src-37">[37]</a>.</p>
 <h3 id="unresolved-conflicts">Unresolved Conflicts</h3>
 <p>The Forum’s own records disagree about where SC105 stands. The Server
-Certificate ballots page, read on 6 December, still lists it under the
-IPR Review Period and prints no dates <a class="cite" href="#src-62">[62]</a>. The ballots page also still
-dates its post 28 October <a class="cite" href="#src-63">[63]</a>. The ballot announcement gives the review
-as ending on 2 December, and the release of that day carries the new
-version numbers <a class="cite" href="#src-48">[48]</a> <a class="cite" href="#src-61">[61]</a>. The release is the stronger evidence that the
-text is published, and an update of the page would close the gap.</p>
+Certificate ballots page, read on 13 December, still lists it under the
+IPR Review Period and prints no dates for that stage <a class="cite" href="#src-12">[12]</a>. The page also
+shows a “Dec 2, 2026” date beside SC105 without saying what it marks
+<a class="cite" href="#src-12">[12]</a>.</p>
+<p>The ballot announcement gives the review as ending on 2 December, and
+the release of that day carries the new version numbers <a class="cite" href="#src-6">[6]</a> <a class="cite" href="#src-1">[1]</a>. The
+release is the only evidence that the ballot was adopted, and the
+ballots page has not been updated to show it as passed. Only an update
+to the page would close the gap.</p>
 <p>A second gap concerns version 2.3.1. The requirements page, read in
-early November, listed it as current and dated 4 October <a class="cite" href="#src-1">[1]</a>. The
+early November, listed it as current and dated 4 October <a class="cite" href="#src-16">[16]</a>. The
 Forum’s GitHub repository had no release or tag for it, and its newest
-tag was then 2.3.0 <a class="cite" href="#src-28">[28]</a>. A release page now exists for 2.3.2, and the
-release list excerpt read on 6 December names 2.3.0 but not 2.3.1 <a class="cite" href="#src-61">[61]</a>.
+tag was then 2.3.0 <a class="cite" href="#src-38">[38]</a>. A release page now exists for 2.3.2, and the
+release list excerpt read on 6 December names 2.3.0 but not 2.3.1 <a class="cite" href="#src-1">[1]</a>.
 The requirements page is the authoritative record.</p>
 <p>The posts index shows a 28 October voting-results header with 27
-votes but no tally or outcome <a class="cite" href="#src-54">[54]</a>. An earlier search summary said SC105
+votes but no tally or outcome <a class="cite" href="#src-39">[39]</a>. An earlier search summary said SC105
 was adopted on 20 November. The Forum’s ballots page did not support
-that, and the release date of 2 December settles it as wrong <a class="cite" href="#src-60">[60]</a>
-<a class="cite" href="#src-61">[61]</a>.</p>
+that, and the release date of 2 December settles it as wrong <a class="cite" href="#src-40">[40]</a>
+<a class="cite" href="#src-1">[1]</a>.</p>
 <p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="domain-control-validation">2. Domain Control Validation</h2>
 <p><em>Domain control validation is how a certificate authority
 satisfies itself that the applicant controls the name being certified.
@@ -229,84 +209,89 @@ The rules are converging on one goal, which is to make control of a
 single network path insufficient to obtain a certificate.</em></p>
 <h3 id="recent-developments-1">Recent Developments</h3>
 <p>No validation method ballot has entered any stage since September
-<a class="cite" href="#src-7">[7]</a>. The 6 December read of the ballots pages found no validation ballot
-in any stage <a class="cite" href="#src-62">[62]</a>. The work instead moved through drafts, guidance and
-one large issuer’s own schedule.</p>
+<a class="cite" href="#src-41">[41]</a>. The 13 December read of the ballots page found none in a draft,
+voting or IPR review <a class="cite" href="#src-12">[12]</a>. The work instead moved through drafts,
+guidance and one large issuer’s own schedule.</p>
 <p>At the 5 November call, Ryan Dickson of Google Chrome raised under
 Any Other Business a proposal to bar reuse of domain validation data
-after revocation <a class="cite" href="#src-57">[57]</a>. Stephen Davidson of DigiCert said the Validation
+after revocation <a class="cite" href="#src-24">[24]</a>. Stephen Davidson of DigiCert said the Validation
 Subcommittee would take it up at its next agenda, so this is a referral,
-not a ballot <a class="cite" href="#src-57">[57]</a>.</p>
+not a ballot <a class="cite" href="#src-24">[24]</a>.</p>
 <p>A revised ACME persistent DNS method was posted to the Validation
-Subcommittee on 26 September <a class="cite" href="#src-29">[29]</a>. Its second draft replaces the account
+Subcommittee on 26 September <a class="cite" href="#src-42">[42]</a>. Its second draft replaces the account
 address in the DNS record with a hash over the account’s public key and
-metadata, as a defence against malicious proxy servers <a class="cite" href="#src-29">[29]</a>. Open issues
-on how that method fits Section 3.2.2.4.22 may feed a coming ballot <a class="cite" href="#src-29">[29]</a>
-<a class="cite" href="#src-30">[30]</a>.</p>
+metadata, as a defence against malicious proxy servers <a class="cite" href="#src-42">[42]</a>. Open issues
+on how that method fits Section 3.2.2.4.22 may feed a coming ballot <a class="cite" href="#src-42">[42]</a>
+<a class="cite" href="#src-43">[43]</a>.</p>
 <p>They were on the subcommittee’s agenda for 29 October, as issues 675
-to 677 <a class="cite" href="#src-21">[21]</a>. A draft titled “Add Domain Validation method for DNS TXT
+to 677 <a class="cite" href="#src-30">[30]</a>. A draft titled “Add Domain Validation method for DNS TXT
 Record with Persistent Value - ACME” was listed at the 5 November
-plenary <a class="cite" href="#src-57">[57]</a>. The minutes list it as a draft, not a ballot.</p>
+plenary <a class="cite" href="#src-24">[24]</a>. The minutes list it as a draft, not a ballot.</p>
 <p>The subcommittee is also preparing guidance on artificial
 intelligence in validation. A post to the subcommittee on 1 October
 proposed a definition separating AI from the deterministic automation
-already used in validation <a class="cite" href="#src-31">[31]</a>. The post suggested informative
+already used in validation <a class="cite" href="#src-44">[44]</a>. The post suggested informative
 guidance, perhaps as an appendix to the Baseline Requirements, with
 minimal normative rules such as disclosure in practice statements
-<a class="cite" href="#src-31">[31]</a>.</p>
+<a class="cite" href="#src-44">[44]</a>.</p>
 <p>Its 15 October agenda added three discussions, on country code
 clarification, on validating reliable data sources, and on validation
-and revocation issues tied to sanctions enforcement <a class="cite" href="#src-32">[32]</a>. The country
-code item produced the draft noted in Section 1 <a class="cite" href="#src-11">[11]</a>. The list went
+and revocation issues tied to sanctions enforcement <a class="cite" href="#src-45">[45]</a>. The country
+code item produced the draft noted in Section 1 <a class="cite" href="#src-13">[13]</a>. The list went
 quiet after 13 October and came back on 27 October with the agenda for
-29 October <a class="cite" href="#src-33">[33]</a> <a class="cite" href="#src-21">[21]</a>. That agenda lists the minutes of the face-to-face
+29 October <a class="cite" href="#src-46">[46]</a> <a class="cite" href="#src-30">[30]</a>. That agenda lists the minutes of the face-to-face
 session and of the 1 October and 15 October meetings as pending approval
-<a class="cite" href="#src-21">[21]</a>.</p>
+<a class="cite" href="#src-30">[30]</a>.</p>
 <p>The reliable data source discussion became a thread on 29 October.
 Ben Wilson proposed combining the Baseline Requirements’ definition of a
 Reliable Data Source with the Extended Validation Guidelines’ QIIS and
-QGIS concepts, and posted inline draft text <a class="cite" href="#src-34">[34]</a>. The draft sets out how
+QGIS concepts, and posted inline draft text <a class="cite" href="#src-47">[47]</a>. The draft sets out how
 a source qualifies, a government and an independent category, how
-sources are evaluated, and public disclosure of the sources used <a class="cite" href="#src-34">[34]</a>.
+sources are evaluated, and public disclosure of the sources used <a class="cite" href="#src-47">[47]</a>.
 He wrote that it would strengthen the requirements for organization
-validation <a class="cite" href="#src-34">[34]</a>.</p>
+validation <a class="cite" href="#src-47">[47]</a>.</p>
 <p>Asked which document the text would change, he answered that the
 Baseline Requirements come first, with the Extended Validation
-Guidelines then referring to them <a class="cite" href="#src-34">[34]</a>. Inigo Barreira suggested
-aligning with the eIDAS and ETSI term “authentic sources” <a class="cite" href="#src-34">[34]</a>. The
+Guidelines then referring to them <a class="cite" href="#src-47">[47]</a>. Inigo Barreira suggested
+aligning with the eIDAS and ETSI term “authentic sources” <a class="cite" href="#src-47">[47]</a>. The
 thread has seven messages, the last from 5 November, and no pull request
-or ballot is linked <a class="cite" href="#src-34">[34]</a>.</p>
+or ballot is linked <a class="cite" href="#src-47">[47]</a>.</p>
 <p>Let’s Encrypt is moving ahead of the rules on network perspectives.
 It announced two more remote perspectives, bringing its total to six,
-ahead of the Forum’s requirement of five from 15 December <a class="cite" href="#src-35">[35]</a>. Staging
-began on 27 October with six perspectives <a class="cite" href="#src-35">[35]</a>. Production was planned
-for 10 November if staging went well, and the 6 December reads found no
-delay posted <a class="cite" href="#src-35">[35]</a>.</p>
+ahead of the Forum’s requirement of five from 15 December <a class="cite" href="#src-48">[48]</a>. Staging
+began on 27 October with six perspectives <a class="cite" href="#src-48">[48]</a>. Production was planned
+for 10 November if staging went well <a class="cite" href="#src-48">[48]</a>.</p>
+<p>The Validation Subcommittee’s agenda for its 10 December meeting was
+posted to the validation list on 9 December. The agenda text was not
+read, so the item is recorded by title and date only <a class="cite" href="#src-46">[46]</a>. On 11
+December a list post, “EVGs vs S/MIME BRs on the organizationIdentifier
+subdivision”, opened a discussion of how the two documents treat
+organizationIdentifier. It is a discussion post, not a ballot <a class="cite" href="#src-46">[46]</a>.</p>
 <h3 id="current-state-1">Current State</h3>
 <p>Multi-Perspective Issuance Corroboration has been mandatory since 15
-September 2025 under Ballot SC-067 <a class="cite" href="#src-36">[36]</a>. It requires that domain
+September 2025 under Ballot SC-067 <a class="cite" href="#src-49">[49]</a>. It requires that domain
 validation and CAA checks be confirmed from network vantage points that
-differ by geography and topology <a class="cite" href="#src-36">[36]</a>. The purpose is to defeat attacks
+differ by geography and topology <a class="cite" href="#src-49">[49]</a>. The purpose is to defeat attacks
 on a single network path, such as DNS manipulation and route hijacking
-<a class="cite" href="#src-36">[36]</a>.</p>
+<a class="cite" href="#src-49">[49]</a>.</p>
 <p>The requirement is arriving in steps. Version 2.3.1 requires four
-remote perspectives now and five from 15 December 2026 <a class="cite" href="#src-1">[1]</a>. Two more
+remote perspectives now and five from 15 December 2026 <a class="cite" href="#src-16">[16]</a>. Two more
 validation dates follow. A reverse address lookup had to use the exact
 lookup name from 15 November 2026, and from 15 March 2027 the processing
 of the CAA account and validation method parameters becomes mandatory
-<a class="cite" href="#src-1">[1]</a>. The 2 December release of version 2.3.2 states no new effective
+<a class="cite" href="#src-16">[16]</a>. The 2 December release of version 2.3.2 states no new effective
 date, and no new effective date was found for any Baseline Requirements
-change in the window <a class="cite" href="#src-61">[61]</a> <a class="cite" href="#src-63">[63]</a>.</p>
+change in the window <a class="cite" href="#src-1">[1]</a> <a class="cite" href="#src-31">[31]</a>.</p>
 <p>DNSSEC rules are now consolidated. SC100 gathered rules scattered
 through the document into a new Section 4.2.2.2 and published in version
-2.3.0 <a class="cite" href="#src-37">[37]</a> <a class="cite" href="#src-13">[13]</a>. It settles that DNSSEC validation may run on remote
-perspectives but is required only on the primary one <a class="cite" href="#src-37">[37]</a>.</p>
+2.3.0 <a class="cite" href="#src-50">[50]</a> <a class="cite" href="#src-15">[15]</a>. It settles that DNSSEC validation may run on remote
+perspectives but is required only on the primary one <a class="cite" href="#src-50">[50]</a>.</p>
 <p>The set of permitted methods keeps contracting. Ballot SC090,
 published as version 2.2.2 in November 2025, gradually sunsets the
-email-based and phone-based methods <a class="cite" href="#src-38">[38]</a>. Reuse periods are contracting
+email-based and phone-based methods <a class="cite" href="#src-51">[51]</a>. Reuse periods are contracting
 alongside validity. Validation data may be reused for 200 days on
 certificates issued until 15 March 2027, then 100 days until March 2029
-<a class="cite" href="#src-1">[1]</a>.</p>
+<a class="cite" href="#src-16">[16]</a>.</p>
 <p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="certificate-profiles-and-cryptography">3. Certificate Profiles
 and Cryptography</h2>
 <p><em>This section holds the change with the widest operational reach,
@@ -315,406 +300,438 @@ question the industry is waiting on, which is when post-quantum keys
 become permissible, and the first proposed rules written in response to
 weak-key problems.</em></p>
 <h3 id="recent-developments-2">Recent Developments</h3>
-<p>Two root programs have announced the end of trust in ECDSA P-256
-certificate authority keys. On 3 December 2026 the Chrome Root Program
-said it intends to stop trusting CA keys that use ECDSA P-256 as of 15
-March 2027 <a class="cite" href="#src-64">[64]</a>. Sites whose chain includes a P-256 authority will need
-a new certificate, and Chrome will show a full-page interstitial after
-the date <a class="cite" href="#src-64">[64]</a>. The post asks for a replacement from an authority without
-a P-256 key, “ideally one that is ‘CNSA 1.0 compliant’”, and does not
-say what that requires <a class="cite" href="#src-64">[64]</a>.</p>
+<p>Three root programs have now announced the end of trust in ECDSA
+P-256 certificate authority keys. On 3 December 2026 the Chrome Root
+Program posted on the CCADB public list. From 15 March 2027 Chrome plans
+to block TLS server certificates whose chain includes a CA key using
+P-256 <a class="cite" href="#src-52">[52]</a>. Sites whose chain includes a P-256 authority will need a new
+certificate, and Chrome will show a full-page interstitial after the
+date <a class="cite" href="#src-53">[53]</a>. The post asks for a replacement from an authority without a
+P-256 key, “ideally one that is ‘CNSA 1.0 compliant’”, and does not say
+what that requires <a class="cite" href="#src-53">[53]</a>.</p>
 <p>On 4 December 2026 Microsoft announced it will remove trust in ECDSA
-P-256 root certificates <a class="cite" href="#src-65">[65]</a>. Windows is set for 23 February 2027 and
-Microsoft Edge for 15 March 2027, with dates for other Microsoft
-products still being evaluated <a class="cite" href="#src-65">[65]</a>. The announcement was added in one
-commit and reworded in a second, both dated 5 December <a class="cite" href="#src-65">[65]</a>. The Edge
-post it links to was not found <a class="cite" href="#src-65">[65]</a>. These are root program decisions
+P-256 root certificates: Windows on 23 February 2027 and Microsoft Edge
+on 15 March 2027. Other Microsoft products are still being evaluated
+<a class="cite" href="#src-54">[54]</a>. Microsoft’s Edge post says the change covers TLS site certificates
+and WebView2 apps <a class="cite" href="#src-55">[55]</a>. Neither notice names code signing, so no primary
+source read says whether code-signing chains are affected.</p>
+<p>On 10 December Mozilla said Firefox stops trusting publicly trusted
+chains that include a P-256 signature from 15 March 2027. End-entity
+certificates with P-256 keys are not affected, but intermediate and root
+certificates that use P-256 become untrusted <a class="cite" href="#src-56">[56]</a>. A Chromium CT list
+thread of 4 December, “Chrome’s CT requirements are unchanged”, points
+to the Chrome P-256 announcement <a class="cite" href="#src-57">[57]</a>. These are root program decisions
 and not Forum ballots, and the Forum’s ballots pages show no related
-ballot <a class="cite" href="#src-63">[63]</a>.</p>
+ballot <a class="cite" href="#src-31">[31]</a>.</p>
 <p>A key compromise has also reached the rulebook. On 17 October eight
 eMudhra intermediate authorities were found to have ECDSA private keys
-small enough to recover, and Part 4 carries that story <a class="cite" href="#src-39">[39]</a>. Within five
+small enough to recover, and Part 4 carries that story <a class="cite" href="#src-58">[58]</a>. Within five
 days the draft described in Section 1 proposed that authorities reject
-ECDSA private scalars smaller than 256 from 15 January 2027 <a class="cite" href="#src-9">[9]</a>. It
+ECDSA private scalars smaller than 256 from 15 January 2027 <a class="cite" href="#src-10">[10]</a>. It
 would also reorganise the existing key quality checks into one place
-<a class="cite" href="#src-9">[9]</a>. It is a draft without a number, and the group has put ECDSA key
-size requirements on its agenda <a class="cite" href="#src-26">[26]</a>.</p>
+<a class="cite" href="#src-10">[10]</a>. It is a draft without a number, and the group has put ECDSA key
+size requirements on its agenda <a class="cite" href="#src-32">[32]</a>.</p>
 <p>The post-quantum ballot lost its text. On 21 October the author of
 SC-106 closed the pull request that carried the draft, unmerged, with
-the words “I am closing this PR” <a class="cite" href="#src-22">[22]</a>. The closing note records where
-the browsers stand <a class="cite" href="#src-22">[22]</a>. The pull request in a contributor’s fork that
+the words “I am closing this PR” <a class="cite" href="#src-26">[26]</a>. The closing note records where
+the browsers stand <a class="cite" href="#src-26">[26]</a>. The pull request in a contributor’s fork that
 the group’s agendas cite for the draft had itself been closed unmerged
-on 26 August, as superseded by the upstream one <a class="cite" href="#src-23">[23]</a>.</p>
+on 26 August, as superseded by the upstream one <a class="cite" href="#src-27">[27]</a>.</p>
 <p>Chrome, Mozilla and Cloudflare favour dropping the restriction that a
-post-quantum authority may sign only post-quantum certificates <a class="cite" href="#src-22">[22]</a>.
+post-quantum authority may sign only post-quantum certificates <a class="cite" href="#src-26">[26]</a>.
 Chrome keeps the path where a classical authority signs a post-quantum
 certificate, and the question of a cross-signed ML-DSA root is open
-<a class="cite" href="#src-22">[22]</a>. The note says the profile will be proposed in a future working
-group for consumers other than browsers <a class="cite" href="#src-22">[22]</a>.</p>
+<a class="cite" href="#src-26">[26]</a>. The note says the profile will be proposed in a future working
+group for consumers other than browsers <a class="cite" href="#src-26">[26]</a>.</p>
 <p>The face-to-face minutes published on 23 October give the first full
-record of Chrome’s profile proposal <a class="cite" href="#src-8">[8]</a>. It would make disclosed
+record of Chrome’s profile proposal <a class="cite" href="#src-9">[9]</a>. It would make disclosed
 certificate profiles the only permitted ones and turn pre-issuance
-linting from a recommendation into a requirement <a class="cite" href="#src-8">[8]</a>. It would also
+linting from a recommendation into a requirement <a class="cite" href="#src-9">[9]</a>. It would also
 raise the self-audit sample in Section 8.7 from three percent to every
 certificate, and move toward dedicated hierarchies on a timeline yet to
-be set <a class="cite" href="#src-8">[8]</a>.</p>
+be set <a class="cite" href="#src-9">[9]</a>.</p>
 <p>The first phase of the SHA-1 sunset took effect on 15 September 2026
-<a class="cite" href="#src-40">[40]</a>. Authorities may no longer sign new revocation lists with SHA-1,
+<a class="cite" href="#src-59">[59]</a>. Authorities may no longer sign new revocation lists with SHA-1,
 and must revoke any unexpired subordinate certificate carrying a SHA-1
-signature <a class="cite" href="#src-40">[40]</a>. Within days, four authorities had incident reports open
-for missing that deadline, as Part 4 records <a class="cite" href="#src-41">[41]</a> <a class="cite" href="#src-42">[42]</a>.</p>
+signature <a class="cite" href="#src-59">[59]</a>. Within days, four authorities had incident reports open
+for missing that deadline, as Part 4 records <a class="cite" href="#src-60">[60]</a> <a class="cite" href="#src-61">[61]</a>.</p>
 <p>Let’s Encrypt chose to shorten certificates faster than the schedule
 requires. It announced on 7 October that its default lifetime falls from
-90 days to 64 days on 10 February 2027 <a class="cite" href="#src-43">[43]</a>. Reuse of a domain
+90 days to 64 days on 10 February 2027 <a class="cite" href="#src-62">[62]</a>. Reuse of a domain
 authorization falls from 30 days to 10 days at the same time, and a
-second step in 2028 brings a 45-day default <a class="cite" href="#src-43">[43]</a>. Its staging
-environment switched to 64-day certificates on 14 October <a class="cite" href="#src-43">[43]</a>.</p>
+second step in 2028 brings a 45-day default <a class="cite" href="#src-62">[62]</a>. Its staging
+environment switched to 64-day certificates on 14 October <a class="cite" href="#src-62">[62]</a>.</p>
 <h3 id="current-state-2">Current State</h3>
 <p>Ballot SC081v3 sets the Forum’s own schedule, a staged reduction of
-validity and data reuse periods rather than a single cutover <a class="cite" href="#src-44">[44]</a>. Its
+validity and data reuse periods rather than a single cutover <a class="cite" href="#src-63">[63]</a>. Its
 first step is in force. Certificates issued from 15 March 2026 may last
-at most 200 days <a class="cite" href="#src-44">[44]</a>.</p>
+at most 200 days <a class="cite" href="#src-63">[63]</a>.</p>
 <p>Two further steps are scheduled and not yet binding. Maximum validity
-falls to 100 days on 15 March 2027 and to 47 days on 15 March 2029 <a class="cite" href="#src-44">[44]</a>.
+falls to 100 days on 15 March 2027 and to 47 days on 15 March 2029 <a class="cite" href="#src-63">[63]</a>.
 The 2.3.2 release is described only as removing High Risk language, so
-the schedule stands as version 2.3.1 carried it <a class="cite" href="#src-1">[1]</a> <a class="cite" href="#src-61">[61]</a>. The objection
+the schedule stands as version 2.3.1 carried it <a class="cite" href="#src-16">[16]</a> <a class="cite" href="#src-1">[1]</a>. The objection
 noted in Section 1 is the first public challenge to it since adoption
-<a class="cite" href="#src-17">[17]</a>.</p>
+<a class="cite" href="#src-20">[20]</a>.</p>
 <p>Post-quantum signatures are still not permitted in publicly trusted
 TLS certificates. Ballot SC-106 would permit ML-DSA keys and signatures
 in all three parameter sets, in server certificates, issuing
-authorities, revocation lists and status responses <a class="cite" href="#src-22">[22]</a>. Its text said
-that passing it would not require any root store to trust ML-DSA <a class="cite" href="#src-22">[22]</a>.
+authorities, revocation lists and status responses <a class="cite" href="#src-26">[26]</a>. Its text said
+that passing it would not require any root store to trust ML-DSA <a class="cite" href="#src-26">[26]</a>.
 The draft required pure post-quantum chains, so an ML-DSA key had to be
 certified by an ML-DSA signature, and Mozilla and Chrome representatives
-objected to that restriction in August <a class="cite" href="#src-45">[45]</a>.</p>
+objected to that restriction in August <a class="cite" href="#src-64">[64]</a>.</p>
 <p>The ballot has a named successor and no text. The 22 October minutes,
 posted on 5 November, say the draft will be removed from the working
-group’s tracking list <a class="cite" href="#src-51">[51]</a>. Discussion may move to the Client
-Authentication working group instead <a class="cite" href="#src-51">[51]</a>.</p>
-<p>SC-106 does not appear on the group’s ballots page <a class="cite" href="#src-7">[7]</a> <a class="cite" href="#src-52">[52]</a>, as
-checked on 22 and 29 November and again on 6 December <a class="cite" href="#src-59">[59]</a> <a class="cite" href="#src-60">[60]</a> <a class="cite" href="#src-63">[63]</a>. It
-was also absent from the 5 November agenda <a class="cite" href="#src-49">[49]</a>. The 6 December read
-found no ML-DSA or post-quantum TLS ballot in any stage, and the only
-post-quantum item listed is a passed S/MIME ballot <a class="cite" href="#src-63">[63]</a>. No pull request
-or discussion thread has appeared since the closure <a class="cite" href="#src-22">[22]</a> <a class="cite" href="#src-46">[46]</a>.</p>
+group’s tracking list <a class="cite" href="#src-34">[34]</a>. Discussion may move to the Client
+Authentication working group instead <a class="cite" href="#src-34">[34]</a>.</p>
+<p>SC-106 does not appear on the group’s ballots page <a class="cite" href="#src-41">[41]</a> <a class="cite" href="#src-65">[65]</a>, as
+checked on 22 and 29 November and 6 December <a class="cite" href="#src-66">[66]</a> <a class="cite" href="#src-40">[40]</a> <a class="cite" href="#src-67">[67]</a>, and again
+on 13 December <a class="cite" href="#src-31">[31]</a>. It was also absent from the 5 November agenda <a class="cite" href="#src-37">[37]</a>.
+The 13 December read found no ML-DSA or post-quantum TLS ballot in any
+stage, and the only post-quantum item listed is a passed S/MIME ballot
+<a class="cite" href="#src-31">[31]</a>. The May minutes’ “Allow ML-DSA” item still has no ballot number
+<a class="cite" href="#src-68">[68]</a>. No pull request or discussion thread has appeared since the
+closure <a class="cite" href="#src-26">[26]</a> <a class="cite" href="#src-69">[69]</a>.</p>
 <p>The group recorded in May that post-quantum certificates have two
-blocking dependencies, and only one belongs to the Forum <a class="cite" href="#src-47">[47]</a>. The
+blocking dependencies, and only one belongs to the Forum <a class="cite" href="#src-68">[68]</a>. The
 Baseline Requirements must permit ML-DSA, and the IETF must finish the
-encoding standards for post-quantum algorithms in certificates <a class="cite" href="#src-47">[47]</a>.
+encoding standards for post-quantum algorithms in certificates <a class="cite" href="#src-68">[68]</a>.
 Part 6 follows the IETF side, where the composite signature draft is one
 step from publication.</p>
 <h3 id="unresolved-conflicts-1">Unresolved Conflicts</h3>
 <p>The status of SC-106 is stated in the working group’s own minutes,
-which say the draft is removed from its tracking list <a class="cite" href="#src-51">[51]</a>. Its pull
+which say the draft is removed from its tracking list <a class="cite" href="#src-34">[34]</a>. Its pull
 request is closed, and the fork pull request that the earlier agendas
-cited is closed too <a class="cite" href="#src-22">[22]</a> <a class="cite" href="#src-23">[23]</a>. What remains open is whether any
+cited is closed too <a class="cite" href="#src-26">[26]</a> <a class="cite" href="#src-27">[27]</a>. What remains open is whether any
 successor text appears in another working group.</p>
 <p>The Forum’s working groups are not moving together on post-quantum
 algorithms. The server group has no draft text and no ballot in any
-formal stage <a class="cite" href="#src-7">[7]</a> <a class="cite" href="#src-22">[22]</a>. The S/MIME group published post-quantum
+formal stage <a class="cite" href="#src-41">[41]</a> <a class="cite" href="#src-26">[26]</a>. The S/MIME group published post-quantum
 algorithms in 2025 and has its composite draft on its agenda, as Part 3
 records. The two groups govern different certificate profiles and need
 not move in step. A discussion period for a new SC-106 text would mark
 the server group’s first formal step.</p>
-<p>The P-256 decisions sit outside the Forum’s rulebook. Chrome and
-Microsoft will act on their own dates, and the Baseline Requirements do
-not yet say anything on the subject <a class="cite" href="#src-64">[64]</a> <a class="cite" href="#src-65">[65]</a> <a class="cite" href="#src-63">[63]</a>. Whether the Forum
-answers with a ballot is not known.</p>
+<p>The P-256 decisions sit outside the Forum’s rulebook. Chrome,
+Microsoft and Mozilla will act on their own dates, and the Baseline
+Requirements do not yet say anything on the subject <a class="cite" href="#src-53">[53]</a> <a class="cite" href="#src-70">[70]</a> <a class="cite" href="#src-31">[31]</a>. No
+Forum ballot on the subject has been proposed, and whether the Forum
+answers with one is not known.</p>
 <p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="sources">Sources</h2>
 <ol type="1">
-<li id="src-1">Baseline Requirements for the Issuance and Management of
+<li id="src-1">Release BRs/v2.3.2, SC105 Remove High Risk language from TLS BR and
+EVG - cabforum/servercert - <a
+href="https://github.com/cabforum/servercert/releases/tag/BRs/v2.3.2"
+class="uri">https://github.com/cabforum/servercert/releases/tag/BRs/v2.3.2</a>
+- as of 2026-12-06</li>
+<li id="src-2">Release EVGs/v2.0.5, SC105 - cabforum/servercert - <a
+href="https://github.com/cabforum/servercert/releases/tag/EVGs/v2.0.5"
+class="uri">https://github.com/cabforum/servercert/releases/tag/EVGs/v2.0.5</a>
+- as of 2026-12-06</li>
+<li id="src-3">Ballot SC105 results - CA/Browser Forum - <a
+href="https://cabforum.org/2026/10/28/ballot-sc105-remove-high-risk-language-from-tls-br-and-evg/"
+class="uri">https://cabforum.org/2026/10/28/ballot-sc105-remove-high-risk-language-from-tls-br-and-evg/</a>
+- as of 2026-11-22</li>
+<li id="src-4">Ballot SC105, Remove High Risk language from TLS BR and EVG,
+discussion and voting thread - servercert-wg list - <a
+href="https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/sh5xhEQUCvg"
+class="uri">https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/sh5xhEQUCvg</a>
+- as of 2026-10-25</li>
+<li id="src-5">Initial Vote Results on Ballot SC105: Remove High Risk language from
+TLS BR and EVG - servercert-wg list - <a
+href="https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/OJYmiqm_-vs"
+class="uri">https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/OJYmiqm_-vs</a>
+- as of 2026-10-28</li>
+<li id="src-6">Ballot SC105 IPR review period notice - servercert-wg list - <a
+href="https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/fW3m9KLTjU4/m/xVZP_dg7BQAJ"
+class="uri">https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/fW3m9KLTjU4/m/xVZP_dg7BQAJ</a>
+- as of 2026-11-02</li>
+<li id="src-7">Validation Subcommittee minutes of 23 July 2026 - validation list -
+<a
+href="https://groups.google.com/a/groups.cabforum.org/g/validation/c/yot8cJRKUHU"
+class="uri">https://groups.google.com/a/groups.cabforum.org/g/validation/c/yot8cJRKUHU</a>
+- as of 2026-08-06</li>
+<li id="src-8">Extended Validation Guidelines documents - CA/Browser Forum - <a
+href="https://cabforum.org/working-groups/server/extended-validation/documents/"
+class="uri">https://cabforum.org/working-groups/server/extended-validation/documents/</a>
+- as of 2026-10-25</li>
+<li id="src-9">Minutes of the F2F 68 meeting in Vienna, Server Certificate Working
+Group, 23 September 2026 - CA/Browser Forum - <a
+href="https://cabforum.org/2026/09/23/minutes-of-the-f2f-68-meeting-in-vienna-austria-scwg-september-23-2026/"
+class="uri">https://cabforum.org/2026/09/23/minutes-of-the-f2f-68-meeting-in-vienna-austria-scwg-september-23-2026/</a>
+- as of 2026-10-25</li>
+<li id="src-10">Draft ballot on key quality checking and ECDSA small private scalars
+- servercert-wg list - <a
+href="https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/KvmAHsXJveM"
+class="uri">https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/KvmAHsXJveM</a>
+- as of 2026-10-25</li>
+<li id="src-11">Pull request 683, SC-XX Reorganize key quality checking and add
+ECDSA small private scalar check - cabforum/servercert - <a
+href="https://github.com/cabforum/servercert/pull/683"
+class="uri">https://github.com/cabforum/servercert/pull/683</a> - as of
+2026-10-23</li>
+<li id="src-12">Server certificate ballots page - CA/Browser Forum - <a
+href="https://cabforum.org/working-groups/server/ballots/"
+class="uri">https://cabforum.org/working-groups/server/ballots/</a> - as
+of 2026-12-13</li>
+<li id="src-13">Pull request 682, SC-XX Clarify countryName allowances -
+cabforum/servercert - <a
+href="https://api.github.com/repos/cabforum/servercert/pulls/682"
+class="uri">https://api.github.com/repos/cabforum/servercert/pulls/682</a>
+- as of 2026-10-25</li>
+<li id="src-14">Definition of Country and the inclusion of country codes -
+servercert-wg list - <a
+href="https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/RIBYeUqa39c"
+class="uri">https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/RIBYeUqa39c</a>
+- as of 2026-10-28</li>
+<li id="src-15">Latest Baseline Requirements, version 2.3.0 - CA/Browser Forum - <a
+href="https://cabforum.org/working-groups/server/baseline-requirements/requirements/"
+class="uri">https://cabforum.org/working-groups/server/baseline-requirements/requirements/</a>
+- as of 2026-09-07</li>
+<li id="src-16">Baseline Requirements for the Issuance and Management of
 Publicly-Trusted TLS Server Certificates, current version - CA/Browser
 Forum - <a
 href="https://cabforum.org/working-groups/server/baseline-requirements/requirements/"
 class="uri">https://cabforum.org/working-groups/server/baseline-requirements/requirements/</a>
 - as of 2026-11-01</li>
-<li id="src-2">Initial Vote Results on Ballot SC105: Remove High Risk language from
-TLS BR and EVG - servercert-wg list - <a
-href="https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/OJYmiqm_-vs"
-class="uri">https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/OJYmiqm_-vs</a>
-- as of 2026-10-28</li>
-<li id="src-3">Ballot SC105, Remove High Risk language from TLS BR and EVG,
-discussion and voting thread - servercert-wg list - <a
-href="https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/sh5xhEQUCvg"
-class="uri">https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/sh5xhEQUCvg</a>
-- as of 2026-10-25</li>
-<li id="src-4">Final agenda, Server Certificate Working Group teleconference of 22
-October 2026 - servercert-wg list - <a
-href="https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/OlQGYqiVOJM"
-class="uri">https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/OlQGYqiVOJM</a>
-- as of 2026-10-25</li>
-<li id="src-5">Validation Subcommittee minutes of 23 July 2026 - validation list -
-<a
-href="https://groups.google.com/a/groups.cabforum.org/g/validation/c/yot8cJRKUHU"
-class="uri">https://groups.google.com/a/groups.cabforum.org/g/validation/c/yot8cJRKUHU</a>
-- as of 2026-08-06</li>
-<li id="src-6">Extended Validation Guidelines documents - CA/Browser Forum - <a
-href="https://cabforum.org/working-groups/server/extended-validation/documents/"
-class="uri">https://cabforum.org/working-groups/server/extended-validation/documents/</a>
-- as of 2026-10-25</li>
-<li id="src-7">Server Certificate Working Group Ballots - CA/Browser Forum - <a
-href="https://cabforum.org/working-groups/server/ballots/"
-class="uri">https://cabforum.org/working-groups/server/ballots/</a> - as
-of 2026-11-01</li>
-<li id="src-8">Minutes of the F2F 68 meeting in Vienna, Server Certificate Working
-Group, 23 September 2026 - CA/Browser Forum - <a
-href="https://cabforum.org/2026/09/23/minutes-of-the-f2f-68-meeting-in-vienna-austria-scwg-september-23-2026/"
-class="uri">https://cabforum.org/2026/09/23/minutes-of-the-f2f-68-meeting-in-vienna-austria-scwg-september-23-2026/</a>
-- as of 2026-10-25</li>
-<li id="src-9">Draft ballot on key quality checking and ECDSA small private scalars
-- servercert-wg list - <a
-href="https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/KvmAHsXJveM"
-class="uri">https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/KvmAHsXJveM</a>
-- as of 2026-10-25</li>
-<li id="src-10">Pull request 683, SC-XX Reorganize key quality checking and add
-ECDSA small private scalar check - cabforum/servercert - <a
-href="https://github.com/cabforum/servercert/pull/683"
-class="uri">https://github.com/cabforum/servercert/pull/683</a> - as of
-2026-10-23</li>
-<li id="src-11">Pull request 682, SC-XX Clarify countryName allowances -
-cabforum/servercert - <a
-href="https://api.github.com/repos/cabforum/servercert/pulls/682"
-class="uri">https://api.github.com/repos/cabforum/servercert/pulls/682</a>
-- as of 2026-10-25</li>
-<li id="src-12">Definition of Country and the inclusion of country codes -
-servercert-wg list - <a
-href="https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/RIBYeUqa39c"
-class="uri">https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/RIBYeUqa39c</a>
-- as of 2026-10-28</li>
-<li id="src-13">Latest Baseline Requirements, version 2.3.0 - CA/Browser Forum - <a
-href="https://cabforum.org/working-groups/server/baseline-requirements/requirements/"
-class="uri">https://cabforum.org/working-groups/server/baseline-requirements/requirements/</a>
-- as of 2026-09-07</li>
-<li id="src-14">Ballot SC104, Set presence of AIA extension to SHOULD for Subscriber
+<li id="src-17">Ballot SC104, Set presence of AIA extension to SHOULD for Subscriber
 Certificates - CA/Browser Forum - <a
 href="https://cabforum.org/2026/09/03/ballot-sc104-set-presence-of-aia-extension-to-should-for-subscriber-certificates/"
 class="uri">https://cabforum.org/2026/09/03/ballot-sc104-set-presence-of-aia-extension-to-should-for-subscriber-certificates/</a>
 - as of 2026-09-03</li>
-<li id="src-15">Ballot SC104 IPR review results and effective date - servercert-wg
+<li id="src-18">Ballot SC104 IPR review results and effective date - servercert-wg
 list - <a
 href="https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/3cQWf7MiTBg"
 class="uri">https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/3cQWf7MiTBg</a>
 - as of 2026-10-04</li>
-<li id="src-16">Proposal to revoke certificates of sanctioned subscribers -
+<li id="src-19">Proposal to revoke certificates of sanctioned subscribers -
 servercert-wg list - <a
 href="https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/OBaDnu2p_OM"
 class="uri">https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/OBaDnu2p_OM</a>
 - as of 2026-10-25</li>
-<li id="src-17">Formal objection to Ballot SC-081v3 - servercert-wg list - <a
+<li id="src-20">Formal objection to Ballot SC-081v3 - servercert-wg list - <a
 href="https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/ZEZJE_GDFeE"
 class="uri">https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/ZEZJE_GDFeE</a>
 - as of 2026-10-25</li>
-<li id="src-18">Discussion Period Starts: SC-107 Improve Certificate Problem Reports
+<li id="src-21">Discussion Period Starts: SC-107 Improve Certificate Problem Reports
 and Clarify the Meaning of Revocation - servercert-wg list - <a
 href="https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/ZzkzUhjxI_0"
 class="uri">https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/ZzkzUhjxI_0</a>
 - as of 2026-10-15</li>
-<li id="src-19">Pull request 622, SC-107 redline - cabforum/servercert - <a
+<li id="src-22">Pull request 622, SC-107 redline - cabforum/servercert - <a
 href="https://github.com/cabforum/servercert/pull/622"
 class="uri">https://github.com/cabforum/servercert/pull/622</a> - as of
 2026-09-22</li>
-<li id="src-20">Ballot SC-107 and SC107 threads - servercert-wg list - <a
-href="https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/search?q=SC-107%20OR%20SC107"
-class="uri">https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/search?q=SC-107%20OR%20SC107</a>
-- as of 2026-11-01</li>
-<li id="src-21">2026-10-29 Agenda for Validation Subcommittee - validation list - <a
-href="https://groups.google.com/a/groups.cabforum.org/g/validation/c/REi28FGr-eg"
-class="uri">https://groups.google.com/a/groups.cabforum.org/g/validation/c/REi28FGr-eg</a>
-- as of 2026-10-27</li>
-<li id="src-22">Pull request 679 timeline, SC-106 Enable Post-Quantum Cryptography
-(PQ) Key Pairs in TLS Server Certificates - cabforum/servercert - <a
-href="https://api.github.com/repos/cabforum/servercert/issues/679/timeline?per_page=100"
-class="uri">https://api.github.com/repos/cabforum/servercert/issues/679/timeline?per_page=100</a>
-- as of 2026-10-25</li>
-<li id="src-23">Pull request 8, SC-XX Enable Post-Quantum Cryptography (PQ) Key
-Pairs in TLS Server Certificates - slghtr-says/servercert - <a
-href="https://github.com/slghtr-says/servercert/pull/8"
-class="uri">https://github.com/slghtr-says/servercert/pull/8</a> - as of
-2026-08-26</li>
-<li id="src-24">Pull request 680, SC-1XX EVG Cleanup and BR Sync, timeline -
-cabforum/servercert - <a
-href="https://api.github.com/repos/cabforum/servercert/issues/680/timeline?per_page=100"
-class="uri">https://api.github.com/repos/cabforum/servercert/issues/680/timeline?per_page=100</a>
-- as of 2026-10-25</li>
-<li id="src-25">EVG cleanup draft, request for endorsers - validation list - <a
-href="https://groups.google.com/a/groups.cabforum.org/g/validation/c/XwidO2ZwzH8"
-class="uri">https://groups.google.com/a/groups.cabforum.org/g/validation/c/XwidO2ZwzH8</a>
-- as of 2026-10-27</li>
-<li id="src-26">Draft agenda, Server Certificate Working Group teleconference of 22
-October 2026 - servercert-wg list - <a
-href="https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/1h3qWT99Rt8"
-class="uri">https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/1h3qWT99Rt8</a>
-- as of 2026-10-25</li>
-<li id="src-27">Server Certificate Working Group minutes - CA/Browser Forum - <a
-href="https://cabforum.org/working-groups/server/minutes/"
-class="uri">https://cabforum.org/working-groups/server/minutes/</a> - as
-of 2026-11-01</li>
-<li id="src-28">Tags matching BRs/v2.3, cabforum/servercert - GitHub - <a
-href="https://api.github.com/repos/cabforum/servercert/git/matching-refs/tags/BRs/v2.3"
-class="uri">https://api.github.com/repos/cabforum/servercert/git/matching-refs/tags/BRs/v2.3</a>
-- as of 2026-10-25</li>
-<li id="src-29">New version of ACME dns-persist-01 with record changes - validation
-list - <a
-href="https://groups.google.com/a/groups.cabforum.org/g/validation/c/9fucAuWGQdo"
-class="uri">https://groups.google.com/a/groups.cabforum.org/g/validation/c/9fucAuWGQdo</a>
-- as of 2026-09-26</li>
-<li id="src-30">Issues, cabforum/servercert - GitHub - <a
-href="https://api.github.com/repos/cabforum/servercert/issues?state=all&amp;sort=updated&amp;direction=desc&amp;per_page=20"
-class="uri">https://api.github.com/repos/cabforum/servercert/issues?state=all&amp;sort=updated&amp;direction=desc&amp;per_page=20</a>
-- as of 2026-10-04</li>
-<li id="src-31">AICPA guidance on AI, in context of TLS BR - validation list - <a
-href="https://groups.google.com/a/groups.cabforum.org/g/validation/c/56NM0wHv9vo"
-class="uri">https://groups.google.com/a/groups.cabforum.org/g/validation/c/56NM0wHv9vo</a>
-- as of 2026-10-01</li>
-<li id="src-32">Validation Subcommittee agenda for 15 October 2026 - validation list
-- <a
-href="https://groups.google.com/a/groups.cabforum.org/g/validation/c/RfLGNCZ12B4"
-class="uri">https://groups.google.com/a/groups.cabforum.org/g/validation/c/RfLGNCZ12B4</a>
-- as of 2026-10-13</li>
-<li id="src-33">Validation Subcommittee list - CA/Browser Forum - <a
-href="https://groups.google.com/a/groups.cabforum.org/g/validation"
-class="uri">https://groups.google.com/a/groups.cabforum.org/g/validation</a>
-- as of 2026-10-25</li>
-<li id="src-34">Consolidation of QIIS/QGIS with Reliable Data Source - validation
-list - <a
-href="https://groups.google.com/a/groups.cabforum.org/g/validation/c/eLV-IMdi8iA"
-class="uri">https://groups.google.com/a/groups.cabforum.org/g/validation/c/eLV-IMdi8iA</a>
-- as of 2026-10-29</li>
-<li id="src-35">Additional remote perspectives for multi-perspective validation -
-Let’s Encrypt community - <a
-href="https://community.letsencrypt.org/t/252166"
-class="uri">https://community.letsencrypt.org/t/252166</a> - as of
-2026-10-15</li>
-<li id="src-36">Pull request 487, SC-067 Require Multi-Perspective Issuance
-Corroboration - cabforum/servercert - <a
-href="https://github.com/cabforum/servercert/pull/487"
-class="uri">https://github.com/cabforum/servercert/pull/487</a> - as of
-2025-09-15</li>
-<li id="src-37">Ballot SC100, DNSSEC Clarification and Consolidation - CA/Browser
-Forum - <a
-href="https://cabforum.org/2026/08/06/ballot-sc100-dnssec-clarification-and-consolidation/"
-class="uri">https://cabforum.org/2026/08/06/ballot-sc100-dnssec-clarification-and-consolidation/</a>
-- as of 2026-08-06</li>
-<li id="src-38">Latest Baseline Requirements, revision table - CA/Browser Forum - <a
-href="https://cabforum.org/working-groups/server/baseline-requirements/requirements/"
-class="uri">https://cabforum.org/working-groups/server/baseline-requirements/requirements/</a>
-- as of 2026-08-06</li>
-<li id="src-39">Bug 2083449, eMudhra intermediate CA private key compromise -
-Mozilla Bugzilla - <a
-href="https://bugzilla.mozilla.org/show_bug.cgi?id=2083449"
-class="uri">https://bugzilla.mozilla.org/show_bug.cgi?id=2083449</a> -
-as of 2026-10-25</li>
-<li id="src-40">Ballot SC097, Sunset all remaining use of SHA-1 signatures in
-certificates and CRLs - CA/Browser Forum - <a
-href="https://cabforum.org/2026/01/24/ballot-sc097-sunset-all-remaining-use-of-sha-1-signatures-in-certificates-and-crls/"
-class="uri">https://cabforum.org/2026/01/24/ballot-sc097-sunset-all-remaining-use-of-sha-1-signatures-in-certificates-and-crls/</a>
-- as of 2026-09-15</li>
-<li id="src-41">Bug 2072663, GoDaddy delayed revocation of SHA-1 signed subordinate
-CA certificates - Mozilla Bugzilla - <a
-href="https://bugzilla.mozilla.org/show_bug.cgi?id=2072663"
-class="uri">https://bugzilla.mozilla.org/show_bug.cgi?id=2072663</a> -
-as of 2026-09-18</li>
-<li id="src-42">CA Certificate Compliance bugs opened from 12 September 2026 -
-Mozilla Bugzilla - <a
-href="https://bugzilla.mozilla.org/rest/bug?product=CA%20Program&amp;component=CA%20Certificate%20Compliance&amp;creation_time=2026-09-12"
-class="uri">https://bugzilla.mozilla.org/rest/bug?product=CA%20Program&amp;component=CA%20Certificate%20Compliance&amp;creation_time=2026-09-12</a>
-- as of 2026-09-26</li>
-<li id="src-43">Shortening certificate lifetimes to 64 days - Let’s Encrypt - <a
-href="https://letsencrypt.org/2026/10/07/64-day-certs"
-class="uri">https://letsencrypt.org/2026/10/07/64-day-certs</a> - as of
-2026-10-07</li>
-<li id="src-44">Ballot SC081v3, Introduce Schedule of Reducing Validity and Data
-Reuse Periods - CA/Browser Forum - <a
-href="https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/"
-class="uri">https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/</a>
-- as of 2026-09-01</li>
-<li id="src-45">Minutes of the Server Certificate Working Group, 27 August 2026 -
-CA/Browser Forum - <a
-href="https://cabforum.org/2026/08/27/2026-08-27-minutes-of-the-server-certificate-working-group/"
-class="uri">https://cabforum.org/2026/08/27/2026-08-27-minutes-of-the-server-certificate-working-group/</a>
-- as of 2026-08-27</li>
-<li id="src-46">ML-DSA threads - servercert-wg list - <a
-href="https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/search?q=ML-DSA"
-class="uri">https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/search?q=ML-DSA</a>
-- as of 2026-10-25</li>
-<li id="src-47">Minutes of the Server Certificate Working Group, 21 May 2026 -
-CA/Browser Forum - <a
-href="https://cabforum.org/2026/05/21/2026-05-21-minutes-of-the-server-certificate-working-group/"
-class="uri">https://cabforum.org/2026/05/21/2026-05-21-minutes-of-the-server-certificate-working-group/</a>
-- as of 2026-05-21</li>
-<li id="src-48">Ballot SC105 IPR review period notice - servercert-wg list - <a
-href="https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/fW3m9KLTjU4/m/xVZP_dg7BQAJ"
-class="uri">https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/fW3m9KLTjU4/m/xVZP_dg7BQAJ</a>
-- as of 2026-11-02</li>
-<li id="src-49">Final agenda, Server Certificate Working Group teleconference of 5
-November 2026 - servercert-wg list - <a
-href="https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/A115AfdaCuI/m/m6RBH8U6AwAJ"
-class="uri">https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/A115AfdaCuI/m/m6RBH8U6AwAJ</a>
-- as of 2026-11-05</li>
-<li id="src-50">Discussion Period Starts: SC-107 (v2) - servercert-wg list - <a
+<li id="src-23">Discussion Period Starts: SC-107 (v2) - servercert-wg list - <a
 href="https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/Rxu_hNwCI9w/m/Q0Wx3rljAwAJ"
 class="uri">https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/Rxu_hNwCI9w/m/Q0Wx3rljAwAJ</a>
 - as of 2026-11-05</li>
-<li id="src-51">Final minutes of the Server Certificate Working Group teleconference
-of 22 October 2026 - servercert-wg list - <a
-href="https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/4lwou5oz2Oc/m/eAMX2GFeAwAJ"
-class="uri">https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/4lwou5oz2Oc/m/eAMX2GFeAwAJ</a>
-- as of 2026-11-05</li>
-<li id="src-52">Server certificate ballots page - CA/Browser Forum - <a
-href="https://cabforum.org/working-groups/server/ballots/"
-class="uri">https://cabforum.org/working-groups/server/ballots/</a> - as
-of 2026-11-15</li>
-<li id="src-53">Server certificate working group minutes of 22 October - CA/Browser
-Forum - <a
-href="https://cabforum.org/2026/10/22/2026-10-22-minutes-of-the-server-certificate-working-group/"
-class="uri">https://cabforum.org/2026/10/22/2026-10-22-minutes-of-the-server-certificate-working-group/</a>
-- as of 2026-11-15</li>
-<li id="src-54">CA/Browser Forum posts index - CA/Browser Forum - <a
-href="https://cabforum.org/posts"
-class="uri">https://cabforum.org/posts</a> - as of 2026-11-15</li>
-<li id="src-55">Release EVGs/v2.0.5, SC105 - cabforum/servercert - <a
-href="https://github.com/cabforum/servercert/releases/tag/EVGs/v2.0.5"
-class="uri">https://github.com/cabforum/servercert/releases/tag/EVGs/v2.0.5</a>
-- as of 2026-12-06</li>
-<li id="src-56">Ballot SC105 results - CA/Browser Forum - <a
-href="https://cabforum.org/2026/10/28/ballot-sc105-remove-high-risk-language-from-tls-br-and-evg/"
-class="uri">https://cabforum.org/2026/10/28/ballot-sc105-remove-high-risk-language-from-tls-br-and-evg/</a>
-- as of 2026-11-22</li>
-<li id="src-57">Minutes of the Server Certificate Working Group, 5 November 2026 -
+<li id="src-24">Minutes of the Server Certificate Working Group, 5 November 2026 -
 CA/Browser Forum - <a
 href="https://cabforum.org/2026/11/05/2026-11-05-minutes-of-the-server-certificate-working-group/"
 class="uri">https://cabforum.org/2026/11/05/2026-11-05-minutes-of-the-server-certificate-working-group/</a>
 - as of 2026-11-22</li>
-<li id="src-58">Server certificate ballots page - CA/Browser Forum - <a
-href="https://cabforum.org/working-groups/server/ballots/"
-class="uri">https://cabforum.org/working-groups/server/ballots/</a> - as
-of 2026-11-22</li>
-<li id="src-59">Server certificate ballots page - CA/Browser Forum - <a
-href="https://cabforum.org/working-groups/server/ballots/"
-class="uri">https://cabforum.org/working-groups/server/ballots/</a> - as
-of 2026-11-29</li>
-<li id="src-60">Ballots page, all working groups - CA/Browser Forum - <a
+<li id="src-25">Ballot SC-107 and SC107 threads - servercert-wg list - <a
+href="https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/search?q=SC-107%20OR%20SC107"
+class="uri">https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/search?q=SC-107%20OR%20SC107</a>
+- as of 2026-11-01</li>
+<li id="src-26">Pull request 679 timeline, SC-106 Enable Post-Quantum Cryptography
+(PQ) Key Pairs in TLS Server Certificates - cabforum/servercert - <a
+href="https://api.github.com/repos/cabforum/servercert/issues/679/timeline?per_page=100"
+class="uri">https://api.github.com/repos/cabforum/servercert/issues/679/timeline?per_page=100</a>
+- as of 2026-10-25</li>
+<li id="src-27">Pull request 8, SC-XX Enable Post-Quantum Cryptography (PQ) Key
+Pairs in TLS Server Certificates - slghtr-says/servercert - <a
+href="https://github.com/slghtr-says/servercert/pull/8"
+class="uri">https://github.com/slghtr-says/servercert/pull/8</a> - as of
+2026-08-26</li>
+<li id="src-28">Pull request 680, SC-1XX EVG Cleanup and BR Sync, timeline -
+cabforum/servercert - <a
+href="https://api.github.com/repos/cabforum/servercert/issues/680/timeline?per_page=100"
+class="uri">https://api.github.com/repos/cabforum/servercert/issues/680/timeline?per_page=100</a>
+- as of 2026-10-25</li>
+<li id="src-29">EVG cleanup draft, request for endorsers - validation list - <a
+href="https://groups.google.com/a/groups.cabforum.org/g/validation/c/XwidO2ZwzH8"
+class="uri">https://groups.google.com/a/groups.cabforum.org/g/validation/c/XwidO2ZwzH8</a>
+- as of 2026-10-27</li>
+<li id="src-30">2026-10-29 Agenda for Validation Subcommittee - validation list - <a
+href="https://groups.google.com/a/groups.cabforum.org/g/validation/c/REi28FGr-eg"
+class="uri">https://groups.google.com/a/groups.cabforum.org/g/validation/c/REi28FGr-eg</a>
+- as of 2026-10-27</li>
+<li id="src-31">Ballots page, all working groups - CA/Browser Forum - <a
+href="https://cabforum.org/ballots/"
+class="uri">https://cabforum.org/ballots/</a> - as of 2026-12-13</li>
+<li id="src-32">Draft agenda, Server Certificate Working Group teleconference of 22
+October 2026 - servercert-wg list - <a
+href="https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/1h3qWT99Rt8"
+class="uri">https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/1h3qWT99Rt8</a>
+- as of 2026-10-25</li>
+<li id="src-33">Final agenda, Server Certificate Working Group teleconference of 22
+October 2026 - servercert-wg list - <a
+href="https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/OlQGYqiVOJM"
+class="uri">https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/OlQGYqiVOJM</a>
+- as of 2026-10-25</li>
+<li id="src-34">Final minutes of the Server Certificate Working Group teleconference
+of 22 October 2026 - servercert-wg list - <a
+href="https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/4lwou5oz2Oc/m/eAMX2GFeAwAJ"
+class="uri">https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/4lwou5oz2Oc/m/eAMX2GFeAwAJ</a>
+- as of 2026-11-05</li>
+<li id="src-35">Server Certificate Working Group minutes - CA/Browser Forum - <a
+href="https://cabforum.org/working-groups/server/minutes/"
+class="uri">https://cabforum.org/working-groups/server/minutes/</a> - as
+of 2026-11-01</li>
+<li id="src-36">Server certificate working group minutes of 22 October - CA/Browser
+Forum - <a
+href="https://cabforum.org/2026/10/22/2026-10-22-minutes-of-the-server-certificate-working-group/"
+class="uri">https://cabforum.org/2026/10/22/2026-10-22-minutes-of-the-server-certificate-working-group/</a>
+- as of 2026-11-15</li>
+<li id="src-37">Final agenda, Server Certificate Working Group teleconference of 5
+November 2026 - servercert-wg list - <a
+href="https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/A115AfdaCuI/m/m6RBH8U6AwAJ"
+class="uri">https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/c/A115AfdaCuI/m/m6RBH8U6AwAJ</a>
+- as of 2026-11-05</li>
+<li id="src-38">Tags matching BRs/v2.3, cabforum/servercert - GitHub - <a
+href="https://api.github.com/repos/cabforum/servercert/git/matching-refs/tags/BRs/v2.3"
+class="uri">https://api.github.com/repos/cabforum/servercert/git/matching-refs/tags/BRs/v2.3</a>
+- as of 2026-10-25</li>
+<li id="src-39">CA/Browser Forum posts index - CA/Browser Forum - <a
+href="https://cabforum.org/posts"
+class="uri">https://cabforum.org/posts</a> - as of 2026-11-15</li>
+<li id="src-40">Ballots page, all working groups - CA/Browser Forum - <a
 href="https://cabforum.org/ballots/"
 class="uri">https://cabforum.org/ballots/</a> - as of 2026-11-29</li>
-<li id="src-61">Release BRs/v2.3.2, SC105 Remove High Risk language from TLS BR and
-EVG - cabforum/servercert - <a
-href="https://github.com/cabforum/servercert/releases/tag/BRs/v2.3.2"
-class="uri">https://github.com/cabforum/servercert/releases/tag/BRs/v2.3.2</a>
-- as of 2026-12-06</li>
-<li id="src-62">Server certificate ballots page - CA/Browser Forum - <a
+<li id="src-41">Server Certificate Working Group Ballots - CA/Browser Forum - <a
 href="https://cabforum.org/working-groups/server/ballots/"
 class="uri">https://cabforum.org/working-groups/server/ballots/</a> - as
-of 2026-12-06</li>
-<li id="src-63">Ballots page, all working groups - CA/Browser Forum - <a
-href="https://cabforum.org/ballots/"
-class="uri">https://cabforum.org/ballots/</a> - as of 2026-12-06</li>
-<li id="src-64">Keeping HTTPS connections safe in Chrome - Google, Chrome Root
+of 2026-11-01</li>
+<li id="src-42">New version of ACME dns-persist-01 with record changes - validation
+list - <a
+href="https://groups.google.com/a/groups.cabforum.org/g/validation/c/9fucAuWGQdo"
+class="uri">https://groups.google.com/a/groups.cabforum.org/g/validation/c/9fucAuWGQdo</a>
+- as of 2026-09-26</li>
+<li id="src-43">Issues, cabforum/servercert - GitHub - <a
+href="https://api.github.com/repos/cabforum/servercert/issues?state=all&amp;sort=updated&amp;direction=desc&amp;per_page=20"
+class="uri">https://api.github.com/repos/cabforum/servercert/issues?state=all&amp;sort=updated&amp;direction=desc&amp;per_page=20</a>
+- as of 2026-10-04</li>
+<li id="src-44">AICPA guidance on AI, in context of TLS BR - validation list - <a
+href="https://groups.google.com/a/groups.cabforum.org/g/validation/c/56NM0wHv9vo"
+class="uri">https://groups.google.com/a/groups.cabforum.org/g/validation/c/56NM0wHv9vo</a>
+- as of 2026-10-01</li>
+<li id="src-45">Validation Subcommittee agenda for 15 October 2026 - validation list
+- <a
+href="https://groups.google.com/a/groups.cabforum.org/g/validation/c/RfLGNCZ12B4"
+class="uri">https://groups.google.com/a/groups.cabforum.org/g/validation/c/RfLGNCZ12B4</a>
+- as of 2026-10-13</li>
+<li id="src-46">Validation Subcommittee list - CA/Browser Forum - <a
+href="https://groups.google.com/a/groups.cabforum.org/g/validation"
+class="uri">https://groups.google.com/a/groups.cabforum.org/g/validation</a>
+- as of 2026-12-13</li>
+<li id="src-47">Consolidation of QIIS/QGIS with Reliable Data Source - validation
+list - <a
+href="https://groups.google.com/a/groups.cabforum.org/g/validation/c/eLV-IMdi8iA"
+class="uri">https://groups.google.com/a/groups.cabforum.org/g/validation/c/eLV-IMdi8iA</a>
+- as of 2026-10-29</li>
+<li id="src-48">Additional remote perspectives for multi-perspective validation -
+Let’s Encrypt community - <a
+href="https://community.letsencrypt.org/t/252166"
+class="uri">https://community.letsencrypt.org/t/252166</a> - as of
+2026-10-15</li>
+<li id="src-49">Pull request 487, SC-067 Require Multi-Perspective Issuance
+Corroboration - cabforum/servercert - <a
+href="https://github.com/cabforum/servercert/pull/487"
+class="uri">https://github.com/cabforum/servercert/pull/487</a> - as of
+2025-09-15</li>
+<li id="src-50">Ballot SC100, DNSSEC Clarification and Consolidation - CA/Browser
+Forum - <a
+href="https://cabforum.org/2026/08/06/ballot-sc100-dnssec-clarification-and-consolidation/"
+class="uri">https://cabforum.org/2026/08/06/ballot-sc100-dnssec-clarification-and-consolidation/</a>
+- as of 2026-08-06</li>
+<li id="src-51">Latest Baseline Requirements, revision table - CA/Browser Forum - <a
+href="https://cabforum.org/working-groups/server/baseline-requirements/requirements/"
+class="uri">https://cabforum.org/working-groups/server/baseline-requirements/requirements/</a>
+- as of 2026-08-06</li>
+<li id="src-52">Chrome Root Program post on ECDSA P-256 CA keys - CCADB public list
+- <a href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o"
+class="uri">https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o</a>
+- as of 2026-12-03</li>
+<li id="src-53">Keeping HTTPS connections safe in Chrome - Google, Chrome Root
 Program - <a
 href="https://blog.google/security/keeping-https-connections-safe-in-chrome/"
 class="uri">https://blog.google/security/keeping-https-connections-safe-in-chrome/</a>
 - as of 2026-12-03</li>
-<li id="src-65">Microsoft Trusted Root Program, ECDSA P-256 root removal
+<li id="src-54">Microsoft Trusted Root Program announcements, ECDSA P-256 root
+removal - TrustedRootProgram/Program-Requirements - <a
+href="https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md"
+class="uri">https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md</a>
+- as of 2026-12-05</li>
+<li id="src-55">Microsoft Edge post on post-quantum certificate changes - Microsoft
+Edge Dev blog - <a
+href="https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/"
+class="uri">https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/</a>
+- as of 2026-12-04</li>
+<li id="src-56">Mozilla post on Firefox and P-256 signed chains -
+dev-security-policy list - <a
+href="https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/Hz2eddjL68c"
+class="uri">https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/Hz2eddjL68c</a>
+- as of 2026-12-10</li>
+<li id="src-57">Chromium ct-policy list, “Chrome’s CT requirements are unchanged” -
+<a href="https://groups.google.com/a/chromium.org/g/ct-policy"
+class="uri">https://groups.google.com/a/chromium.org/g/ct-policy</a> -
+as of 2026-12-04</li>
+<li id="src-58">Bug 2083449, eMudhra intermediate CA private key compromise -
+Mozilla Bugzilla - <a
+href="https://bugzilla.mozilla.org/show_bug.cgi?id=2083449"
+class="uri">https://bugzilla.mozilla.org/show_bug.cgi?id=2083449</a> -
+as of 2026-10-25</li>
+<li id="src-59">Ballot SC097, Sunset all remaining use of SHA-1 signatures in
+certificates and CRLs - CA/Browser Forum - <a
+href="https://cabforum.org/2026/01/24/ballot-sc097-sunset-all-remaining-use-of-sha-1-signatures-in-certificates-and-crls/"
+class="uri">https://cabforum.org/2026/01/24/ballot-sc097-sunset-all-remaining-use-of-sha-1-signatures-in-certificates-and-crls/</a>
+- as of 2026-09-15</li>
+<li id="src-60">Bug 2072663, GoDaddy delayed revocation of SHA-1 signed subordinate
+CA certificates - Mozilla Bugzilla - <a
+href="https://bugzilla.mozilla.org/show_bug.cgi?id=2072663"
+class="uri">https://bugzilla.mozilla.org/show_bug.cgi?id=2072663</a> -
+as of 2026-09-18</li>
+<li id="src-61">CA Certificate Compliance bugs opened from 12 September 2026 -
+Mozilla Bugzilla - <a
+href="https://bugzilla.mozilla.org/rest/bug?product=CA%20Program&amp;component=CA%20Certificate%20Compliance&amp;creation_time=2026-09-12"
+class="uri">https://bugzilla.mozilla.org/rest/bug?product=CA%20Program&amp;component=CA%20Certificate%20Compliance&amp;creation_time=2026-09-12</a>
+- as of 2026-09-26</li>
+<li id="src-62">Shortening certificate lifetimes to 64 days - Let’s Encrypt - <a
+href="https://letsencrypt.org/2026/10/07/64-day-certs"
+class="uri">https://letsencrypt.org/2026/10/07/64-day-certs</a> - as of
+2026-10-07</li>
+<li id="src-63">Ballot SC081v3, Introduce Schedule of Reducing Validity and Data
+Reuse Periods - CA/Browser Forum - <a
+href="https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/"
+class="uri">https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/</a>
+- as of 2026-09-01</li>
+<li id="src-64">Minutes of the Server Certificate Working Group, 27 August 2026 -
+CA/Browser Forum - <a
+href="https://cabforum.org/2026/08/27/2026-08-27-minutes-of-the-server-certificate-working-group/"
+class="uri">https://cabforum.org/2026/08/27/2026-08-27-minutes-of-the-server-certificate-working-group/</a>
+- as of 2026-08-27</li>
+<li id="src-65">Server certificate ballots page - CA/Browser Forum - <a
+href="https://cabforum.org/working-groups/server/ballots/"
+class="uri">https://cabforum.org/working-groups/server/ballots/</a> - as
+of 2026-11-15</li>
+<li id="src-66">Server certificate ballots page - CA/Browser Forum - <a
+href="https://cabforum.org/working-groups/server/ballots/"
+class="uri">https://cabforum.org/working-groups/server/ballots/</a> - as
+of 2026-11-29</li>
+<li id="src-67">Ballots page, all working groups - CA/Browser Forum - <a
+href="https://cabforum.org/ballots/"
+class="uri">https://cabforum.org/ballots/</a> - as of 2026-12-06</li>
+<li id="src-68">Minutes of the Server Certificate Working Group, 21 May 2026 -
+CA/Browser Forum - <a
+href="https://cabforum.org/2026/05/21/2026-05-21-minutes-of-the-server-certificate-working-group/"
+class="uri">https://cabforum.org/2026/05/21/2026-05-21-minutes-of-the-server-certificate-working-group/</a>
+- as of 2026-05-21</li>
+<li id="src-69">ML-DSA threads - servercert-wg list - <a
+href="https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/search?q=ML-DSA"
+class="uri">https://groups.google.com/a/groups.cabforum.org/g/servercert-wg/search?q=ML-DSA</a>
+- as of 2026-10-25</li>
+<li id="src-70">Microsoft Trusted Root Program, ECDSA P-256 root removal
 announcement, commit 1f1c79f - TrustedRootProgram/Program-Requirements -
 <a
 href="https://github.com/TrustedRootProgram/Program-Requirements/commit/1f1c79f"

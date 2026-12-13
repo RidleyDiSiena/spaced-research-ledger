@@ -91,7 +91,8 @@ Unknowns</a></li>
 </tr>
 <tr>
 <td data-label="Algorithm"><strong>ML-DSA</strong></td>
-<td data-label="IPsec / IKEv2"><span class="st st-absent">none found 2026-09-13</span></td>
+<td data-label="IPsec / IKEv2"><span class="st st-absent st-stale">none found
+2026-09-13</span></td>
 </tr>
 <tr>
 <td data-label="Algorithm"><strong>SLH-DSA</strong></td>
@@ -152,20 +153,20 @@ yet. <strong>not checked</strong> means nobody has searched.
 empty, and the artifacts examined are named; a result older than 90 days
 is marked for recheck.</p>
 <ul>
-<li>ml-dsa / ipsec – <strong>none found 2026-09-13</strong>: Searched
-twice, no implementation found, and the shape of the gap is the same as
-SSH’s: the KEY EXCHANGE half is standardised and shipping (RFC 9370
-additional key exchanges, which both components implement) while
-post-quantum AUTHENTICATION is not. RFC 7427 signature authentication
-carries an ASN.1 AlgorithmIdentifier, so ML-DSA is expressible in IKEv2
-in principle – which makes the absence a choice about deployment rather
-than a protocol limitation. Neither project’s release notes mention it.
-Recheck alongside the SSH signature question; they are likely to move
-together, because both are waiting on certificate ecosystems rather than
-on code. Examined: strongSwan 6.0.0 release announcement and IKEv2
-cipher suite documentation, Libreswan CHANGES through v5.5 (unreleased),
-RFC 7427 signature authentication (the mechanism that would carry
-it).</li>
+<li>ml-dsa / ipsec – <strong>none found 2026-09-13, recheck
+due</strong>: Searched twice, no implementation found, and the shape of
+the gap is the same as SSH’s: the KEY EXCHANGE half is standardised and
+shipping (RFC 9370 additional key exchanges, which both components
+implement) while post-quantum AUTHENTICATION is not. RFC 7427 signature
+authentication carries an ASN.1 AlgorithmIdentifier, so ML-DSA is
+expressible in IKEv2 in principle – which makes the absence a choice
+about deployment rather than a protocol limitation. Neither project’s
+release notes mention it. Recheck alongside the SSH signature question;
+they are likely to move together, because both are waiting on
+certificate ecosystems rather than on code. Examined: strongSwan 6.0.0
+release announcement and IKEv2 cipher suite documentation, Libreswan
+CHANGES through v5.5 (unreleased), RFC 7427 signature authentication
+(the mechanism that would carry it).</li>
 </ul>
 <p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="sources">Sources</h2>
 <ol type="1">

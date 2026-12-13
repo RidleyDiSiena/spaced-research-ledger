@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "register": "PQC Readiness Register",
-  "generated": "2026-12-07",
-  "commit": "d33db15",
+  "generated": "2026-12-13",
+  "commit": "5f24e2e",
   "statuses": [
     "none",
     "planned",
@@ -1562,6 +1562,22 @@
       "version_pattern": "aws-lc-rs\\s+v?(\\d+\\.\\d+(?:\\.\\d+)?)",
       "releases": [
         {
+          "version": "1.20.0",
+          "date": "2026-12-12",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://github.com/aws/aws-lc-rs/releases/tag/v1.20.0",
+              "url": null,
+              "as_of": "2026-12-12",
+              "confidence": null,
+              "checked_on": "2026-12-13",
+              "note": "Patrol 2026-12-13 (R1). v1.20.0, published 2026-12-12T00:32:26Z, not a prerelease, target main (release API read 2026-12-13). Notes open with 'AWS-LC FIPS v4 Module Has Been Validated', citing NIST certificates 5595 (dynamic) and 5596 (static). Post-quantum lines: ML-DSA signature context strings behind the unstable feature flag; PqdsaKeyPair::seed() to retrieve the ML-DSA key-generation seed. Upstream: aws-lc-sys v0.48.0 aligns with AWS-LC v5.16.0 (previously v5.12.0); aws-lc-fips-sys v0.14.5 moves to AWS-LC FIPS v4.3.0 (previously a 4.2.0 snapshot). The crate's README at tag v1.20.0 still says it binds AWS-LC-FIPS 3.0.x, so that conflict is unchanged and is the user's ruling."
+            }
+          ]
+        },
+        {
           "version": "1.19.0",
           "date": "2026-10-28",
           "lts": false,
@@ -1650,9 +1666,27 @@
         {
           "algorithm": "ml-dsa",
           "capability": "fips",
-          "status": "experimental",
-          "since": "1.18.1",
+          "status": "available",
+          "since": "2026-11-19 (CMVP certificate 5595; the crate's FIPS build has used the AWS-LC FIPS v4 module since 1.18.0)",
           "evidence": [
+            {
+              "claim": null,
+              "source": "https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5595",
+              "url": null,
+              "as_of": "2026-11-19",
+              "confidence": null,
+              "checked_on": "2026-12-13",
+              "note": "Read 2026-12-13: AWS-LC 4 Cryptographic Module (dynamic), initial validation 11/19/2026. ML-DSA SigVer is on the approved-algorithm list (entries A7855 to A7876). No version string shown."
+            },
+            {
+              "claim": null,
+              "source": "https://github.com/aws/aws-lc-rs/releases/tag/v1.20.0",
+              "url": null,
+              "as_of": "2026-12-12",
+              "confidence": null,
+              "checked_on": "2026-12-13",
+              "note": "Release notes: 'AWS-LC FIPS v4 Module Has Been Validated' (certificates 5595 and 5596); aws-lc-fips-sys 'has used the FIPS v4 module since aws-lc-rs v1.18.0'."
+            },
             {
               "claim": "pqc/openssl-and-forks/d0006:3",
               "source": null,
@@ -1681,7 +1715,7 @@
               "note": "AWS's own certificate list: AWS-LC-FIPS v3.1 is certificates 5298 (dynamic) and 5314 (static). No v3.0 certificate is listed."
             }
           ],
-          "note": "RESOLVED 2026-09-13, downgraded from `available` after the verification the earlier flag asked for. The chain, end to end: aws-lc-rs's FIPS build pulls aws-lc-fips-sys, whose own README says it binds AWS-LC-FIPS 3.0.x (branch fips-2024-09-27); AWS's FIPS.md attributes certificates 5298 (dynamic) and 5314 (static) to that module line; and the security policy for 5314 -- read in full -- does not contain the string ML-DSA anywhere, not even among the non-approved algorithms, while ML-KEM appears 101 times. So ML-DSA is in the FIPS-branch library the crate builds and is NOT in the validated boundary of any AWS-LC module NIST has certified, which is exactly what this scale calls `experimental`: in a module build that is not the validated one. The crate's own release note (\"including under FIPS\") is about the FIPS BUILD, and that was the ambiguity: a FIPS build is not a FIPS validation. One thread is deliberately left hanging rather than papered over -- see the ml-kem/fips gap: the crate documents binding 3.0.x while the certified module is 3.1.0, and no public document read on 2026-09-13 closes that minor-version gap. It does not affect THIS cell, because ML-DSA is absent under either version."
+          "note": "UPDATED 2026-12-13: CMVP certificate 5595 (validated 2026-11-19) lists ML-DSA SigVer as approved, so the cell is `available` (see evidence). The 2026-09-13 reading below is superseded and kept as history. RESOLVED 2026-09-13, downgraded from `available` after the verification the earlier flag asked for. The chain, end to end: aws-lc-rs's FIPS build pulls aws-lc-fips-sys, whose own README says it binds AWS-LC-FIPS 3.0.x (branch fips-2024-09-27); AWS's FIPS.md attributes certificates 5298 (dynamic) and 5314 (static) to that module line; and the security policy for 5314 -- read in full -- does not contain the string ML-DSA anywhere, not even among the non-approved algorithms, while ML-KEM appears 101 times. So ML-DSA is in the FIPS-branch library the crate builds and is NOT in the validated boundary of any AWS-LC module NIST has certified, which is exactly what this scale calls `experimental`: in a module build that is not the validated one. The crate's own release note (\"including under FIPS\") is about the FIPS BUILD, and that was the ambiguity: a FIPS build is not a FIPS validation. One thread is deliberately left hanging rather than papered over -- see the ml-kem/fips gap: the crate documents binding 3.0.x while the certified module is 3.1.0, and no public document read on 2026-09-13 closes that minor-version gap. It does not affect THIS cell, because ML-DSA is absent under either version."
         },
         {
           "algorithm": "ml-kem",
@@ -1775,8 +1809,8 @@
         }
       ],
       "current": {
-        "version": "v1.19.0",
-        "as_of": "2026-10-28",
+        "version": "v1.20.0",
+        "as_of": "2026-12-12",
         "evidence": [
           {
             "claim": null,
@@ -1842,7 +1876,7 @@
             "note": "Patrol 2026-11-08: no release after v1.19.0 (2026-10-28) on the GitHub releases list or crates.io (created_at 2026-10-28, not yanked). The newest AWS-LC release, v5.13.0 (2026-11-06), is not yet in any crate release. Nothing post-quantum to record; the ml-kem/fips gap and the pin question stand as written."
           }
         ],
-        "note": "Newest release tag on 2026-11-01: v1.19.0 (2026-10-28), with aws-lc-sys 0.47.0 (AWS-LC v5.12.0) and aws-lc-fips-sys 0.14.4 (AWS-LC FIPS 4.2.0 snapshot); nothing post-quantum (see `releases`). The 1.17 line still stays at 1.17.4. The rest of this note is the 2026-10-15 reading. Newest release tag on 2026-10-15: v1.18.2 (2026-10-12), with aws-lc-sys 0.46.0 (AWS-LC v5.11.0) and aws-lc-fips-sys 0.14.3 (AWS-LC FIPS 4.2.0 snapshot). Two lines are maintained in parallel; the 1.17 line stays at 1.17.4 (2026-09-01), so a downstream on ^1.17 is supported rather than stale. Earlier: v1.18.1 and v1.17.4 (both 2026-09-01) were newest from 2026-09-14 to 2026-10-04."
+        "note": "Newest release tag on 2026-12-13: v1.20.0 (2026-12-12), with aws-lc-sys 0.48.0 (AWS-LC v5.16.0) and aws-lc-fips-sys 0.14.5 (AWS-LC FIPS v4.3.0). Earlier: newest release tag on 2026-11-01: v1.19.0 (2026-10-28), with aws-lc-sys 0.47.0 (AWS-LC v5.12.0) and aws-lc-fips-sys 0.14.4 (AWS-LC FIPS 4.2.0 snapshot); nothing post-quantum (see `releases`). The 1.17 line still stays at 1.17.4. The rest of this note is the 2026-10-15 reading. Newest release tag on 2026-10-15: v1.18.2 (2026-10-12), with aws-lc-sys 0.46.0 (AWS-LC v5.11.0) and aws-lc-fips-sys 0.14.3 (AWS-LC FIPS 4.2.0 snapshot). Two lines are maintained in parallel; the 1.17 line stays at 1.17.4 (2026-09-01), so a downstream on ^1.17 is supported rather than stale. Earlier: v1.18.1 and v1.17.4 (both 2026-09-01) were newest from 2026-09-14 to 2026-10-04."
       },
       "roll_up": {
         "kem": "available",
@@ -1886,6 +1920,38 @@
       ],
       "version_pattern": "AWS-LC(?: FIPS)?\\s+(\\d+\\.\\d+(?:\\.\\d+)?)",
       "releases": [
+        {
+          "version": "5.17.0",
+          "date": "2026-12-11",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://github.com/aws/aws-lc/releases/tag/v5.17.0",
+              "url": null,
+              "as_of": "2026-12-11",
+              "confidence": null,
+              "checked_on": "2026-12-13",
+              "note": "Patrol 2026-12-13 (R1). v5.17.0 (published 11 Dec 2026, 22:25 UTC): PEM password error handling, a gcmsiv layout chore, FIPS_version and validation-coverage wording for FIPS 2.x, 3.x and 4.x (#3906), x509 extension NID caching, and FIPS shared-library support for MinGW (#3263). No line names ML-KEM, ML-DSA, SLH-DSA, a hybrid, a group or a default. ssl/extensions.cc at v5.17.0 (raw, read 2026-12-13): kDefaultGroups is still {X25519_MLKEM768, SECP256R1_MLKEM768, SECP384R1_MLKEM1024, X25519, SECP256R1, SECP384R1}, so the hybrid `default` cells and pure-group `available` cells stand."
+            }
+          ]
+        },
+        {
+          "version": "5.16.0",
+          "date": "2026-12-08",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://github.com/aws/aws-lc/releases/tag/v5.16.0",
+              "url": null,
+              "as_of": "2026-12-08",
+              "confidence": null,
+              "checked_on": "2026-12-13",
+              "note": "Patrol 2026-12-13 (R1). v5.16.0 (published 8 Dec 2026, 21:57 UTC; 52 change lines). Post-quantum lines: 'ML-KEM: ASN.1 Module - add BOTH private key format and validate expanded keys' (#3452), an encoding change, not a new capability. FIPS lines: 'Update FIPS documentation for AWS-LC 4 validation' (#3826), 'Keep cold functions inside the Apple shared FIPS module' (#3839), and EC_KEY_check_fips BN_new handling (#3804). ssl/extensions.cc was not read at v5.16.0 itself; the kDefaultGroups read at v5.17.0 (next tag) is the nearest check."
+            }
+          ]
+        },
         {
           "version": "5.15.0",
           "date": "2026-11-16",
@@ -2194,32 +2260,33 @@
             }
           ],
           "note": "Release v1.61.0: \"Add standalone MLKEM supported groups\" (PR 2589). ssl_key_share.cc lists MLKEM512, MLKEM768 and MLKEM1024; ssl/extensions.cc kDefaultGroups (v5.11.0) names only the three hybrids and three classical curves, so not default. FIPS standing of the pure groups not stated anywhere found."
-        }
-      ],
-      "extra": [],
-      "gaps": [
+        },
         {
           "algorithm": "ml-dsa",
           "capability": "fips",
-          "why": "Settled as far as the lists can settle it, by the CMVP reverse scan the previous pass asked for: no AWS-LC module with an issued certificate names ML-DSA in its approved-algorithm list, and the two AWS-LC 4 modules in the queue since 2026-08-14 have no published algorithm list at all. So ML-DSA is not inside a validated boundary today, and whether it is inside the pending submission is unpublished -- which is why this stays a gap rather than becoming a none cell. Patrol 2026-10-04, a strong pointer but still not a published algorithm list: the source of BOTH pending lines carries an ML-DSA power-on self-test. crypto/fipsmodule/self_check/self_check.c on fips-2025-09-12-lts (4.2.0, the AWS-LC 4 modules in the queue) and on fips-2026-06-26-snapshot (5.1.0, the AWS-LC 5 modules that entered the queue on 2026-10-02) both define boringssl_self_test_ml_dsa beside boringssl_self_test_ml_kem, and the v5 FIPS.md lists MLDSA_PWCT among the module's pairwise-consistency break tests. A module self-tests what is inside its boundary, so ML-DSA is very likely in both submissions; it is not in any ISSUED certificate, and no SLH-DSA self-test exists on either branch. Patrol 2026-10-15 (queue read the same day): both AWS-LC 5 rows moved from Cost Recovery to Pending Review since 2026-10-05; the AWS-LC 4 rows are unchanged. Still no published algorithm list for any of the four. Patrol 2026-11-08 (CMVP Modules In Process list, read the same day): the AWS-LC 4 dynamic and static rows moved to Comment Resolution - CMVP on 2026-11-03 and 2026-11-05; the AWS-LC 5 rows now read Review (dynamic 2026-10-28, static 2026-10-29), where the 2026-10-15 reading above had Pending Review. Neither row names an algorithm list; the self-test argument stands.",
-          "passes": 4,
-          "checked": "2026-10-15",
-          "sources": [
-            "CMVP validated module search, vendor Amazon Web Services (6 AWS-LC modules)",
-            "certificate pages 5429, 5314, 5298, 5146, 4816, 4631 (approved-algorithm lists)",
-            "CMVP Modules In Process list (AWS-LC 4, dynamic and static; AWS-LC 5, dynamic and static, read 2026-10-15)",
-            "https://raw.githubusercontent.com/aws/aws-lc/fips-2025-09-12-lts/crypto/fipsmodule/self_check/self_check.c",
-            "https://raw.githubusercontent.com/aws/aws-lc/fips-2026-06-26-snapshot/crypto/fipsmodule/self_check/self_check.c",
-            "https://raw.githubusercontent.com/aws/aws-lc/fips-2026-06-26-snapshot/crypto/fipsmodule/FIPS.md"
+          "status": "available",
+          "since": "2026-11-19 (CMVP certificate 5595, AWS-LC 4 Cryptographic Module, dynamic; certificate 5596 static)",
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5595",
+              "url": null,
+              "as_of": "2026-11-19",
+              "confidence": null,
+              "checked_on": "2026-12-13",
+              "note": "Read 2026-12-13: AWS-LC 4 Cryptographic Module (dynamic), initial validation 11/19/2026 (atsec), FIPS 140-3, overall Level 1, sunset 11/18/2031. The approved-algorithm list names ML-DSA SigVer (entries A7855 to A7876) and ML-KEM KeyGen. No version string is shown on the page."
+            }
           ],
-          "outcome": null
+          "note": "Closes the ml-dsa/fips gap below for the AWS-LC 4 line: ML-DSA is now in an issued certificate's approved-algorithm list. The AWS-LC 4 modules are the fips-2025-09-12-lts 4.2.0 line per the gap text. The gap text is left as history; retire it by hand."
         }
       ],
+      "extra": [],
+      "gaps": [],
       "rejected": [],
       "derives_from": [],
       "current": {
-        "version": "v5.15.0",
-        "as_of": "2026-11-16",
+        "version": "v5.17.0",
+        "as_of": "2026-12-11",
         "evidence": [
           {
             "claim": null,
@@ -2267,7 +2334,7 @@
             "note": "AWSLC_VERSION_NUMBER_STRING \"5.1.0\" and AWSLC_FIPS_VERSION_NUMBER 5 on the fips-2026-06-26-snapshot branch; commit history shows \"Bump AWSLC_FIPS_VERSION to 5 for next FIPS branch (#3316)\" (2026-06-25) and \"Prepare v5.1.0 release (#3321)\" (2026-06-26)."
           }
         ],
-        "note": "Newest release tag on 2026-11-22: v5.15.0 (2026-11-16), 20 change lines, none naming ML-KEM, a hybrid, a group or a default (a SHAKE batching rename into MLDSA is the only ML-DSA line); kDefaultGroups unchanged (see `releases`). Earlier: v5.14.0 (2026-11-10), 13 change lines, none naming ML-KEM, a hybrid, a group or a default (ML-DSA SHAKE context wipe only); kDefaultGroups unchanged (see `releases`). Earlier: v5.13.0 (2026-11-06), 34 changes, none post-quantum, kDefaultGroups unchanged (see `releases`). Earlier: v5.12.0 (2026-10-23), security and correctness fixes plus FIPS support in the aws-lc-provider (an OpenSSL provider wrapper); nothing post-quantum, and kDefaultGroups is unchanged (see `releases`). Earlier: v5.11.0 was newest from 2026-10-01 to 2026-10-22; the note below is the 2026-10-04 reading, kept as written. v5.11.0 (2026-10-01) is maintenance with one post-quantum line, \"fix(ml_kem): Gate ML-KEM x86-64 on BMI2 in addition to AVX2\" (#3596), plus \"Seed groups and signature algorithms from the system crypto policy\" (#3504) and \"Extend FIPS 3.x EOS to February 2030\" (#3539). Earlier: v5.9.0 (2026-09-15) ML-KEM in HPKE per draft-ietf-hpke-pq-05 and OpenSSL-compatible ML-DSA OID long names; v5.10.0 (2026-09-23) EVP_PKEY_check for KEMs and an ML-DSA ACVP context-length guard. The FIPS module versions run on their own numbering and are NOT this field: a library release and a validated module are different artifacts, which is the distinction the aws-lc-rs ml-kem/fips gap turns on. FIPS branch lines as read on 2026-10-04: fips-2024-09-27 is version 3.6.0 (the AWS-LC 3 line; 3.1.0 is the certified one), fips-2025-09-12-lts is 4.2.0 (AWS-LC 4, in the CMVP queue), and fips-2026-06-26-snapshot is 5.1.0 with AWSLC_FIPS_VERSION_NUMBER 5 -- the source of the 'AWS-LC 5 Cryptographic Module' (dynamic and static) that entered the queue on 2026-10-02."
+        "note": "Newest release tag on 2026-12-13: v5.17.0 (2026-12-11), with v5.16.0 (2026-12-08) before it; neither names a post-quantum capability or a default group change (see `releases`). Newest release tag on 2026-11-22: v5.15.0 (2026-11-16), 20 change lines, none naming ML-KEM, a hybrid, a group or a default (a SHAKE batching rename into MLDSA is the only ML-DSA line); kDefaultGroups unchanged (see `releases`). Earlier: v5.14.0 (2026-11-10), 13 change lines, none naming ML-KEM, a hybrid, a group or a default (ML-DSA SHAKE context wipe only); kDefaultGroups unchanged (see `releases`). Earlier: v5.13.0 (2026-11-06), 34 changes, none post-quantum, kDefaultGroups unchanged (see `releases`). Earlier: v5.12.0 (2026-10-23), security and correctness fixes plus FIPS support in the aws-lc-provider (an OpenSSL provider wrapper); nothing post-quantum, and kDefaultGroups is unchanged (see `releases`). Earlier: v5.11.0 was newest from 2026-10-01 to 2026-10-22; the note below is the 2026-10-04 reading, kept as written. v5.11.0 (2026-10-01) is maintenance with one post-quantum line, \"fix(ml_kem): Gate ML-KEM x86-64 on BMI2 in addition to AVX2\" (#3596), plus \"Seed groups and signature algorithms from the system crypto policy\" (#3504) and \"Extend FIPS 3.x EOS to February 2030\" (#3539). Earlier: v5.9.0 (2026-09-15) ML-KEM in HPKE per draft-ietf-hpke-pq-05 and OpenSSL-compatible ML-DSA OID long names; v5.10.0 (2026-09-23) EVP_PKEY_check for KEMs and an ML-DSA ACVP context-length guard. The FIPS module versions run on their own numbering and are NOT this field: a library release and a validated module are different artifacts, which is the distinction the aws-lc-rs ml-kem/fips gap turns on. FIPS branch lines as read on 2026-10-04: fips-2024-09-27 is version 3.6.0 (the AWS-LC 3 line; 3.1.0 is the certified one), fips-2025-09-12-lts is 4.2.0 (AWS-LC 4, in the CMVP queue), and fips-2026-06-26-snapshot is 5.1.0 with AWSLC_FIPS_VERSION_NUMBER 5 -- the source of the 'AWS-LC 5 Cryptographic Module' (dynamic and static) that entered the queue on 2026-10-02."
       },
       "roll_up": {
         "kem": "available",
@@ -2278,8 +2345,8 @@
         "stateful-hbs": null
       },
       "knowledge": {
-        "cited": 10,
-        "confirmed_absent": 1,
+        "cited": 11,
+        "confirmed_absent": 0,
         "inherited": 0,
         "open": 0,
         "asked": 55
@@ -2288,7 +2355,7 @@
       "gap_states": {
         "unexamined": 0,
         "searched": 0,
-        "confirmed-absent": 1
+        "confirmed-absent": 0
       },
       "category": "libraries"
     },
@@ -2440,9 +2507,18 @@
         {
           "algorithm": "ml-dsa",
           "capability": "tls",
-          "status": "available",
-          "since": "April 2026 (libssl commit 4a3cda4)",
+          "status": "default",
+          "since": "2026-12-11 (commit df4897da, ML-DSA-44/65/87 added to the default TLS 1.3 verify list); signing default since April 2026 (libssl commit 4a3cda4)",
           "evidence": [
+            {
+              "claim": null,
+              "source": "https://api.github.com/repos/google/boringssl/commits/df4897da95e3951167c49fc6969b263fe42baad0",
+              "url": null,
+              "as_of": "2026-12-11",
+              "confidence": null,
+              "checked_on": "2026-12-13",
+              "note": "Patrol 2026-12-13 (R1). Commit df4897da (2026-12-11) 'Add ML-DSA to the default verification algorithms' adds SSL_SIGN_ML_DSA_44, _65 and _87 to kVerifySignatureAlgorithms in ssl/extensions.cc, listed first. Commit body: 'Enable ML-DSA-44, ML-DSA-65, and ML-DSA-87 by default when verifying the peer's signature in TLS 1.3.' Update-Note: the ClientHello and TLS 1.3 CertificateRequest signature_algorithms now include them; restore with SSL_CTX_set_verify_algorithm_prefs or SSL_set_verify_algorithm_prefs. Closes the sign-but-not-verify asymmetry noted below."
+            },
             {
               "claim": null,
               "source": "https://boringssl.googlesource.com/boringssl/+/refs/heads/master/ssl/extensions.cc",
@@ -2462,7 +2538,7 @@
               "note": "Patrol 2026-11-01. Commit e2cc86c (2026-10-29) 'Limit advertising ML-DSA support to TLS 1.3': 'ML-DSA is only supported with TLS 1.3, do not advertise it when TLS 1.2 is the maximum version' -- an is_post_quantum_sigalg helper makes tls12_add_verify_sigalgs skip ML-DSA-44/65/87 below TLS 1.3 (client: configured max version; server: negotiated version). Re-read on main the same day: kSignSignatureAlgorithms still opens with SSL_SIGN_ML_DSA_44, _65, _87 and kVerifySignatureAlgorithms still has no ML-DSA entry, so the sign-but-not-verify asymmetry and `available` stand."
             }
           ],
-          "note": "Asymmetric, and the asymmetry matters: ML-DSA-44/65/87 sit at positions 1 to 3 of kSignSignatureAlgorithms, the default list for SIGNING, but appear nowhere in kVerifySignatureAlgorithms, the default list for VERIFYING. BoringSSL will therefore offer an ML-DSA signature by default and still not accept one by default, so this is 'available', not 'default'."
+          "note": "UPDATED 2026-12-13: the verify default now includes ML-DSA-44/65/87 (commit df4897da, 2026-12-11), so the cell is `default`; the TLS 1.3 limit from commit e2cc86c still applies. Earlier reading, superseded: Asymmetric, and the asymmetry matters: ML-DSA-44/65/87 sit at positions 1 to 3 of kSignSignatureAlgorithms, the default list for SIGNING, but appear nowhere in kVerifySignatureAlgorithms, the default list for VERIFYING. BoringSSL will therefore offer an ML-DSA signature by default and still not accept one by default, so this is 'available', not 'default'."
         },
         {
           "algorithm": "secp256r1mlkem768",
@@ -2573,6 +2649,24 @@
           "note": "Patrol 2026-09-26. Public header include/openssl/slhdsa.h exposes SLHDSA_SHA2_128S_* (added 2024-09-04, 'Add SLH-DSA-SHA2-128s from FIPS 205') and SLHDSA_SHAKE_256F_* (2025-10-30) plus prehash variants. Commit 4380e3c7 (2026-09-10) adds the RFC 9909 OIDs and NIDs with no X.509 or TLS wiring. BoringSSL has no releases; the since is the first commit. Patrol 2026-10-25: commit af41e135 (2026-10-12) \"Precompute the PK.seed SHA-256 state in SLH-DSA-SHA2\" is a performance change to the same primitive; no new parameter set or wiring."
         },
         {
+          "algorithm": "slh-dsa",
+          "capability": "x509",
+          "status": "available",
+          "since": "rolling, commit 174be0e2ee (2026-12-08)",
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://github.com/google/boringssl/commit/174be0e2ee89d5be22c4965bf49d3c3a07873263",
+              "url": null,
+              "as_of": "2026-12-08",
+              "confidence": null,
+              "checked_on": "2026-12-13",
+              "note": "Patrol 2026-12-13 (R1). Commit 174be0e2ee (2026-12-08) 'crypto/x509: Add SLH-DSA support in X.509', per RFC 9909 (slh-dsa-sha2-128s, slh-dsa-sha2-128s-with-sha256, slh-dsa-shake-256f). x509_digest_sign_algorithm maps the SLH-DSA key types to their identifiers; x509_digest_verify_init checks the identifiers (parameters absent for the pure variants, rejected for the SHA2-with-SHA256 variant). Test SLHDSASign added. No certificate-chain verification path and no TLS wiring in the diff."
+            }
+          ],
+          "note": "Main-branch commit, not a release (BoringSSL has no releases). The earlier slh-dsa cell is the primitive only; this is the first X.509 wiring."
+        },
+        {
           "algorithm": "mlkem1024",
           "capability": "tls",
           "status": "available",
@@ -2641,7 +2735,7 @@
         "stateful-hbs": null
       },
       "knowledge": {
-        "cited": 12,
+        "cited": 13,
         "confirmed_absent": 0,
         "inherited": 0,
         "open": 0,
@@ -4111,6 +4205,38 @@
       "version_pattern": "\\.NET\\s+(\\d+(?:\\.\\d+)?)",
       "releases": [
         {
+          "version": "11.0.1",
+          "date": "2026-12-08",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://github.com/dotnet/core/blob/main/release-notes/11.0/11.0.1/11.0.1.md",
+              "url": null,
+              "as_of": "2026-12-08",
+              "confidence": null,
+              "checked_on": "2026-12-13",
+              "note": "Patrol R2 2026-12-13. .NET 11.0.1 servicing release dated December 08, 2026, from releases-index.json (latest-release 11.0.1, 2026-12-08, support phase active). Headline fixes: TLS certificate authentication on Linux (CVE-2026-133284) and TLS channel binding for authentication on Linux (CVE-2026-133301). Updated packages are Cose, Pkcs, ProtectedData and Xml only. Nothing post-quantum, no SslStream group change named. The release/11.0 Experimentals.cs still defines PostQuantumCryptographyDiagId = SYSLIB5006 ('Types for Post-Quantum Cryptography (PQC) are experimental'), so the MLDsa, SlhDsa and CompositeMLDsa gate stands. Cells left as they stand."
+            }
+          ]
+        },
+        {
+          "version": "10.0.16",
+          "date": "2026-12-08",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://github.com/dotnet/core/blob/main/release-notes/10.0/10.0.16/10.0.16.md",
+              "url": null,
+              "as_of": "2026-12-08",
+              "confidence": null,
+              "checked_on": "2026-12-13",
+              "note": "Patrol R2 2026-12-13. Servicing release dated December 08, 2026 (about two dozen CVEs across .NET, ASP.NET Core and NuGet; SDK 10.0.405 and 10.0.116). System.Security.Cryptography packages (Cose, Pkcs, ProtectedData, Xml) are version bumps only. Nothing post-quantum."
+            }
+          ]
+        },
+        {
           "version": "11.0.0",
           "date": "2026-11-10",
           "lts": false,
@@ -5245,6 +5371,31 @@
       ],
       "version_pattern": "Go\\s+(1\\.\\d+(?:\\.\\d+)?)",
       "releases": [
+        {
+          "version": "1.27.5",
+          "date": "2026-12-08",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://go.dev/doc/devel/release",
+              "url": null,
+              "as_of": "2026-12-08",
+              "confidence": null,
+              "checked_on": "2026-12-13",
+              "note": "Patrol R3 2026-12-13: go1.27.5 and go1.26.12 both released 2026-12-08. go1.27.5 security fixes are in encoding/json, encoding/json/v2, mime, mime/multipart and net/http; bug fixes touch cgo, the go command, compiler, runtime, crypto/fips140, crypto/tls, net and time. Release page does not itemise the crypto/tls fix. Re-read master-equivalent group table at tag go1.27.5 (src/crypto/tls/defaults.go): curvePreferenceOrder unchanged (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024, MLKEM1024); defaultCurveEnabled cases unchanged; no standalone MLKEM512 or MLKEM768. Cells unchanged."
+            },
+            {
+              "claim": null,
+              "source": "https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/defaults.go",
+              "url": null,
+              "as_of": "2026-12-08",
+              "confidence": null,
+              "checked_on": "2026-12-13",
+              "note": "Tag go1.27.5 group table, as above. Cells unchanged."
+            }
+          ]
+        },
         {
           "version": "1.27",
           "date": "2026-08-19",
@@ -6912,6 +7063,22 @@
       ],
       "version_pattern": "liboqs\\s+(\\d+\\.\\d+(?:\\.\\d+)?)",
       "releases": [
+        {
+          "version": "0.17.0",
+          "date": "2026-12-09",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://github.com/open-quantum-safe/liboqs/releases/tag/0.17.0",
+              "url": null,
+              "as_of": "2026-12-09",
+              "confidence": null,
+              "checked_on": "2026-12-13",
+              "note": "Patrol R3 2026-12-13: release page \"liboqs 0.17.0 was released on Wednesday, December 9, 2026\"; releases feed updated 2026-12-09T16:04Z. Follows 0.17.0-rc1 (2026-12-01), which was a pre-release and is not recorded as a release here. Notes: Classic McEliece is the last version to support it (removal planned for 0.18.0; OQS_ENABLE_KEM_CLASSIC_MCELIECE now defaults OFF); mqom2 identifiers removed, mqom3 added; UOV/MAYO/SNOVA outputs changed (0.16.0 keys and signatures not interoperable); libjade Kyber512/768 removed (pq-crystals ones remain); SQIsign, SDitH, QR-UOV and FAEST added as NIST on-ramp round 3 signatures; new ML-DSA-<44|65|87>-extmu identifiers (FIPS 204 External-mu interface); mlkem-native and mldsa-native v2.0.0 with no identifier change; HQC v5.1.0; AES-192 added. No ML-KEM, ML-DSA status, FN-DSA, FrodoKEM or hybrid change named. Cells unchanged."
+            }
+          ]
+        },
         {
           "version": "0.16.0",
           "date": "2026-07-09",
@@ -8914,6 +9081,22 @@
       "version_pattern": null,
       "releases": [
         {
+          "version": "1.31.11",
+          "date": "2026-12-09",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://nginx.org/en/CHANGES",
+              "url": null,
+              "as_of": "2026-12-09",
+              "confidence": null,
+              "checked_on": "2026-12-13",
+              "note": "Patrol 2026-12-13 (R5). \"Changes with nginx 1.31.11 09 Dec 2026\": seven Security entries (CVE-2026-137663, -141128, -141132, -141133, -141135, -141138; plus a worker use-after-free on a subrequest), Bugfixes including a segfault with $ssl_curve on OpenSSL prior to 3.5.0. No Feature lines. Nothing post-quantum: no line mentions ssl_ecdh_curve, ML-KEM or hybrid groups, and no OpenSSL version change for the binary. The stable branch was not read (the register records mainline only)."
+            }
+          ]
+        },
+        {
           "version": "1.31.10",
           "date": "2026-11-23",
           "lts": false,
@@ -9205,6 +9388,22 @@
       "version_pattern": "Node\\.js\\s+v?(\\d+\\.\\d+(?:\\.\\d+)?)",
       "releases": [
         {
+          "version": "26.15.0",
+          "date": "2026-12-07",
+          "lts": true,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://nodejs.org/en/blog/release/v26.15.0",
+              "url": null,
+              "as_of": "2026-12-09",
+              "confidence": null,
+              "checked_on": "2026-12-13",
+              "note": "Patrol 2026-12-13 (R5). Node.js 26.15.0 'Lithium' (LTS), security release; the blog post reads 2026-12-09, dist/index.json lists it 2026-12-07 (index date recorded, as for 26.13.1). 17 High or Medium CVEs plus one Low. dist/index.json: openssl 3.5.10 (\"deps: update openssl to 3.5.10\"), up from 3.5.9. Changelog has no line naming ML-KEM, ML-DSA, X25519, hybrid, key share, TLS group or post-quantum. Nothing post-quantum changes. The 3.5.10 release itself is recorded under openssl (2026-12-01) and its CHANGES/NEWS were not read for this bundle."
+            }
+          ]
+        },
+        {
           "version": "26.14.0",
           "date": "2026-11-30",
           "lts": true,
@@ -9217,6 +9416,22 @@
               "confidence": null,
               "checked_on": "2026-12-06",
               "note": "Patrol 2026-12-06 (R5). Node.js 26.14.0 'Lithium' (LTS), 2026-11-30; no security-release notice or CVE list on the post. dist/index.json: openssl 3.5.9 (unchanged from 26.13.1). Crypto lines are Web Crypto, BoringSSL-path and provider-isolation work (e.g. 'crypto: remove KEM key locking', 'crypto: wire up SHA-3 with BoringSSL', 'tls: configure TLS 1.3 ciphers with BoringSSL'). No changelog line names ML-KEM, ML-DSA, X25519, hybrid or a TLS group. Nothing post-quantum changes."
+            }
+          ]
+        },
+        {
+          "version": "24.24.0",
+          "date": "2026-12-09",
+          "lts": true,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://nodejs.org/en/blog/release/v24.24.0",
+              "url": null,
+              "as_of": "2026-12-09",
+              "confidence": null,
+              "checked_on": "2026-12-13",
+              "note": "Patrol 2026-12-13 (R5). Node.js 24.24.0 'Krypton' (LTS), security release, 16 CVEs (4 High, 11 Medium, 1 Low) on the blog's notable-changes list. Bundled OpenSSL 3.5.10 (\"deps: upgrade openssl sources to openssl-3.5.10\"). No changelog line names ML-KEM, ML-DSA, X25519, hybrid, key share or post-quantum. Nothing post-quantum changes."
             }
           ]
         },
@@ -9638,6 +9853,22 @@
       ],
       "version_pattern": "NSS\\s+(\\d+\\.\\d+(?:\\.\\d+)?)",
       "releases": [
+        {
+          "version": "3.135",
+          "date": "2026-12-04",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://source.firefox.dev/docs/security/nss/releases/nss_3_135.html",
+              "url": null,
+              "as_of": "2026-12-04",
+              "confidence": null,
+              "checked_on": "2026-12-13",
+              "note": "Patrol 2026-12-13 (R5). Release notes dated 4 December 2026 (before this patrol's window, but absent from the register until now; the 2026-12-06 patrol did not record it). The page's Bug lines name no ML-KEM, ML-DSA, hybrid, key-exchange group, sslt.h or policy-default change; the only policy lines concern OCSP tests. No cell changed. The releases index page (read 2026-12-13 at the source.firefox.dev mirror) names 3.135 as newest and 3.125.1 as ESR, with no 3.134.x point release listed."
+            }
+          ]
+        },
         {
           "version": "3.134",
           "date": "2026-11-18",
@@ -10403,7 +10634,7 @@
               "as_of": "2026-12-01",
               "confidence": null,
               "checked_on": "2026-12-06",
-              "note": "Patrol 2026-12-06 (R5). OpenSSL Release Announcement for 4.1.1, 4.0.4, 3.5.10, 3.0.24, 1.1.1zk and 1.0.2zt, dated 2026-12-01 on openssl-announce. 16 unique CVEs on 4.1.1 and 4.0.4; 3.5.10 carries 13; 3.0.24, 1.1.1zk and 1.0.2zt are premium-support-only fixes. Five CVEs have QUIC in their titles (CVE-2026-88822, -95691, -124709, -107494, -84785); CVE-2026-123780 (ECH transcript buffer) covers TLS and DTLS servers. Two known DTLS 1.3 issues fixed (secondary report). No CVE title read names ML-KEM or ML-DSA; CHANGES.md and NEWS.md at the 4.1.1 tag were not read, so the post-quantum cells are unchanged on the evidence read, not checked line by line. openssl-library.org post not found by search."
+              "note": "Patrol 2026-12-06 (R5). OpenSSL Release Announcement for 4.1.1, 4.0.4, 3.5.10, 3.0.24, 1.1.1zk and 1.0.2zt, dated 2026-12-01 on openssl-announce. 16 unique CVEs on 4.1.1 and 4.0.4; 3.5.10 carries 13; 3.0.24, 1.1.1zk and 1.0.2zt are premium-support-only fixes. Five CVEs have QUIC in their titles (CVE-2026-88822, -95691, -124709, -107494, -84785); CVE-2026-123780 (ECH transcript buffer) covers TLS and DTLS servers. Two known DTLS 1.3 issues fixed (secondary report). No CVE title read names ML-KEM or ML-DSA; Open item closed 2026-12-13 (R5): CHANGES.md at the openssl-4.1.1 tag, section 'Changes between 4.1.0 and 4.1.1 [1 Dec 2026]', has one TLS line (Suite B: supported_groups and key_share contain no Suite B group); NEWS.md at the 4.1.1 tag, section 'Major changes between OpenSSL 4.1.0 and OpenSSL 4.1.1' (1 Dec 2026), names no ML-KEM, ML-DSA, SLH-DSA, X25519, hybrid, KEM or group change. Post-quantum cells unchanged on the full read of both files' newest sections. Later searches found no 4.1.2 or 4.2.0. openssl-library.org post not found by search."
             }
           ]
         },
@@ -11713,6 +11944,22 @@
       "version_pattern": "[Rr]ustls\\s+(\\d+\\.\\d+(?:\\.\\d+)?)",
       "releases": [
         {
+          "version": "0.23.49",
+          "date": "2026-12-11",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://github.com/rustls/rustls/releases/tag/v%2F0.23.49",
+              "url": null,
+              "as_of": "2026-12-11",
+              "confidence": null,
+              "checked_on": "2026-12-13",
+              "note": "Stable, marked Latest (published 11 Dec, no pre-release label). Post-quantum and group items: a TLS 1.3 client now sends key shares for its most preferred post-quantum group and its most preferred classical group (aws-lc-rs defaults X25519MLKEM768 and SECP384R1, previously X25519MLKEM768 and X25519; ClientConfig::kx_selector, default PostQuantumAndClassical). A TLS 1.3 server chooses the most secure group the client supports: post-quantum groups first, then P-384, P-521 and X448. The aws-lc-rs provider now supports SECP384R1MLKEM1024, in ALL_KX_GROUPS but not enabled by default. No cell changed: x25519mlkem768 stays default. SECP384R1MLKEM1024 (available, not default) is a candidate row for the user to name."
+            }
+          ]
+        },
+        {
           "version": "0.23.48",
           "date": "2026-12-03",
           "lts": false,
@@ -12089,6 +12336,22 @@
       ],
       "version_pattern": null,
       "releases": [
+        {
+          "version": "1.7.16",
+          "date": "2026-12-11",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://github.com/aws/s2n-tls/releases/tag/v1.7.16",
+              "url": null,
+              "as_of": "2026-12-11",
+              "confidence": null,
+              "checked_on": "2026-12-13",
+              "note": "Stable, marked Latest (published 11 Dec, no pre-release label). Items: remove null security policy from the policy selections list (#6187); record client key shares from the first ClientHello, a metrics change (#6227); bindings release 0.3.49 and other fixes. No ML-KEM, ML-DSA or groups-offered item. The page does not state that the groups offered are unchanged, but names no KEM group change. No cell changed."
+            }
+          ]
+        },
         {
           "version": "1.7.15",
           "date": "2026-12-04",
@@ -12576,9 +12839,18 @@
         {
           "algorithm": "ml-dsa",
           "capability": "ipsec",
-          "status": "planned",
-          "since": null,
+          "status": "available",
+          "since": "6.2.0",
           "evidence": [
+            {
+              "claim": null,
+              "source": "https://github.com/strongswan/strongswan/releases/tag/6.2.0",
+              "url": null,
+              "as_of": "2026-12-07",
+              "confidence": null,
+              "checked_on": "2026-12-13",
+              "note": "Release 6.2.0, marked Latest (published 07 Dec, no pre-release label): \"Added support for ML-DSA (FIPS 204) in X.509 certificates and for IKEv2 authentication via the botan\" plugin, with a note that larger keys and signatures may need a bigger maximum message size; RFC 10073-style composite keys combining ML-DSA with a traditional key type, through the compsigs plugin (enabled by default). Botan cannot be the ML-DSA implementation for composite keys. Status moved from planned to available for the ipsec capability; no ML-KEM or RFC 9370 change in these notes."
+            },
             {
               "claim": null,
               "source": "https://docs.strongswan.org/docs/latest/_attachments/IPsecWorkshop_Madrid_2025.pdf",
@@ -12666,6 +12938,38 @@
       ],
       "version_pattern": "swift-nio-ssl\\s+(\\d+\\.\\d+(?:\\.\\d+)?)",
       "releases": [
+        {
+          "version": "2.38.1",
+          "date": "2026-12-09",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://github.com/apple/swift-nio-ssl/releases/tag/2.38.1",
+              "url": null,
+              "as_of": "2026-12-09",
+              "confidence": null,
+              "checked_on": "2026-12-13",
+              "note": "Stable, marked Latest (released 09 Dec). Only item: Update BoringSSL to f4fa657fc07c4a3741fc0bfd03905d7c84d147af (#633), re-vendored from 8eb25be6. No ML-KEM, NIOTLSCurve or group item on the page. The mlkem1024 none cell was NOT changed: the header at this tag was read only in part (the SSL_GROUP_ defines lie beyond the first 100,000 characters). Open item."
+            }
+          ]
+        },
+        {
+          "version": "2.38.0",
+          "date": "2026-12-09",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://github.com/apple/swift-nio-ssl/releases/tag/2.38.0",
+              "url": null,
+              "as_of": "2026-12-09",
+              "confidence": null,
+              "checked_on": "2026-12-13",
+              "note": "Stable, marked Latest (released 09 Dec). Items: drop Swift 6.1 (#626); TLS 1.3 pre-shared key types, client PSK support and per-connection PSK state (#624, #628, #629, #631); leak and lifetime fixes (#621, #623, #627); ClientHello extension reader (#625). No BoringSSL, ML-KEM or key-exchange-group item. No cell changed."
+            }
+          ]
+        },
         {
           "version": "2.37.8",
           "date": "2026-11-26",

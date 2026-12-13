@@ -25,7 +25,7 @@
   <div class="titleblock">
     <h1>BoringSSL</h1>
     <p class="standfirst">Maintained by Google. Rolling, no numbered releases; consumers pin commits (Chrome, Android, Envoy). Home: https://boringssl.googlesource.com/boringssl/</p>
-    <p class="updated">12 of 55 answered &middot; 12 cited cells</p>
+    <p class="updated">13 of 55 answered &middot; 13 cited cells</p>
   </div>
 
   <nav class="contents" id="page-contents" aria-label="Contents">
@@ -140,8 +140,10 @@ d89a16e00 (2025-08-12) <a class="cite" href="#src-14">[14]</a></td>
 <td data-label="Algorithm"><strong>ML-DSA</strong></td>
 <td data-label="Primitive"><span class="st st-available">available</span> since rolling,
 commits of October 2025 <a class="cite" href="#src-15">[15]</a> <a class="cite" href="#src-16">[16]</a></td>
-<td data-label="TLS 1.3"><span class="st st-available">available</span> since April 2026
-(libssl commit 4a3cda4) <a class="cite" href="#src-17">[17]</a> <a class="cite" href="#src-18">[18]</a></td>
+<td data-label="TLS 1.3"><span class="st st-default">default</span> since 2026-12-11 (commit
+df4897da, ML-DSA-44/65/87 added to the default TLS 1.3 verify list);
+signing default since April 2026 (libssl commit 4a3cda4) <a class="cite" href="#src-17">[17]</a> <a class="cite" href="#src-18">[18]</a>
+<a class="cite" href="#src-19">[19]</a></td>
 <td data-label="X.509"><span class="st st-available">available</span> since rolling,
 commits of October 2025 <a class="cite" href="#src-15">[15]</a></td>
 <td data-label="SSH"><span class="st st-unknown">unknown</span></td>
@@ -151,9 +153,10 @@ commits of October 2025 <a class="cite" href="#src-15">[15]</a></td>
 <tr>
 <td data-label="Algorithm"><strong>SLH-DSA</strong></td>
 <td data-label="Primitive"><span class="st st-available">available</span> since rolling,
-2024-09-04 <a class="cite" href="#src-19">[19]</a> <a class="cite" href="#src-20">[20]</a></td>
+2024-09-04 <a class="cite" href="#src-20">[20]</a> <a class="cite" href="#src-21">[21]</a></td>
 <td data-label="TLS 1.3"><span class="st st-unknown">unknown</span></td>
-<td data-label="X.509"><span class="st st-unknown">unknown</span></td>
+<td data-label="X.509"><span class="st st-available">available</span> since rolling, commit
+174be0e2ee (2026-12-08) <a class="cite" href="#src-22">[22]</a></td>
 <td data-label="SSH"><span class="st st-unknown">unknown</span></td>
 <td data-label="IPsec / IKEv2"><span class="st st-unknown">unknown</span></td>
 <td data-label="FIPS 140-3"><span class="st st-unknown">unknown</span></td>
@@ -240,8 +243,11 @@ ssl_compliance_policy_fips_202609 allows “X25519MLKEM768 or
 ML-KEM-1024”.</li>
 <li><strong>ML-DSA, Primitive</strong>: One source dates ML-DSA to April
 2026 instead (ledger conflict d0005:1).</li>
-<li><strong>ML-DSA, TLS 1.3</strong>: Asymmetric, and the asymmetry
-matters: ML-DSA-44/65/87 sit at positions 1 to 3 of
+<li><strong>ML-DSA, TLS 1.3</strong>: UPDATED 2026-12-13: the verify
+default now includes ML-DSA-44/65/87 (commit df4897da, 2026-12-11), so
+the cell is <code>default</code>; the TLS 1.3 limit from commit e2cc86c
+still applies. Earlier reading, superseded: Asymmetric, and the
+asymmetry matters: ML-DSA-44/65/87 sit at positions 1 to 3 of
 kSignSignatureAlgorithms, the default list for SIGNING, but appear
 nowhere in kVerifySignatureAlgorithms, the default list for VERIFYING.
 BoringSSL will therefore offer an ML-DSA signature by default and still
@@ -257,6 +263,9 @@ wiring. BoringSSL has no releases; the since is the first commit. Patrol
 2026-10-25: commit af41e135 (2026-10-12) “Precompute the PK.seed SHA-256
 state in SLH-DSA-SHA2” is a performance change to the same primitive; no
 new parameter set or wiring.</li>
+<li><strong>SLH-DSA, X.509</strong>: Main-branch commit, not a release
+(BoringSSL has no releases). The earlier slh-dsa cell is the primitive
+only; this is the first X.509 wiring.</li>
 </ul>
 <p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="sources">Sources</h2>
 <ol type="1">
@@ -324,19 +333,27 @@ href="https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-suppor
 class="uri">https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/</a>
 (as of 2026-06-24; ledger claim pqc/openssl-and-forks/d0004:2)</li>
 <li id="src-17"><a
+href="https://api.github.com/repos/google/boringssl/commits/df4897da95e3951167c49fc6969b263fe42baad0"
+class="uri">https://api.github.com/repos/google/boringssl/commits/df4897da95e3951167c49fc6969b263fe42baad0</a>
+(as of 2026-12-11; checked 2026-12-13)</li>
+<li id="src-18"><a
 href="https://boringssl.googlesource.com/boringssl/+/refs/heads/master/ssl/extensions.cc"
 class="uri">https://boringssl.googlesource.com/boringssl/+/refs/heads/master/ssl/extensions.cc</a>
 (date not recorded; checked 2026-09-12)</li>
-<li id="src-18"><a href="https://github.com/google/boringssl/commit/e2cc86c"
+<li id="src-19"><a href="https://github.com/google/boringssl/commit/e2cc86c"
 class="uri">https://github.com/google/boringssl/commit/e2cc86c</a> (as
 of 2026-10-29; checked 2026-11-01)</li>
-<li id="src-19"><a
+<li id="src-20"><a
 href="https://raw.githubusercontent.com/google/boringssl/main/include/openssl/slhdsa.h"
 class="uri">https://raw.githubusercontent.com/google/boringssl/main/include/openssl/slhdsa.h</a>
 (as of 2026-09-10; checked 2026-09-26)</li>
-<li id="src-20"><a href="https://github.com/google/boringssl/commit/5aa397a"
+<li id="src-21"><a href="https://github.com/google/boringssl/commit/5aa397a"
 class="uri">https://github.com/google/boringssl/commit/5aa397a</a> (as
 of 2026-10-29; checked 2026-11-01)</li>
+<li id="src-22"><a
+href="https://github.com/google/boringssl/commit/174be0e2ee89d5be22c4965bf49d3c3a07873263"
+class="uri">https://github.com/google/boringssl/commit/174be0e2ee89d5be22c4965bf49d3c3a07873263</a>
+(as of 2026-12-08; checked 2026-12-13)</li>
 </ol>
   <p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p></article>
 

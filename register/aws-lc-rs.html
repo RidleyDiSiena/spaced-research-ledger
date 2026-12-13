@@ -149,8 +149,9 @@ Unknowns</a></li>
 <td data-label="X.509"><span class="st st-unknown">unknown</span></td>
 <td data-label="SSH"><span class="st st-unknown">unknown</span></td>
 <td data-label="IPsec / IKEv2"><span class="st st-unknown">unknown</span></td>
-<td data-label="FIPS 140-3"><span class="st st-experimental">experimental</span> since 1.18.1
-<a class="cite" href="#src-2">[2]</a> <a class="cite" href="#src-4">[4]</a> <a class="cite" href="#src-5">[5]</a></td>
+<td data-label="FIPS 140-3"><span class="st st-available">available</span> since 2026-11-19
+(CMVP certificate 5595; the crate’s FIPS build has used the AWS-LC FIPS
+v4 module since 1.18.0) <a class="cite" href="#src-4">[4]</a> <a class="cite" href="#src-5">[5]</a> <a class="cite" href="#src-2">[2]</a> <a class="cite" href="#src-6">[6]</a> <a class="cite" href="#src-7">[7]</a></td>
 </tr>
 <tr>
 <td data-label="Algorithm"><strong>SLH-DSA</strong></td>
@@ -213,7 +214,7 @@ that binding carries was traced on 2026-09-13 – AWS-LC-FIPS 3.0.x by the
 crate’s own README – which settled the ml-dsa/fips cell (ML-DSA is in no
 AWS-LC certificate at all) and left one minor-version question open,
 recorded as the ml-kem/fips gap. The <code>pinned</code> value states
-both halves rather than choosing one. <a class="cite" href="#src-6">[6]</a> <a class="cite" href="#src-7">[7]</a> <a class="cite" href="#src-8">[8]</a> <a class="cite" href="#src-9">[9]</a></li>
+both halves rather than choosing one. <a class="cite" href="#src-8">[8]</a> <a class="cite" href="#src-9">[9]</a> <a class="cite" href="#src-10">[10]</a> <a class="cite" href="#src-11">[11]</a></li>
 </ul>
 <h3 id="fips-140-3">FIPS 140-3</h3>
 <p>aws-lc-rs holds no FIPS 140-3 certificate of its own. It takes its
@@ -234,10 +235,13 @@ docs name no introducing version.</li>
 <li><strong>ML-DSA, Primitive</strong>: Stable API without the unstable
 feature flag from 1.18.1; described as not fully stabilised in February
 2026.</li>
-<li><strong>ML-DSA, FIPS 140-3</strong>: RESOLVED 2026-09-13, downgraded
-from <code>available</code> after the verification the earlier flag
-asked for. The chain, end to end: aws-lc-rs’s FIPS build pulls
-aws-lc-fips-sys, whose own README says it binds AWS-LC-FIPS 3.0.x
+<li><strong>ML-DSA, FIPS 140-3</strong>: UPDATED 2026-12-13: CMVP
+certificate 5595 (validated 2026-11-19) lists ML-DSA SigVer as approved,
+so the cell is <code>available</code> (see evidence). The 2026-09-13
+reading below is superseded and kept as history. RESOLVED 2026-09-13,
+downgraded from <code>available</code> after the verification the
+earlier flag asked for. The chain, end to end: aws-lc-rs’s FIPS build
+pulls aws-lc-fips-sys, whose own README says it binds AWS-LC-FIPS 3.0.x
 (branch fips-2024-09-27); AWS’s FIPS.md attributes certificates 5298
 (dynamic) and 5314 (static) to that module line; and the security policy
 for 5314 – read in full – does not contain the string ML-DSA anywhere,
@@ -256,8 +260,9 @@ absent under either version.</li>
 </ul>
 <p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="releases">Releases</h2>
 <ul>
-<li>1.19.0, 2026-10-28 <a class="cite" href="#src-10">[10]</a></li>
-<li>1.18.2, 2026-10-12 <a class="cite" href="#src-11">[11]</a> <a class="cite" href="#src-12">[12]</a></li>
+<li>1.20.0, 2026-12-12 <a class="cite" href="#src-12">[12]</a></li>
+<li>1.19.0, 2026-10-28 <a class="cite" href="#src-13">[13]</a></li>
+<li>1.18.2, 2026-10-12 <a class="cite" href="#src-14">[14]</a> <a class="cite" href="#src-15">[15]</a></li>
 <li>1.18.1, 2026-09-01 <a class="cite" href="#src-2">[2]</a></li>
 </ul>
 <p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="known-unknowns">Known Unknowns</h2>
@@ -296,35 +301,45 @@ class="uri">https://github.com/aws/aws-lc-rs/releases</a> (as of
 class="uri">https://github.com/LatticeArc/latticearc/issues/17</a> (as
 of 2026-02-08; ledger claim pqc/openssl-and-forks/d0001:18)</li>
 <li id="src-4"><a
+href="https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5595"
+class="uri">https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5595</a>
+(as of 2026-11-19; checked 2026-12-13)</li>
+<li id="src-5"><a href="https://github.com/aws/aws-lc-rs/releases/tag/v1.20.0"
+class="uri">https://github.com/aws/aws-lc-rs/releases/tag/v1.20.0</a>
+(as of 2026-12-12; checked 2026-12-13)</li>
+<li id="src-6"><a
 href="https://csrc.nist.gov/CSRC/media/projects/cryptographic-module-validation-program/documents/security-policies/140sp5314.pdf"
 class="uri">https://csrc.nist.gov/CSRC/media/projects/cryptographic-module-validation-program/documents/security-policies/140sp5314.pdf</a>
 (date not recorded; checked 2026-09-13)</li>
-<li id="src-5"><a
+<li id="src-7"><a
 href="https://github.com/aws/aws-lc/blob/main/crypto/fipsmodule/FIPS.md"
 class="uri">https://github.com/aws/aws-lc/blob/main/crypto/fipsmodule/FIPS.md</a>
 (date not recorded; checked 2026-09-13)</li>
-<li id="src-6"><a href="https://docs.rs/aws-lc-rs/latest/aws_lc_rs/"
+<li id="src-8"><a href="https://docs.rs/aws-lc-rs/latest/aws_lc_rs/"
 class="uri">https://docs.rs/aws-lc-rs/latest/aws_lc_rs/</a> (date not
 recorded; checked 2026-09-13)</li>
-<li id="src-7"><a
+<li id="src-9"><a
 href="https://raw.githubusercontent.com/aws/aws-lc-rs/main/aws-lc-fips-sys/README.md"
 class="uri">https://raw.githubusercontent.com/aws/aws-lc-rs/main/aws-lc-fips-sys/README.md</a>
 (date not recorded; checked 2026-09-13)</li>
-<li id="src-8"><a
+<li id="src-10"><a
 href="https://github.com/aws/aws-lc-rs/tree/v1.18.2/aws-lc-fips-sys"
 class="uri">https://github.com/aws/aws-lc-rs/tree/v1.18.2/aws-lc-fips-sys</a>
 (as of 2026-10-12; checked 2026-10-15)</li>
-<li id="src-9"><a
+<li id="src-11"><a
 href="https://github.com/aws/aws-lc-rs/tree/v1.19.0/aws-lc-fips-sys"
 class="uri">https://github.com/aws/aws-lc-rs/tree/v1.19.0/aws-lc-fips-sys</a>
 (as of 2026-10-28; checked 2026-11-01)</li>
-<li id="src-10"><a href="https://github.com/aws/aws-lc-rs/releases/tag/v1.19.0"
+<li id="src-12"><a href="https://github.com/aws/aws-lc-rs/releases/tag/v1.20.0"
+class="uri">https://github.com/aws/aws-lc-rs/releases/tag/v1.20.0</a>
+(as of 2026-12-12; checked 2026-12-13)</li>
+<li id="src-13"><a href="https://github.com/aws/aws-lc-rs/releases/tag/v1.19.0"
 class="uri">https://github.com/aws/aws-lc-rs/releases/tag/v1.19.0</a>
 (as of 2026-10-28; checked 2026-11-01)</li>
-<li id="src-11"><a href="https://github.com/aws/aws-lc-rs/releases/tag/v1.18.2"
+<li id="src-14"><a href="https://github.com/aws/aws-lc-rs/releases/tag/v1.18.2"
 class="uri">https://github.com/aws/aws-lc-rs/releases/tag/v1.18.2</a>
 (as of 2026-10-12; checked 2026-10-15)</li>
-<li id="src-12"><a href="https://api.github.com/repos/aws/aws-lc-rs/releases"
+<li id="src-15"><a href="https://api.github.com/repos/aws/aws-lc-rs/releases"
 class="uri">https://api.github.com/repos/aws/aws-lc-rs/releases</a> (as
 of 2026-10-25; checked 2026-10-25)</li>
 </ol>

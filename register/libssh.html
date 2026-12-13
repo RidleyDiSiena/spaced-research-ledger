@@ -88,7 +88,8 @@ Unknowns</a></li>
 </tr>
 <tr>
 <td data-label="Algorithm"><strong>ML-DSA</strong></td>
-<td data-label="SSH"><span class="st st-absent">none found 2026-09-13</span></td>
+<td data-label="SSH"><span class="st st-absent st-stale">none found
+2026-09-13</span></td>
 </tr>
 <tr>
 <td data-label="Algorithm"><strong>SLH-DSA</strong></td>
@@ -134,14 +135,14 @@ yet. <strong>not checked</strong> means nobody has searched.
 empty, and the artifacts examined are named; a result older than 90 days
 is marked for recheck.</p>
 <ul>
-<li>ml-dsa / ssh – <strong>none found 2026-09-13</strong>: Searched
-twice and found no implementation, and the second pass found the reason:
-THERE IS NO SETTLED STANDARD TO IMPLEMENT. ML-DSA for SSH sits in
-competing INDIVIDUAL drafts – draft-rpe-ssh-mldsa-03 (16 April 2026,
-standards track, names mldsa-44/65/87 and says implementations SHOULD do
-mldsa-65) and draft-sfluhrer-ssh-mldsa-06 – with neither adopted by the
-sshm working group, while the hybrid KEY EXCHANGE half went the other
-way and is an adopted working-group document
+<li>ml-dsa / ssh – <strong>none found 2026-09-13, recheck due</strong>:
+Searched twice and found no implementation, and the second pass found
+the reason: THERE IS NO SETTLED STANDARD TO IMPLEMENT. ML-DSA for SSH
+sits in competing INDIVIDUAL drafts – draft-rpe-ssh-mldsa-03 (16 April
+2026, standards track, names mldsa-44/65/87 and says implementations
+SHOULD do mldsa-65) and draft-sfluhrer-ssh-mldsa-06 – with neither
+adopted by the sshm working group, while the hybrid KEY EXCHANGE half
+went the other way and is an adopted working-group document
 (draft-ietf-sshm-mlkem-hybrid-kex-10). That asymmetry is the finding:
 SSH’s post-quantum key agreement is standardised and shipping by
 default, and its post-quantum AUTHENTICATION has not converged on a name

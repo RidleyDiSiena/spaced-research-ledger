@@ -116,7 +116,7 @@ main { margin: 0; max-width: var(--measure); padding: 0.35rem 0 3rem; }
 .updated { margin-top: 0.4rem; }
 body.wide main { max-width: none; }
 .kicker, .updated { font-family: var(--f-mono); color: var(--ink-mute); }
-footer.colophon { border-top: 6px solid var(--rail-trim); margin-top: 2rem; }
+footer.colophon { border-top: 6px solid var(--rail-trim); margin: 2rem 0 0; padding-left: 0; padding-right: 0; }  /* left edge in line with main, not centred in the pane */
 .banner img, .mark img { max-width: 100%; height: auto; background: #fff; border-radius: 6px; padding: 6px; }
 code, pre, .mono { font-family: var(--f-mono); }
 
