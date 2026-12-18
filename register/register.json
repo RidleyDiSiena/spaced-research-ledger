@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "register": "PQC Readiness Register",
-  "generated": "2026-12-13",
-  "commit": "5f24e2e",
+  "generated": "2026-12-18",
+  "commit": "d96eb73",
   "statuses": [
     "none",
     "planned",
@@ -436,10 +436,17 @@
     {
       "id": "libraries",
       "label": "Libraries and Language Stacks",
-      "blurb": "The code almost everything else inherits its cryptography from: the general-purpose libraries, the language standard libraries and runtimes, and the protocol implementations that sit directly on them. This is where a migration usually starts, because a component here decides what thousands of applications can negotiate.",
+      "blurb": "The code almost everything else inherits its cryptography from: the general-purpose libraries and the language standard libraries and runtimes. This is where a migration usually starts, because a component here decides what thousands of applications can negotiate.",
       "kinds": [
         "library",
-        "language-stack",
+        "language-stack"
+      ]
+    },
+    {
+      "id": "protocol-stacks",
+      "label": "TLS, SSH and IPsec Stacks",
+      "blurb": "The protocol implementations that sit directly on a library: TLS stacks, SSH clients and servers, and IKEv2 daemons. A stack here decides which key exchanges and certificate types a connection can actually use, whatever its library underneath supports.",
+      "kinds": [
         "tls-stack",
         "ssh-stack",
         "ipsec-stack"
@@ -469,10 +476,9 @@
     {
       "id": "libraries",
       "label": "Libraries and Language Stacks",
-      "blurb": "The code almost everything else inherits its cryptography from: the general-purpose libraries, the language standard libraries and runtimes, and the protocol implementations that sit directly on them. This is where a migration usually starts, because a component here decides what thousands of applications can negotiate.",
+      "blurb": "The code almost everything else inherits its cryptography from: the general-purpose libraries and the language standard libraries and runtimes. This is where a migration usually starts, because a component here decides what thousands of applications can negotiate.",
       "components": [
         "dotnet",
-        "apple-network",
         "aws-lc",
         "aws-lc-rs",
         "boringssl",
@@ -483,23 +489,31 @@
         "jdk",
         "liboqs",
         "libressl",
-        "libreswan",
         "libsodium",
-        "libssh",
         "mbedtls",
         "mlkem-native",
         "nodejs",
         "nss",
-        "openssh",
         "openssl",
-        "putty",
         "pyca-cryptography",
+        "wolfssl"
+      ]
+    },
+    {
+      "id": "protocol-stacks",
+      "label": "TLS, SSH and IPsec Stacks",
+      "blurb": "The protocol implementations that sit directly on a library: TLS stacks, SSH clients and servers, and IKEv2 daemons. A stack here decides which key exchanges and certificate types a connection can actually use, whatever its library underneath supports.",
+      "components": [
+        "apple-network",
+        "libreswan",
+        "libssh",
+        "openssh",
+        "putty",
         "rustls",
         "s2n-tls",
         "windows-schannel",
         "strongswan",
-        "swift-nio-ssl",
-        "wolfssl"
+        "swift-nio-ssl"
       ]
     },
     {
@@ -1277,7 +1291,7 @@
         "searched": 0,
         "confirmed-absent": 3
       },
-      "category": "libraries"
+      "category": "protocol-stacks"
     },
     {
       "id": "aws-kms",
@@ -2780,6 +2794,15 @@
               "confidence": null,
               "checked_on": "2026-11-08",
               "note": "Patrol 2026-11-08, two passes (GitHub tags: 3.14.1 'Nov 6, 2026', 3.14.0 'Nov 4, 2026', 3.13.0 'Aug 13, 2026'; botan.randombit.net/news.html). News entry for 3.14.1: an FFI version-number bump and a build fix for legacy_ec_point. No post-quantum, TLS group or X.509 item. No cell moves."
+            },
+            {
+              "claim": null,
+              "source": "https://botan.randombit.net/news.html",
+              "url": null,
+              "as_of": "2026-11-06",
+              "confidence": null,
+              "checked_on": "2026-12-17",
+              "note": "Patrol 2026-12-17, two passes: news.html still ends at Botan 3.14.1 (released 2026-11-06); a web search for 3.14.2 or 3.15.0 found neither. Quiet, no cell moves."
             }
           ]
         },
@@ -3722,7 +3745,7 @@
               "url": null,
               "as_of": "2026-09-29",
               "confidence": null,
-              "checked_on": "2026-10-04",
+              "checked_on": "2026-12-17",
               "note": "\"There is no separate post-quantum setting: when TLS 1.3 is enabled and a visitor supports X25519MLKEM768, Cloudflare negotiates it automatically.\" New figures: about 70% of browser-generated visitor traffic and about 15% of origin connections use hybrid ML-KEM. The post adds post-quantum visibility to HTTP Analytics, Log Explorer and Logpush; it changes no default and names no other group."
             },
             {
@@ -3731,7 +3754,7 @@
               "url": null,
               "as_of": "2026-07-03",
               "confidence": null,
-              "checked_on": "2026-10-18",
+              "checked_on": "2026-12-17",
               "note": "Forward lookup 2026-10-18, two passes: the deployed list is unchanged (X25519MLKEM768 Recommended, X25519Kyber768Draft00 Obsolete; page last updated 2026-07-03), so the three pure-group `none` cells stand on the same text. Nothing post-quantum in the blog (RSS, 2026-10-13 to 10-16; the post-quantum tag's newest post is still 2026-10-01) or the developer changelog (RSS, 2026-10-13 to 10-17)."
             },
             {
@@ -3749,7 +3772,7 @@
               "url": null,
               "as_of": "2026-07-03",
               "confidence": null,
-              "checked_on": "2026-11-01",
+              "checked_on": "2026-12-17",
               "note": "Patrol 2026-11-01, two passes (blog RSS, 2026-10-23 to 2026-10-30; developer changelog RSS, 2026-10-28 to 2026-10-30; the PQC page re-read). Quiet. The PQC page is still last updated 2026-07-03 with the same deployed list -- 'X25519MLKEM768 (Recommended)' 0x11ec and 'X25519Kyber768Draft00 (Obsolete)' 0x6399 -- and no pure ML-KEM group, so the three pure-group `none` cells stand. No blog post in the window is post-quantum (newest: '4 real? Tracking exploitation and patching of eMudhra's weak keys' and 'Cloudflare services for private origins is now generally available', both 2026-10-30). The changelog's TLS item, 'Keyless SSL supports TLS 1.3 with ECDSA certificates' (2026-10-30), is about protocol version and certificate type, not key agreement."
             }
           ],
@@ -3785,7 +3808,7 @@
               "url": null,
               "as_of": "2026-07-03",
               "confidence": null,
-              "checked_on": "2026-10-08",
+              "checked_on": "2026-12-17",
               "note": ""
             }
           ],
@@ -3803,7 +3826,7 @@
               "url": null,
               "as_of": "2026-07-03",
               "confidence": null,
-              "checked_on": "2026-10-08",
+              "checked_on": "2026-12-17",
               "note": ""
             }
           ],
@@ -3821,7 +3844,7 @@
               "url": null,
               "as_of": "2026-07-03",
               "confidence": null,
-              "checked_on": "2026-10-08",
+              "checked_on": "2026-12-17",
               "note": ""
             }
           ],
@@ -4710,7 +4733,7 @@
               "url": null,
               "as_of": "2026-11-09",
               "confidence": null,
-              "checked_on": "2026-11-15",
+              "checked_on": "2026-12-17",
               "note": "Patrol R2 2026-11-15, one pass (the release-notes index lists v13.9.9 above 13.9.6; 13.9.7 and 13.9.8 still absent). Release date 2026-11-09, 'Full Release of the 13.9.9 Linux and Windows ISOs'. Post-quantum content, JCE (Java) provider: ML-KEM-512/768/1024 key generation, encapsulation and decapsulation (NSE-64742; not on Java 17 for encap/decap); SLH-DSA key generation, signing and verification with FIPS 205 sets (NSE-64743); ML-DSA seed-only private-key import and extra ML-DSA variants (NSE-78843, firmware 13.8+, PostQuantum feature); client-side public-key import for ML-DSA, ML-KEM, SLH-DSA (NSE-79929). Open firmware issue NSE-70232 (5s only): ML-DSA-44 heavy load can fail with RC_SP_WRONG_PREAMBLE. These are new interfaces to existing firmware algorithms; the ml-dsa, ml-kem and slh-dsa availability cells already stand on firmware 13.8.0 and are not moved. Vendor news pages returned 403 earlier; not re-read."
             }
           ]
@@ -5929,7 +5952,7 @@
               "url": null,
               "as_of": "2026-07-16",
               "confidence": null,
-              "checked_on": "2026-09-26",
+              "checked_on": "2026-12-17",
               "note": "July 16, 2026: \"Cloud KMS supports the following post-quantum computing (PQC) signing algorithms in General Availability: PQ_SIGN_HASH_SLH_DSA_SHA2_128S_SHA256, PQ_SIGN_ML_DSA_44, PQ_SIGN_ML_DSA_65, PQ_SIGN_ML_DSA_87, PQ_SIGN_SLH_DSA_SHA2_128S\". February 21, 2025 was the Public Preview of ML_DSA_65 alone."
             },
             {
@@ -5974,7 +5997,7 @@
               "url": null,
               "as_of": "2026-07-16",
               "confidence": null,
-              "checked_on": "2026-09-26",
+              "checked_on": "2026-12-17",
               "note": "July 16, 2026 GA list includes PQ_SIGN_SLH_DSA_SHA2_128S and the pre-hash PQ_SIGN_HASH_SLH_DSA_SHA2_128S_SHA256."
             },
             {
@@ -6019,7 +6042,7 @@
               "url": null,
               "as_of": "2026-09-23",
               "confidence": null,
-              "checked_on": "2026-10-15",
+              "checked_on": "2026-12-17",
               "note": "Patrol 2026-10-15: the release notes have not moved on this. Newest entry is September 23, 2026 (Cloud EKM external key migration, Preview); the only KEM entry remains September 23, 2025, \"Cloud KMS now supports key encapsulation mechanisms (KEMs) for sharing secrets in Preview\" (ML_KEM_768, ML_KEM_1024, KEM_XWING), and no GA entry for KEMs exists. The GA-versus-Preview conflict with the 2026-07-28 blog stays with the user."
             },
             {
@@ -6064,7 +6087,7 @@
               "url": null,
               "as_of": "2025-09-23",
               "confidence": null,
-              "checked_on": "2026-09-26",
+              "checked_on": "2026-12-17",
               "note": "September 23, 2025: \"Cloud KMS now supports key encapsulation mechanisms (KEMs) for sharing secrets in Preview ... ML_KEM_768, ML_KEM_1024, KEM_XWING\". No later release note moves KEMs to GA."
             },
             {
@@ -7517,6 +7540,22 @@
           ]
         },
         {
+          "version": "4.3.5",
+          "date": "2026-11-11",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-4.3.5-relnotes.txt",
+              "url": null,
+              "as_of": "2026-11-11",
+              "confidence": null,
+              "checked_on": "2026-12-17",
+              "note": "Patrol 2026-12-17: stable-branch point release 4.3.5 on the OpenBSD FTP mirror, stamped 11-Nov-2026 in the directory listing (same stamp as 4.4.1). Its one listed change is a TLS fix for peers sending more than 32 signature algorithms; no key-exchange, ML-KEM or default-group change, so no cell moves. The releases.html header line 'LibreSSL 4.3.5, 4.4.1 (Oct 22nd, 2026)' carries a stale date; the FTP directory is the record. No 4.4.2 or 4.5.0 on the mirror."
+            }
+          ]
+        },
+        {
           "version": "4.4.0",
           "date": "2026-10-22",
           "lts": false,
@@ -8036,7 +8075,7 @@
         "searched": 0,
         "confirmed-absent": 1
       },
-      "category": "libraries"
+      "category": "protocol-stacks"
     },
     {
       "id": "libsodium",
@@ -8268,6 +8307,15 @@
               "confidence": null,
               "checked_on": "2026-11-15",
               "note": "Patrol 2026-11-15 (R4): tags API still ends at 1.0.22-RELEASE (2026-04-09); no 1.0.23 and no release of any kind. Master commits 2026-11-07 to 11-12 are performance and side-channel hardening, plus a 2026-11-11 'ML-DSA: avoid shifts by 31' commit on the ML-DSA code already on master. ML-DSA-44 is still master-only; the `planned` cell stands."
+            },
+            {
+              "claim": null,
+              "source": "https://github.com/jedisct1/libsodium/commits/master.atom",
+              "url": null,
+              "as_of": "2026-12-17",
+              "confidence": null,
+              "checked_on": "2026-12-17",
+              "note": "Patrol 2026-12-17: tags API still ends at 1.0.22-RELEASE (2026-04-09); no 1.0.23 and no release of any kind; a web search for 1.0.23 found none. Master commits 2026-12-16 to 2026-12-17 include 'ML-DSA: don't wipe public values' and 'Don't include ML-DSA in minimal builds', both unreleased. Cell stays planned."
             }
           ],
           "note": "PATROL 2026-10-15: WAS A GAP, NOW `planned`, and the old gap text was wrong by the time it was re-read. From 2026-09-12 this pair said libsodium 'has chosen a post-quantum KEM and not a post-quantum signature' (roadmap: ML-KEM and X-Wing DONE, no signature scheme at any status). On 2026-10-15 ML-DSA-44 landed on master as crypto_sign_mldsa44 -- one parameter set, the smallest, with the context-string API of FIPS 204 and non-deterministic (hedged) signing only after the same-day removal of the deterministic variant. `planned` rather than `experimental` because the scale's experimental means a preview channel or flag a user can run; this is an unreleased branch. Moves to `available` when 1.0.23 ships with it. The roadmap page had not been updated when this was recorded. Fidelity note: the register's x-wing and ml-kem cells say libsodium's post-quantum work is KEM-only; that sentence is now about the released library, not the project's direction."
@@ -8356,6 +8404,15 @@
               "confidence": null,
               "checked_on": "2026-11-01",
               "note": "Patrol 2026-11-01, two passes: still no release after 0.12.2 (GitLab mirror tags: libssh-0.12.2 2026-07-28, libssh-0.12.1 07-16, libssh-0.11.5 07-10, libssh-0.12.0 02-10; libssh.org's only news item is still \"libssh 0.12.2 security release\" of 2026-07-28). No 0.12.3 or 0.13.0."
+            },
+            {
+              "claim": null,
+              "source": "https://gitlab.com/api/v4/projects/libssh%2Flibssh-mirror/repository/tags",
+              "url": null,
+              "as_of": "2026-07-28",
+              "confidence": null,
+              "checked_on": "2026-12-17",
+              "note": "Patrol 2026-12-17, two passes: GitLab mirror tags still end at libssh-0.12.2 (created 2026-07-28); a web search for 0.12.3 or 0.13.0 found no announcement. No cell moves."
             }
           ],
           "note": "`default` on the project's own word -- \"these are now preferred\" is the preference list, which is what this column's default means. THE CAVEAT IS IN THE SAME SENTENCE AND MATTERS: the ML-KEM methods work only on the OpenSSL 3.5+ and libgcrypt backends. libssh builds against several crypto backends, so the same libssh version gives a different answer depending on what it was compiled against -- which is the shape the derives_from machinery exists for, and is recorded here in prose because libssh's backend is a build-time choice this register does not track per build. It also offers three ML-KEM hybrids where OpenSSH offers one, including two over NIST curves."
@@ -8404,7 +8461,7 @@
         "searched": 0,
         "confirmed-absent": 1
       },
-      "category": "libraries"
+      "category": "protocol-stacks"
     },
     {
       "id": "mbedtls",
@@ -10548,6 +10605,15 @@
               "confidence": null,
               "checked_on": "2026-09-26",
               "note": ""
+            },
+            {
+              "claim": null,
+              "source": "https://www.openssh.org/releasenotes.html",
+              "url": null,
+              "as_of": "2026-11-05",
+              "confidence": null,
+              "checked_on": "2026-12-17",
+              "note": "Patrol 2026-12-17, two passes: the release notes still top out at 10.6p2 (2026-11-05, post-quantum line: ssh-mldsa44-ed25519 as an allowed CA signature algorithm); a web search for OpenSSH 10.7 found none. No cell moves."
             }
           ],
           "note": "Patrol 2026-10-15: `default` (was `experimental`, 10.4). The scale's own words for a signature are 'accepted by default in verification paths', and at the 10.6 tag ssh-mldsa44-ed25519 is in the default accepted list for host keys and user keys, and sshd loads an mldsa44-ed25519 host key by default if one exists. What is NOT default: ssh-keygen -t still defaults to ed25519 for user keys, and the algorithm sits last in the preference list, so an ed25519 host key wins where both exist. Also note the name change -- the 10.4 experimental type ssh-mldsa44-ed25519@openssh.com and the 10.6 type ssh-mldsa44-ed25519 are different wire names; keys from 10.4 do not carry over. The algorithm row is composite-ml-dsa (ML-DSA-44 paired with Ed25519, draft-miller-sshm-mldsa44-ed25519-composite-sigs), the only post-quantum signature any SSH component in the register ships. History: 10.4 (2026-07-06) 'add experimental support for a composite post-quantum signature scheme that combines ML-DSA 44 and Ed25519 ... This scheme is not enabled by default'; recording it then required flipping the grid's ssh/composite pair to yes."
@@ -10597,7 +10663,7 @@
         "searched": 0,
         "confirmed-absent": 1
       },
-      "category": "libraries"
+      "category": "protocol-stacks"
     },
     {
       "id": "openssl",
@@ -11339,6 +11405,15 @@
               "confidence": null,
               "checked_on": "2026-11-01",
               "note": "Patrol 2026-11-01, three passes, quiet: latest.html \"Currently this is 0.85, released on 2026-08-16.\"; changes.html still tops out at 0.85 (2026-08-16) with no 0.86 or snapshot notes; sources.debian.org still carries 0.85-3 (forky, sid) as its newest PuTTY. No release in the window, so the 2026-10-25 default-order reading from the 0.85 source stands unchanged and the available -> default question (ruling 22) is still open."
+            },
+            {
+              "claim": null,
+              "source": "https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html",
+              "url": null,
+              "as_of": "2026-08-16",
+              "confidence": null,
+              "checked_on": "2026-12-17",
+              "note": "Patrol 2026-12-17, two passes: latest.html still reads 'Currently this is 0.85, released on 2026-08-16'; a web search for a 0.86 announcement found none (announcements moved to the releases.rss feed after 0.85). No cell moves; the available-to-default question is unchanged."
             }
           ],
           "note": "HYBRID ONLY, BY POLICY, and the project says why in the same breath: the classical half runs in parallel and both outputs are hashed, so a break in the lattice half is not fatal. `available` rather than `default` because the page read does not state where the ML-KEM hybrids sit in PuTTY's key exchange preference order, and this register does not infer a default from the presence of a feature -- see the gap below. PuTTY shipped an NTRU Prime hybrid in 0.78, which predates most of the libraries in this register; that algorithm has no row here. WHAT WOULD SHARPEN THIS CELL: whether the ML-KEM hybrids sit at the top of PuTTY's key exchange preference order, which is the difference between `available` and `default` and so between a feature and a deployment. That belongs here rather than in the gap list -- a gap is a pair nobody has answered, not an answer somebody wants to be more precise about, and the validator enforces the distinction."
@@ -11387,7 +11462,7 @@
         "searched": 0,
         "confirmed-absent": 1
       },
-      "category": "libraries"
+      "category": "protocol-stacks"
     },
     {
       "id": "pyca-cryptography",
@@ -12315,7 +12390,7 @@
         "searched": 0,
         "confirmed-absent": 0
       },
-      "category": "libraries"
+      "category": "protocol-stacks"
     },
     {
       "id": "s2n-tls",
@@ -12792,7 +12867,7 @@
         "searched": 0,
         "confirmed-absent": 0
       },
-      "category": "libraries"
+      "category": "protocol-stacks"
     },
     {
       "id": "strongswan",
@@ -12917,7 +12992,7 @@
         "searched": 0,
         "confirmed-absent": 0
       },
-      "category": "libraries"
+      "category": "protocol-stacks"
     },
     {
       "id": "swift-nio-ssl",
@@ -13266,7 +13341,7 @@
         "searched": 0,
         "confirmed-absent": 0
       },
-      "category": "libraries"
+      "category": "protocol-stacks"
     },
     {
       "id": "thales-luna",
@@ -13981,7 +14056,7 @@
               "url": null,
               "as_of": "2026-05-20",
               "confidence": null,
-              "checked_on": "2026-11-01",
+              "checked_on": "2026-12-17",
               "note": "Planned-cell re-check, patrol 2026-11-01, two passes: the live page's updated_at is still 2026-05-20T22:35 (ms.date 2026-05-12, git_commit_id 29e46330) and the table still reads ML-DSA Available (Phase 1), ML-KEM / Composite ML-DSA / Composite ML-KEM Planned (Phase 2); server requirement still KB5087539. The public mirror's ad-cs folder has no commit after 2026-10-02 (\"New AD CS articles and TOC update (#8448)\"). Windows Server 2025's only update in the window is the out-of-band KB5134137 (2026-10-26, build 26100.33674): a refreshed trusted-root certificate payload for devices without CTL updates (with a pointer to Microsoft's response to compromised eMudhra CA keys) -- trust store, not AD CS issuance. The PQC blog's one new post (2026-10-28, larger PQC keys breaking software assumptions) says nothing about AD CS."
             }
           ],
@@ -14008,7 +14083,7 @@
               "url": null,
               "as_of": "2026-05-20",
               "confidence": null,
-              "checked_on": "2026-11-01",
+              "checked_on": "2026-12-17",
               "note": "Planned-cell re-check, patrol 2026-11-01: page updated_at still 2026-05-20; Composite ML-DSA still \"Planned (Phase 2)\". See the ml-kem/x509 cell's evidence of the same date for the update-history read."
             }
           ],
@@ -14329,7 +14404,7 @@
               "url": null,
               "as_of": "2026-05-30",
               "confidence": null,
-              "checked_on": "2026-11-01",
+              "checked_on": "2026-12-17",
               "note": "Patrol 2026-11-01, two passes, quiet: live page updated_at still 2026-05-30T05:10 (git_commit_id abfb06b0); wording unchanged -- ML-KEM and ML-DSA \"Support for this algorithm begins with Windows 11, version 24H2\"; Composite-ML-DSA and Composite-ML-KEM still \"part of a prerelease product ... available in pre-release versions of the Windows Insider Preview\"; SLH-DSA, LMS and XMSS still \"not currently implemented by the default CNG provider\". Windows updates in the window: out-of-band KB5134133 (Windows 11, 2026-10-26) and KB5134137 (Server 2025, 2026-10-26), trusted-root payload only; previews KB5127936 / KB5127653 (2026-10-28), whose only CNG item is a TPM AIK certificate enrollment hang with a misbehaving non-Microsoft CNG provider. No algorithm added or removed."
             }
           ],
@@ -14492,7 +14567,7 @@
               "url": null,
               "as_of": "2026-10-20",
               "confidence": null,
-              "checked_on": "2026-11-01",
+              "checked_on": "2026-12-17",
               "note": "Patrol 2026-11-01: x25519_mlkem768 is still in the page's \"supported by the Microsoft Schannel Provider, but are not enabled by default\" table (TLS 1.3, legacy FIPS mode No); the default list is still curve25519, nistP256, nistP384. Still opt-in; no KB in the window changes it."
             }
           ],
@@ -14573,7 +14648,7 @@
               "url": null,
               "as_of": "2026-10-20",
               "confidence": null,
-              "checked_on": "2026-11-01",
+              "checked_on": "2026-12-17",
               "note": "Patrol 2026-11-01, two passes, nothing moved. The page is unchanged since 2026-10-20 (updated_at 2026-10-20T16:37:00Z, git_commit_id 1ce44cf4, ms.date 2026-05-20): enabled by default curve25519, nistP256, nistP384; not enabled by default x25519_mlkem768, secp256r1_mlkem768, secp384r1_mlkem1024, mlkem512, mlkem768, mlkem1024 (each TLS 1.3, legacy FIPS mode No) and the classical tail. The Insider note is still verbatim \"NEW post-quantum ML-KEM groups are now available in the latest Windows Insider Preview builds for Windows 11 client and Windows Server 2025\" with minimum builds 26100.8514, 28000.2173 and 29550 -- the documentation conflict with the GA KBs (ruling 21) is unchanged. Updates in the window: Windows 11 out-of-band KB5134133 (2026-10-26, 26300/26200/26100.9725) and Server 2025 out-of-band KB5134137 (2026-10-26, 26100.33674) carry a refreshed trusted-root payload only; the 2026-10-28 previews KB5127936 (26300/26200.9818) and KB5127653 (28000.3365) have no TLS, Schannel or ML-KEM item. Microsoft's PQC blog posted once (2026-10-28, \"When Bigger PQC Keys and Signatures Break Software Assumptions\"): the author enabled a hybrid group on a Server 2025 VM and says \"Schannel in Windows, which handles TLS, performed flawlessly handling the larger TLS message sizes\" -- no group, KB or default change. Patch Tuesday is 2026-11-10, outside this window."
             }
           ],
@@ -14618,7 +14693,7 @@
               "url": null,
               "as_of": "2026-10-20",
               "confidence": null,
-              "checked_on": "2026-11-01",
+              "checked_on": "2026-12-17",
               "note": "Patrol 2026-11-01: page unchanged since the 2026-10-20 republication (updated_at 2026-10-20T16:37, git_commit_id 1ce44cf4); mlkem1024 row as before. See the mlkem768 cell's evidence of the same date."
             }
           ],
@@ -14694,7 +14769,7 @@
         "searched": 0,
         "confirmed-absent": 1
       },
-      "category": "libraries"
+      "category": "protocol-stacks"
     },
     {
       "id": "wolfssl",
@@ -14769,6 +14844,15 @@
               "confidence": null,
               "checked_on": "2026-11-01",
               "note": "Patrol 2026-11-01, four passes, quiet on releases: GitHub releases still end at v5.9.4-stable (2026-09-25); tags above it are only WCv5.2.4-KRNL-CHKIN-r13 (2026-09-28) and -r14 (2026-10-06), FIPS kernel-module check-in tags, not releases; wolfssl.com's blog from 2026-10-24 to 2026-10-30 announces no 5.9.5 or 5.10 (items: wolfPKCS11 2.2.0 released 2026-10-28, three wolfSSH vulnerability disclosures CVE-2026-81535 / -83742 / -84897, FIPS-tested socat, wolfBoot ports, Yocto/OpenWRT RAM). The vulnerabilities page's newest wolfSSL entries are still the ten fixed in 5.9.4 (CVE-2026-93302 down to CVE-2026-94418, none post-quantum); its post-quantum entries are unchanged (CVE-2026-10097, -6330, -7531 fixed 5.9.2; -5460, -5194 fixed 5.9.1; -3503 fixed 5.9.0), so the ML-KEM CVE question (ruling 6) has no new evidence. Master, unreleased: PR 11434 \"ISO 19790 Zeroization for v7\" (merged about 2026-10-29, label \"For FIPS v7 Module\", \"Related to FIPS v7.0.0 module prep for submission\") zeroizes key material across hash, AES, RSA, ECC, EdDSA, ML-KEM, ML-DSA, SLH-DSA, LMS/XMSS, KDF and RNG \"inside the FIPS v7 module\" -- the vendor's own code confirming the v7.0.0 PQC module is still being prepared for submission, which is what the ml-kem/ml-dsa fips `planned` cells say. Also merged 2026-10-29/30: #11180 linuxkm PQC glue, #11617 PQ benchmark verbosity, #11571 ML-DSA verify result on error. No cell changes until a release ships."
+            },
+            {
+              "claim": null,
+              "source": "https://api.github.com/repos/wolfSSL/wolfssl/releases",
+              "url": null,
+              "as_of": "2026-09-27",
+              "confidence": null,
+              "checked_on": "2026-12-17",
+              "note": "Patrol 2026-12-17, two passes: the releases API (newest first) still lists v5.9.4-stable, published 2026-09-27, then v5.9.2-stable; a web search for 5.9.5 or 5.10.0 found no such release. wolfssl.com's blog, read for 2026-12-08 to 2026-12-17, has posts that name 5.9.4 for features (ML-KEM AVX-512, AES-GCM-SIV) and posts on Merkle Tree Certificates and low-memory PQC, none announcing a new version. No cell moves."
             }
           ]
         },

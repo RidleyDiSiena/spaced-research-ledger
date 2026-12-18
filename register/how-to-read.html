@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Read the Tables | PQC Readiness Register</title>
+  <meta name="description" content="The status scale, what the counts mean, and what an empty cell says.">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/console.css">
+  <script>(function(){var t="blue";try{var s=localStorage.getItem("srl-theme");if(s==="blue"||s==="classic")t=s}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
+  <script src="../assets/menu.js" defer></script>
+  <script src="../assets/rail.js" defer></script>
+</head>
+<body class="wide">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="Site menu"><a href="../index.html">SRL Home</a></nav>
+<div class="pane">
+<header class="masthead">
+  <div class="bar" aria-hidden="true"><i class="elbow"></i><i class="seg b"></i><i class="seg"></i></div>
+  <span class="thm" id="theme" role="group" aria-label="Theme"><button type="button" data-t="blue" aria-pressed="true" title="Console blue (default)">Blue</button><button type="button" data-t="classic" aria-pressed="false" title="Classic console colours">Classic</button></span>
+</header>
+
+<main>
+  <div class="titleblock">
+    <h1>How to Read the Tables</h1>
+    <p class="standfirst">The status scale, what the counts mean, and what an empty cell says.</p>
+    <p class="updated">43 components in the register</p>
+  </div>
+
+
+  <article class="prose">
+<p>Each family column shows the highest standing any member algorithm
+reaches in the family’s headline capability. Open a component for every
+row and its evidence. The scale, lowest first:</p>
+<ul>
+<li><span class="st st-none">none</span> A source states the component
+does not support it, or has decided not to. Not the same as unknown:
+this needs a citation too.</li>
+<li><span class="st st-planned">planned</span> Announced, roadmapped, or
+in an open pull request or draft release note. Nothing a user can run
+yet.</li>
+<li><span class="st st-experimental">experimental</span> Runnable but
+gated: a build flag, an unstable feature, a preview or beta channel, a
+separate provider or plugin that the project itself ships or
+endorses.</li>
+<li><span class="st st-available">available</span> Shipped in a general
+release, usable through the normal API or configuration, but not
+selected unless the user asks for it.</li>
+<li><span class="st st-default">default</span> On without configuration
+in the capability’s own context (see capabilities.yaml). For a TLS key
+exchange this means offered in the default group list; for a signature
+it means accepted by default in verification paths; for a FIPS module it
+means inside the validated boundary.</li>
+<li><span class="st st-unknown">unknown</span> No cited cell and no gap
+recorded – the question has not been asked.</li>
+<li><abbr class="st-na" title="Not a real question -- An example: a TLS named group is not a certificate key type.">n/a</abbr>
+Not a real question: a combination nobody would build, such as a
+composite signature over SSH or a TLS named group in a certificate. The
+reason is on the cell; the pairs are declared once, for every component,
+in the register’s vocabulary.</li>
+<li><span class="st st-derived">available · via OpenSSL</span> An answer
+this component does not hold: its upstream’s, as of the version this one
+carries. Greyed because it is borrowed, and labelled with where from –
+the day the upstream ships something new, this does not follow until the
+component rebuilds.</li>
+</ul>
+<p><strong>Answered</strong> is a fraction now, and the denominator is
+the honest part. It counts only the questions a component can actually
+be asked: its kind’s capabilities against the algorithm rows, minus
+every pair the register marks not a real question – a composite
+signature over SSH, a TLS group in a certificate. The numerator is cells
+backed by a cited source plus absences somebody searched for and
+confirmed, because a checked absence is knowledge too. Answers INHERITED
+from an upstream are shown separately and deliberately not counted: they
+are real, but they are not this component’s. <strong>Open</strong>
+counts the questions still being worked.</p>
+<p>Across the whole register that is <strong>362 of 1577</strong>, or
+22%. This figure was withheld until 2026-09-14, because the earlier
+denominator counted combinations nobody would build and so reported the
+register as far emptier than it was. A fraction against a meaningless
+denominator is worse than no fraction at all: it is the first number a
+reader disbelieves, and they would have been right to.</p>
+<p>An empty cell says what was done about it: <span
+class="st st-notchecked">not checked</span> nobody has looked; <span
+class="st st-searching">searching, 1 of 2 passes</span> a pass is done,
+not yet the second; <span class="st st-absent">none found
+2026-01-01</span> searched to completion and came back empty, with the
+artifacts named on the component page. A completed search older than 90
+days is marked for recheck.</p>
+<p>Every chip states its own meaning in words, so the colour is a
+shortcut rather than the message: the table reads the same in greyscale,
+in print, and to a reader who does not separate the hues.</p>
+  </article>
+
+
+  <nav class="pager" aria-label="Parts">
+    <a class="pager-up" href="index.html"><span>Up</span>PQC Readiness Register</a>
+  </nav>
+</main>
+
+<footer class="colophon">
+  <p>Every statement is cited to a public source.
+     The ledger takes no editorial position and endorses no product.</p>
+</footer>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Merkle Tree Certificates: Testing Progress | Spaced Research Ledger</title>
+  <meta name="description" content="Status of Merkle Tree Certificates for public-trust TLS: backers, testing, expected timing.">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/console.css">
+  <script>(function(){var t="blue";try{var s=localStorage.getItem("srl-theme");if(s==="blue"||s==="classic")t=s}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
+  <script src="../assets/menu.js" defer></script>
+  <script src="../assets/rail.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<nav class="rail" id="rail" aria-label="Site menu"><a href="../index.html">SRL Home</a></nav>
+<div class="pane">
+<header class="masthead">
+  <div class="bar" aria-hidden="true"><i class="elbow"></i><i class="seg b"></i><i class="seg"></i></div>
+  <span class="thm" id="theme" role="group" aria-label="Theme"><button type="button" data-t="blue" aria-pressed="true" title="Console blue (default)">Blue</button><button type="button" data-t="classic" aria-pressed="false" title="Classic console colours">Classic</button></span>
+</header>
+
+<main>
+  <div class="titleblock">
+    <h1>Merkle Tree Certificates: Testing Progress</h1>
+    <p class="standfirst"><a href="index.html">Overview</a> &middot; <a href="backers.html">Who Is Backing It</a> &middot; <a href="standards.html">IETF and Specifications</a> &middot; <a href="forum.html">CA/Browser Forum</a> &middot; <a href="rollout.html">Rollout Timeline</a> &middot; <a href="testing.html">Testing Progress</a></p>
+    <p class="updated">Last updated: 2026-12-17</p>
+  </div>
+
+
+  <article class="prose">
+<p><em>An experimental, AI-driven status page from SRL, rebuilt from
+public sources each week. AI makes mistakes: check the linked source
+before relying on any statement. Dates are plans unless stated
+otherwise.</em></p>
+<h2 id="what-is-in-testing-right-now">What is in testing right now</h2>
+<ul>
+<li><strong>Chrome test root store</strong> (Canary 152+, flags
+<code>verify-mtcs</code> and <code>test-root-store</code>). Open to
+anyone running a Chrome-included root CA or CT log; requests processed
+since 31 Jul; testing page updated 7 Dec. Supports standalone and
+landmark-relative MTCs. Test keys cannot be reused in production. (<a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">Chrome
+testing</a>)</li>
+<li><strong>TrustAsia</strong> public test issuer. (<a
+href="https://postquantum.com/security-pqc/trustasia-mtc-chrome-test-root/">postquantum.com</a>)</li>
+<li><strong>Let’s Encrypt (Boulder)</strong>: MTC issuance code landing
+through 14 Oct; staging planned. (<a
+href="../cabforum/05-revocation-and-transparency.html">CA/Browser Forum
+Tracker, part 5</a>)</li>
+<li><strong>Cloudflare</strong>: the Chrome experiment wound down in
+Aug; its CA and mirroring cosigners are being built. (<a
+href="https://blog.cloudflare.com/pq-ca-with-mtcs/">Cloudflare
+blog</a>)</li>
+<li><strong>Specs</strong>: IETF PLANTS draft -09 (2 Dec), in WG Last
+Call since 11 Dec (<a
+href="https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/">datatracker</a>);
+C2SP tagged the supporting log specs (tiles, mirrors, cosignatures,
+checkpoints, witnesses) on 7 Oct. (<a
+href="../cabforum/05-revocation-and-transparency.html">CA/Browser Forum
+Tracker, part 5</a>)</li>
+<li><strong>Private PKI</strong>: Chrome 150+ accepts ML-DSA in private
+hierarchies, so non-MTC post-quantum X.509 can be tried locally. This
+does not reach the public root store. (<a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/faq/">Chrome
+FAQ</a>)</li>
+</ul>
+<h2 id="who-is-running-it">Who Is Running It</h2>
+<p>Every participant with MTC code or a test environment you can run or
+read today, from any role. A library showing only here is early; one in
+a release is further on. All of them, with the ones not yet working on
+it, are on the <a href="../register/mtc-readiness.html">readiness
+page</a>.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Who</th>
+<th>Status</th>
+<th>What</th>
+<th>Since</th>
+<th>Last checked</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../register/mtc-readiness.html#mtc-chrome">Chrome</a></td>
+<td><span class="st st-experimental">experimental</span></td>
+<td>Runs the phase 1 MTC experiment: a Chrome Canary test root store
+behind the verify-mtcs and test-root-store flags, with test issuers
+(TrustAsia, DigiCert, NAVER Cloud) open to CA and CT log operators.</td>
+<td>2026-07-31</td>
+<td>2026-12-17</td>
+<td><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">1</a></td>
+</tr>
+<tr>
+<td><a href="../register/bouncycastle-java.html">Bouncy Castle
+(Java)</a></td>
+<td><span class="st st-available">available</span></td>
+<td>Bouncy Castle’s Java library ships an MTC package (cert.plants) with
+MTC CA, cosigner and validator classes in its released 1.87 Javadoc;
+whether it is marked experimental was not checked.</td>
+<td>–</td>
+<td>2026-12-17</td>
+<td><a
+href="https://downloads.bouncycastle.org/java/docs/bcpkix-jdk18on-javadoc/org/bouncycastle/cert/plants/package-summary.html">1</a></td>
+</tr>
+<tr>
+<td><a href="../register/boringssl.html">BoringSSL</a></td>
+<td><span class="st st-experimental">experimental</span></td>
+<td>Google’s BoringSSL has MTC verification code on main (Merkle
+inclusion proofs, standalone MTC verification and draft-07 updates),
+with the draft-07 flag removed in November 2026; no released build is
+named.</td>
+<td>2025-09-09</td>
+<td>2026-12-17</td>
+<td><a
+href="https://github.com/google/boringssl/commit/f53c8ff1a32f280a62bd65b6c9b70f2fcabb970a">1</a>
+<a
+href="https://boringssl.googlesource.com/boringssl.git/+/f89068d3030374395c4b070838d1f4d9bbef5465">2</a>
+<a href="https://github.com/google/boringssl">3</a></td>
+</tr>
+<tr>
+<td><a href="../register/openssl.html">OpenSSL</a></td>
+<td><span class="st st-experimental">experimental</span></td>
+<td>OpenSSL merged an MTC and TLS Trust Anchor Identifiers feature
+branch, with follow-up PRs on draft references and MTC callbacks still
+open; no release includes it.</td>
+<td>2026-09-27</td>
+<td>2026-12-17</td>
+<td><a href="https://github.com/openssl/openssl/pull/33014">1</a> <a
+href="https://github.com/openssl/openssl/pull/34444">2</a></td>
+</tr>
+<tr>
+<td><a href="../register/cloudflare-edge.html">Cloudflare (edge and
+CA)</a></td>
+<td><span class="st st-experimental">experimental</span></td>
+<td>Cloudflare ran a Chrome Beta bootstrap MTC experiment serving MTCs
+to 50 percent of Beta 146 users for selected free-plan domains (wound
+down August 2026), and is building an MTC CA and mirroring cosigners
+targeting early 2027.</td>
+<td>2025-06-10</td>
+<td>2026-12-17</td>
+<td><a href="https://blog.cloudflare.com/pq-ca-with-mtcs/">1</a> <a
+href="https://github.com/cloudflare/azul/pull/48">2</a></td>
+</tr>
+<tr>
+<td><a
+href="../register/mtc-readiness.html#mtc-letsencrypt-boulder">Let’s
+Encrypt (Boulder)</a></td>
+<td><span class="st st-experimental">experimental</span></td>
+<td>Let’s Encrypt’s Boulder has MTC code merged (an MTC CA service and a
+standalone MTC endpoint); a staging environment issuing MTCs is targeted
+for late 2026 and not yet confirmed live.</td>
+<td>2026-06-03</td>
+<td>2026-12-17</td>
+<td><a href="https://github.com/letsencrypt/boulder/pull/8776">1</a> <a
+href="https://github.com/letsencrypt/boulder/pull/9102">2</a> <a
+href="https://letsencrypt.org/2026/06/03/pq-certs">3</a></td>
+</tr>
+<tr>
+<td><a href="../register/nginx.html">nginx</a></td>
+<td><span class="st st-experimental">experimental</span></td>
+<td>An nginx-acme request for MTC support was opened 16 Dec 2026; a
+maintainer-side reply says a standalone MTC can be issued and loaded by
+nginx for TLS, with no commitment to full support.</td>
+<td>2026-12-16</td>
+<td>2026-12-17</td>
+<td><a href="https://github.com/nginx/nginx-acme/issues/248">1</a></td>
+</tr>
+<tr>
+<td><a
+href="../register/mtc-readiness.html#mtc-cloudflare-ca">Cloudflare
+(public MTC CA)</a></td>
+<td><span class="st st-experimental">experimental</span></td>
+<td>Ran a live MTC bootstrap experiment with Chrome Beta 146 that ended
+in August 2026, and is building its own public CA with MTC issuance
+aimed at Chrome’s quantum-resistant root store in early 2027.</td>
+<td>–</td>
+<td>2026-12-17</td>
+<td><a href="https://blog.cloudflare.com/pq-ca-with-mtcs/">1</a> <a
+href="https://blog.cloudflare.com/bootstrap-mtc/">2</a></td>
+</tr>
+<tr>
+<td><a
+href="../register/mtc-readiness.html#mtc-digicert">DigiCert</a></td>
+<td><span class="st st-experimental">experimental</span></td>
+<td>Is listed as a public test issuer of experimental MTCs in Chrome’s
+test root store and says it is beta-testing MTCs in the Chrome
+Quantum-resistant Root Program, with an open-source MTC Playground for
+local learning.</td>
+<td>–</td>
+<td>2026-12-17</td>
+<td><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">1</a>
+<a
+href="https://www.digicert.com/blog/what-are-merkle-tree-certificates">2</a>
+<a
+href="https://www.digicert.com/blog/digicert-mtc-playground">3</a></td>
+</tr>
+<tr>
+<td><a
+href="../register/mtc-readiness.html#mtc-naver-cloud-trust-services">NAVER
+Cloud Trust Services</a></td>
+<td><span class="st st-experimental">experimental</span></td>
+<td>Is listed as a public test issuer of experimental MTCs in Chrome’s
+MTC test root store.</td>
+<td>–</td>
+<td>2026-12-17</td>
+<td><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">1</a></td>
+</tr>
+<tr>
+<td><a
+href="../register/mtc-readiness.html#mtc-trustasia">TrustAsia</a></td>
+<td><span class="st st-experimental">experimental</span></td>
+<td>Is a public test issuer in Chrome’s MTC test root store, after
+filing a test MTC CA operator request on July 24 2026 that uses
+TrustAsia’s CT log shards.</td>
+<td>2026-07-24</td>
+<td>2026-12-17</td>
+<td><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">1</a>
+<a
+href="https://postquantum.com/security-pqc/trustasia-mtc-chrome-test-root/">2</a></td>
+</tr>
+<tr>
+<td><a
+href="../register/mtc-readiness.html#mtc-bwesterb-mtc-go">bwesterb Go
+implementation of MTC (github.com/bwesterb/mtc)</a></td>
+<td><span class="st st-experimental">experimental</span></td>
+<td>A personal Go implementation with CA, mirror and verification code
+that is based on an outdated pre-photosynthesis draft and has no TLS or
+ACME integration yet.</td>
+<td>–</td>
+<td>2026-12-17</td>
+<td><a href="https://github.com/bwesterb/mtc">1</a></td>
+</tr>
+<tr>
+<td><a
+href="../register/mtc-readiness.html#mtc-chrome-mtc-test-root-store">Chrome
+MTC test root store (CQRP testing)</a></td>
+<td><span class="st st-experimental">experimental</span></td>
+<td>Chrome’s test root store for MTCs is accepting test requests since
+July 31 2026 and runs only in Chrome 152 or later behind the verify-mtcs
+and test-root-store flags.</td>
+<td>2026-07-31</td>
+<td>2026-12-17</td>
+<td><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">1</a>
+<a
+href="https://groups.google.com/a/chromium.org/g/mtcs/c/vGcZyAM4ra8">2</a></td>
+</tr>
+</tbody>
+</table>
+  </article>
+
+
+  <nav class="pager" aria-label="Parts">
+    <a class="pager-up" href="index.html"><span>Up</span>Merkle Tree Certificates</a>
+  </nav>
+</main>
+
+<footer class="colophon">
+  <p>Every statement is cited to a public source.
+     The ledger takes no editorial position and endorses no product.</p>
+</footer>
+</div>
+</div>
+</body>
+</html>

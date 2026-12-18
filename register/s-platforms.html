@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Platforms and Edge | PQC Readiness Register</title>
+  <meta name="description" content="The systems and intermediaries between an application and the wire: operating system cryptographic stacks, the proxies and load balancers that terminate TLS…">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/console.css">
+  <script>(function(){var t="blue";try{var s=localStorage.getItem("srl-theme");if(s==="blue"||s==="classic")t=s}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
+  <script src="../assets/menu.js" defer></script>
+  <script src="../assets/rail.js" defer></script>
+</head>
+<body class="wide">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="Site menu"><a href="../index.html">SRL Home</a></nav>
+<div class="pane">
+<header class="masthead">
+  <div class="bar" aria-hidden="true"><i class="elbow"></i><i class="seg b"></i><i class="seg"></i></div>
+  <span class="thm" id="theme" role="group" aria-label="Theme"><button type="button" data-t="blue" aria-pressed="true" title="Console blue (default)">Blue</button><button type="button" data-t="classic" aria-pressed="false" title="Classic console colours">Classic</button></span>
+</header>
+
+<main>
+  <div class="titleblock">
+    <h1>Platforms and Edge</h1>
+    <p class="standfirst">The systems and intermediaries between an application and the wire: operating system cryptographic stacks, the proxies and load balancers that terminate TLS, and the tooling that issues certificates. A component here can enable post-quantum protection for software that knows nothing about it.</p>
+    <p class="updated">8 components &middot; 3 not re-read in 35 days</p>
+  </div>
+
+
+  <article class="prose">
+<div class="tablewrap" role="region" tabindex="0" aria-label="Platforms and Edge, scrollable table"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Kind</th>
+<th>KEM</th>
+<th>Hybrid key exchange</th>
+<th>Pure ML-KEM key exchange</th>
+<th>Signatures</th>
+<th>Composite signatures</th>
+<th>Stateful hash-based signatures</th>
+<th>Answered</th>
+<th>Open</th>
+<th>Last checked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Component"><a href="windows-adcs.html">AD CS</a></td>
+<td data-label="Kind">pki-tool</td>
+<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
+<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
+<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
+<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Composite signatures"><span class="st st-planned">planned</span></td>
+<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Answered">4 of 8</td>
+<td data-label="Open">–</td>
+<td data-label="Last checked">2026-12-17</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="apple-cryptokit.html">Apple CryptoKit and
+corecrypto</a></td>
+<td data-label="Kind">os</td>
+<td data-label="KEM"><span class="st st-available">available</span></td>
+<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
+<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
+<td data-label="Signatures"><span class="st st-available">available</span></td>
+<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Stateful hash-based signatures"><span class="st st-none">none</span></td>
+<td data-label="Answered">5 of 42</td>
+<td data-label="Open">2</td>
+<td data-label="Last checked">2026-11-01 (stale)</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="cloudflare-edge.html">Cloudflare edge</a></td>
+<td data-label="Kind">tls-terminator</td>
+<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
+<td data-label="Hybrid key exchange"><span class="st st-default">default</span></td>
+<td data-label="Pure ML-KEM key exchange"><span class="st st-none">none</span></td>
+<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Answered">5 of 11</td>
+<td data-label="Open">–</td>
+<td data-label="Last checked">2026-12-17</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="haproxy.html">HAProxy</a></td>
+<td data-label="Kind">tls-terminator</td>
+<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
+<td data-label="Hybrid key exchange"><span class="st st-available">available</span></td>
+<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
+<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Answered">5 of 11 · 5 inherited</td>
+<td data-label="Open">1</td>
+<td data-label="Last checked">2026-12-06</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="nginx.html">nginx</a></td>
+<td data-label="Kind">tls-terminator</td>
+<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
+<td data-label="Hybrid key exchange"><span class="st st-available">available</span></td>
+<td data-label="Pure ML-KEM key exchange"><span class="st st-available">available</span></td>
+<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Answered">4 of 11 · 5 inherited</td>
+<td data-label="Open">1</td>
+<td data-label="Last checked">2026-12-13</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="rhel-crypto-policies.html">RHEL system-wide
+crypto-policies</a></td>
+<td data-label="Kind">os</td>
+<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
+<td data-label="Hybrid key exchange"><span class="st st-default">default</span></td>
+<td data-label="Pure ML-KEM key exchange"><span class="st st-experimental">experimental</span></td>
+<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Answered">5 of 42</td>
+<td data-label="Open">–</td>
+<td data-label="Last checked">2026-11-01 (stale)</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="windows-cng.html">Windows CNG</a></td>
+<td data-label="Kind">os</td>
+<td data-label="KEM"><span class="st st-available">available</span></td>
+<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
+<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
+<td data-label="Signatures"><span class="st st-available">available</span></td>
+<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Stateful hash-based signatures"><span class="st st-none">none</span></td>
+<td data-label="Answered">8 of 42</td>
+<td data-label="Open">–</td>
+<td data-label="Last checked">2026-12-17</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="windows-capi2.html">Windows CryptoAPI (CAPI2)</a></td>
+<td data-label="Kind">os</td>
+<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
+<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
+<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
+<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Composite signatures"><span class="st st-available">available</span></td>
+<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Answered">3 of 42</td>
+<td data-label="Open">–</td>
+<td data-label="Last checked">2026-11-01 (stale)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Open a component for every cell and its evidence. The scale is
+explained on <a href="how-to-read.html">How to read the tables</a>.</p>
+  </article>
+
+
+  <nav class="pager" aria-label="Parts">
+    <a class="pager-up" href="index.html"><span>Up</span>PQC Readiness Register</a>
+  </nav>
+</main>
+
+<footer class="colophon">
+  <p>Every statement is cited to a public source.
+     The ledger takes no editorial position and endorses no product.</p>
+</footer>
+</div>
+</div>
+</body>
+</html>

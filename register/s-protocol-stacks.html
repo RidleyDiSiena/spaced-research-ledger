@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TLS, SSH and IPsec Stacks | PQC Readiness Register</title>
+  <meta name="description" content="The protocol implementations that sit directly on a library: TLS stacks, SSH clients and servers, and IKEv2 daemons. A stack here decides which key exchanges…">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/console.css">
+  <script>(function(){var t="blue";try{var s=localStorage.getItem("srl-theme");if(s==="blue"||s==="classic")t=s}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
+  <script src="../assets/menu.js" defer></script>
+  <script src="../assets/rail.js" defer></script>
+</head>
+<body class="wide">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="Site menu"><a href="../index.html">SRL Home</a></nav>
+<div class="pane">
+<header class="masthead">
+  <div class="bar" aria-hidden="true"><i class="elbow"></i><i class="seg b"></i><i class="seg"></i></div>
+  <span class="thm" id="theme" role="group" aria-label="Theme"><button type="button" data-t="blue" aria-pressed="true" title="Console blue (default)">Blue</button><button type="button" data-t="classic" aria-pressed="false" title="Classic console colours">Classic</button></span>
+</header>
+
+<main>
+  <div class="titleblock">
+    <h1>TLS, SSH and IPsec Stacks</h1>
+    <p class="standfirst">The protocol implementations that sit directly on a library: TLS stacks, SSH clients and servers, and IKEv2 daemons. A stack here decides which key exchanges and certificate types a connection can actually use, whatever its library underneath supports.</p>
+    <p class="updated">10 components &middot; 1 not re-read in 35 days</p>
+  </div>
+
+
+  <article class="prose">
+<div class="tablewrap" role="region" tabindex="0" aria-label="TLS, SSH and IPsec Stacks, scrollable table"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Kind</th>
+<th>KEM</th>
+<th>Hybrid key exchange</th>
+<th>Pure ML-KEM key exchange</th>
+<th>Signatures</th>
+<th>Composite signatures</th>
+<th>Stateful hash-based signatures</th>
+<th>Answered</th>
+<th>Open</th>
+<th>Last checked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Component"><a href="apple-network.html">Apple Network framework and
+URLSession</a></td>
+<td data-label="Kind">tls-stack</td>
+<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
+<td data-label="Hybrid key exchange"><span class="st st-default">default</span></td>
+<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
+<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Answered">4 of 30</td>
+<td data-label="Open">–</td>
+<td data-label="Last checked">2026-11-01 (stale)</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="libreswan.html">Libreswan</a></td>
+<td data-label="Kind">ipsec-stack</td>
+<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
+<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
+<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
+<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Answered">2 of 5</td>
+<td data-label="Open">–</td>
+<td data-label="Last checked">2026-11-22</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="libssh.html">libssh</a></td>
+<td data-label="Kind">ssh-stack</td>
+<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
+<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
+<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
+<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Answered">2 of 8</td>
+<td data-label="Open">–</td>
+<td data-label="Last checked">2026-12-17</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="openssh.html">OpenSSH</a></td>
+<td data-label="Kind">ssh-stack</td>
+<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
+<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
+<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
+<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Answered">4 of 8</td>
+<td data-label="Open">–</td>
+<td data-label="Last checked">2026-12-17</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="putty.html">PuTTY</a></td>
+<td data-label="Kind">ssh-stack</td>
+<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
+<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
+<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
+<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Answered">2 of 8</td>
+<td data-label="Open">–</td>
+<td data-label="Last checked">2026-12-17</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="rustls.html">rustls</a></td>
+<td data-label="Kind">tls-stack</td>
+<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
+<td data-label="Hybrid key exchange"><span class="st st-default">default</span></td>
+<td data-label="Pure ML-KEM key exchange"><span class="st st-available">available</span></td>
+<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Answered">7 of 30</td>
+<td data-label="Open">–</td>
+<td data-label="Last checked">2026-12-13</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="s2n-tls.html">s2n-tls</a></td>
+<td data-label="Kind">tls-stack</td>
+<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
+<td data-label="Hybrid key exchange"><span class="st st-default">default</span></td>
+<td data-label="Pure ML-KEM key exchange"><span class="st st-available">available</span></td>
+<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Answered">8 of 30</td>
+<td data-label="Open">–</td>
+<td data-label="Last checked">2026-12-13</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="windows-schannel.html">Schannel</a></td>
+<td data-label="Kind">tls-stack</td>
+<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
+<td data-label="Hybrid key exchange"><span class="st st-available">available</span></td>
+<td data-label="Pure ML-KEM key exchange"><span class="st st-available">available</span></td>
+<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Answered">6 of 30</td>
+<td data-label="Open">–</td>
+<td data-label="Last checked">2026-12-17</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="strongswan.html">strongSwan</a></td>
+<td data-label="Kind">ipsec-stack</td>
+<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
+<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
+<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
+<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Answered">2 of 5</td>
+<td data-label="Open">–</td>
+<td data-label="Last checked">2026-12-13</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="swift-nio-ssl.html">swift-nio-ssl</a></td>
+<td data-label="Kind">tls-stack</td>
+<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
+<td data-label="Hybrid key exchange"><span class="st st-default">default</span></td>
+<td data-label="Pure ML-KEM key exchange"><span class="st st-available">available</span></td>
+<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
+<td data-label="Answered">6 of 30</td>
+<td data-label="Open">–</td>
+<td data-label="Last checked">2026-12-13</td>
+</tr>
+</tbody>
+</table></div>
+<p>Open a component for every cell and its evidence. The scale is
+explained on <a href="how-to-read.html">How to read the tables</a>.</p>
+  </article>
+
+
+  <nav class="pager" aria-label="Parts">
+    <a class="pager-up" href="index.html"><span>Up</span>PQC Readiness Register</a>
+  </nav>
+</main>
+
+<footer class="colophon">
+  <p>Every statement is cited to a public source.
+     The ledger takes no editorial position and endorses no product.</p>
+</footer>
+</div>
+</div>
+</body>
+</html>

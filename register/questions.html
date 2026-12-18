@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Questions | PQC Readiness Register</title>
+  <meta name="description" content="The questions the register answers, one table each.">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/console.css">
+  <script>(function(){var t="blue";try{var s=localStorage.getItem("srl-theme");if(s==="blue"||s==="classic")t=s}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
+  <script src="../assets/menu.js" defer></script>
+  <script src="../assets/rail.js" defer></script>
+</head>
+<body class="wide">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="Site menu"><a href="../index.html">SRL Home</a></nav>
+<div class="pane">
+<header class="masthead">
+  <div class="bar" aria-hidden="true"><i class="elbow"></i><i class="seg b"></i><i class="seg"></i></div>
+  <span class="thm" id="theme" role="group" aria-label="Theme"><button type="button" data-t="blue" aria-pressed="true" title="Console blue (default)">Blue</button><button type="button" data-t="classic" aria-pressed="false" title="Classic console colours">Classic</button></span>
+</header>
+
+<main>
+  <div class="titleblock">
+    <h1>Questions</h1>
+    <p class="standfirst">The questions the register answers, one table each.</p>
+    <p class="updated">43 components in the register</p>
+  </div>
+
+
+  <article class="prose">
+<p>Each question asks one thing of every component that could answer
+it.</p>
+<ul class="cards cards-boxed">
+<li class="card">
+<a class="card-link" href="q-pure-ml-dsa.html"> <span
+class="card-title">Which components can sign with pure ML-DSA
+today?</span> <span class="card-summary">ML-DSA (FIPS 204) through the
+component's own API, in a general release, without a build flag or
+preview channel. Pure rather than composite: this asks about ML-DSA on
+its own, not paired with a classical algorithm in one signature. The bar
+is <code>available</code>, so a component that ships it but does not
+select it by default still counts – the question is whether you can use
+it, not whether you get it without asking.</span> </a>
+</li>
+<li class="card">
+<a class="card-link" href="q-hybrid-tls.html"> <span
+class="card-title">Which components can negotiate a hybrid post-quantum
+TLS group?</span> <span class="card-summary">Any one of the
+IANA-registered hybrid key exchange groups – X25519MLKEM768,
+SecP256r1MLKEM768 or SecP384r1MLKEM1024 – usable in a TLS 1.3 handshake
+in a general release. Hybrid rather than pure ML-KEM because hybrid is
+what browsers and CDNs actually deploy: the classical half means a flaw
+in the lattice half is not fatal. The bar is <code>available</code>, so
+a group you must configure counts here; the stricter question is the
+next one.</span> </a>
+</li>
+<li class="card">
+<a class="card-link" href="q-hybrid-tls-by-default.html"> <span
+class="card-title">Which components offer a hybrid post-quantum TLS
+group with no configuration?</span> <span class="card-summary">The same
+three groups as the previous question, but at the bar that matters for
+traffic actually on the wire: <code>default</code>, meaning the group is
+in the supported-groups list as shipped. This is the question behind "is
+my fleet already protected against harvest now, decrypt later?", because
+a group nobody enables protects nobody.</span> </a>
+</li>
+<li class="card">
+<a class="card-link" href="q-pure-ml-kem-tls.html"> <span
+class="card-title">Which components can negotiate a pure ML-KEM TLS
+group?</span> <span class="card-summary">Any one of the pure ML-KEM key
+exchange groups – MLKEM512, MLKEM768 or MLKEM1024, from
+draft-ietf-tls-mlkem – usable in a TLS 1.3 handshake in a general
+release. Pure rather than hybrid: the whole key exchange rests on
+ML-KEM, with no classical half. That is what a pure-post-quantum mandate
+asks for, and it is also why IANA lists all three as Recommended N where
+X25519MLKEM768 is Y. The bar is <code>available</code>; a preview
+channel or build flag does not count. Added 2026-10-08, when the draft
+was in the RFC Editor queue.</span> </a>
+</li>
+<li class="card">
+<a class="card-link" href="q-ml-dsa-certificates.html"> <span
+class="card-title">Which components can handle ML-DSA X.509
+certificates?</span> <span class="card-summary">ML-DSA in certificates
+and keys – generating, parsing, signing, verifying or chain-building –
+in a general release. The bar is <code>available</code>. This is the
+question that decides whether a post-quantum PKI is deployable at all,
+and it is deliberately separate from the TLS questions: a stack can
+negotiate a hybrid key exchange while being unable to validate a
+post-quantum certificate, and most can.</span> </a>
+</li>
+<li class="card">
+<a class="card-link" href="q-fips-validated-ml-kem.html"> <span
+class="card-title">Which components have ML-KEM inside a FIPS 140-3
+validated module?</span> <span class="card-summary">ML-KEM named in the
+approved-algorithm list of a module with an ISSUED CMVP certificate –
+not a FIPS build, not a submission in the queue, not a vendor's
+announcement. The bar is <code>available</code>, which on the FIPS scale
+means inside the validated boundary. Running in an approved mode
+additionally needs the validated version on a tested operating
+environment, which no register can tell you; this question answers only
+whether the algorithm is inside the boundary at all.</span> </a>
+</li>
+</ul>
+  </article>
+
+
+  <nav class="pager" aria-label="Parts">
+    <a class="pager-up" href="index.html"><span>Up</span>PQC Readiness Register</a>
+  </nav>
+</main>
+
+<footer class="colophon">
+  <p>Every statement is cited to a public source.
+     The ledger takes no editorial position and endorses no product.</p>
+</footer>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Merkle Tree Certificates: Who Is Backing It | Spaced Research Ledger</title>
+  <meta name="description" content="Status of Merkle Tree Certificates for public-trust TLS: backers, testing, expected timing.">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/console.css">
+  <script>(function(){var t="blue";try{var s=localStorage.getItem("srl-theme");if(s==="blue"||s==="classic")t=s}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
+  <script src="../assets/menu.js" defer></script>
+  <script src="../assets/rail.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<nav class="rail" id="rail" aria-label="Site menu"><a href="../index.html">SRL Home</a></nav>
+<div class="pane">
+<header class="masthead">
+  <div class="bar" aria-hidden="true"><i class="elbow"></i><i class="seg b"></i><i class="seg"></i></div>
+  <span class="thm" id="theme" role="group" aria-label="Theme"><button type="button" data-t="blue" aria-pressed="true" title="Console blue (default)">Blue</button><button type="button" data-t="classic" aria-pressed="false" title="Classic console colours">Classic</button></span>
+</header>
+
+<main>
+  <div class="titleblock">
+    <h1>Merkle Tree Certificates: Who Is Backing It</h1>
+    <p class="standfirst"><a href="index.html">Overview</a> &middot; <a href="backers.html">Who Is Backing It</a> &middot; <a href="standards.html">IETF and Specifications</a> &middot; <a href="forum.html">CA/Browser Forum</a> &middot; <a href="rollout.html">Rollout Timeline</a> &middot; <a href="testing.html">Testing Progress</a></p>
+    <p class="updated">Last updated: 2026-12-17</p>
+  </div>
+
+
+  <article class="prose">
+<p><em>An experimental, AI-driven status page from SRL, rebuilt from
+public sources each week. AI makes mistakes: check the linked source
+before relying on any statement. Dates are plans unless stated
+otherwise.</em></p>
+<h2 id="who-is-backing-it">Who is backing it</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Who</th>
+<th>Position</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chrome</td>
+<td>Committed. Separate Quantum-resistant Root Store, MTC only. Policy
+1.0.0 final (changelog dated 4 Dec); the draft was 0.4.0 (28 Oct).</td>
+<td><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/policy/">Chrome
+policy 1.0.0</a></td>
+</tr>
+<tr>
+<td>Apple</td>
+<td>Committed (21 Sep). Draft policy slipped. Apple’s 30 Oct reply says
+a WebPKI incident “derailed” the end-October plan and it will publish
+“as soon as we can”. Not out at 17 Dec: the apple-root-program
+repository root, read 17 Dec, shows no MTC file.</td>
+<td><a
+href="https://groups.google.com/a/chromium.org/g/ct-policy/c/QGZw2ADMXvk">ct-policy
+thread</a></td>
+</tr>
+<tr>
+<td>Let’s Encrypt</td>
+<td>Committed (3 Jun). Staging late 2026, production 2027.</td>
+<td><a href="https://letsencrypt.org/2026/06/03/pq-certs">LE
+blog</a></td>
+</tr>
+<tr>
+<td>Cloudflare</td>
+<td>Co-author; building its own public CA, applied to Chrome, Apple,
+Microsoft and Mozilla.</td>
+<td><a
+href="https://siliconangle.com/2026/09/29/cloudflare-to-become-a-public-certificate-authority-with-post-quantum-certificates/">SiliconANGLE</a></td>
+</tr>
+<tr>
+<td>Geomys (Filippo Valsorda)</td>
+<td>Co-author of the IETF draft.</td>
+<td><a
+href="https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/">datatracker</a></td>
+</tr>
+<tr>
+<td>TrustAsia</td>
+<td>First CA with a public test issuer in Chrome’s test store.</td>
+<td><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">Chrome
+testing page</a></td>
+</tr>
+<tr>
+<td>Microsoft</td>
+<td><strong>Working toward MTC support in Edge in early 2027</strong>,
+with the Trusted Root Program and CAs (Edge team post, 4 Dec, primary).
+Earlier “looking into them” (<a
+href="https://cabforum.org/2026/03/11/2026-03-11-minutes-of-the-forum-f2f-meeting-67/">F2F
+67 minutes</a>, March). No Trusted Root Program MTC policy found.
+Separately deployed ML-DSA pilot roots on 27 Aug, a different
+track.</td>
+<td><a
+href="https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/">Edge
+blog, 4 Dec</a></td>
+</tr>
+<tr>
+<td>Mozilla</td>
+<td><strong>Stated aim, not yet a policy.</strong> Ben Wilson, Mozilla’s
+CA program, posted on 10 Dec: “We aim to support Merkle Tree
+Certificates (MTCs) in Firefox in Q1 2027.” Read directly. The 3 Dec
+date from an earlier glossary and secondary podcast is not supported by
+a primary source and is not used. Mozilla policy v3.1 (effective 1 Jul
+2026) has no MTC text, read 17 Dec.</td>
+<td><a
+href="https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/Hz2eddjL68c">Mozilla
+dev-security-policy, 10 Dec</a>; <a
+href="https://www.mozilla.org/en-US/about/governance/policies/security-group/certs/policy/">Mozilla
+policy 3.1</a></td>
+</tr>
+</tbody>
+</table>
+<p>Objections on record: Seo Suchan objected on ct-policy (29 Sep) to
+bringing in the 7-day certificate cap through MTC (<a
+href="https://groups.google.com/a/chromium.org/g/ct-policy/c/QGZw2ADMXvk">Apple
+thread</a>). An SSL.com support specialist asked how revocation and
+incident handling work when trust hangs on a tree head (<a
+href="https://www.infoq.com/news/2026/11/cloudflare-merkle-certificates/">InfoQ</a>).</p>
+<h2 id="what-the-register-records-for-each">What the Register Records
+for Each</h2>
+<p>The same participants as the table above, with the status the
+register gives them and a link to their row on the <a
+href="../register/mtc-readiness.html">readiness page</a>.</p>
+<h3 id="browsers-and-root-programs">Browsers and root programs</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Who</th>
+<th>Status</th>
+<th>What</th>
+<th>Since</th>
+<th>Last checked</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../register/mtc-readiness.html#mtc-chrome">Chrome</a></td>
+<td><span class="st st-experimental">experimental</span></td>
+<td>Runs the phase 1 MTC experiment: a Chrome Canary test root store
+behind the verify-mtcs and test-root-store flags, with test issuers
+(TrustAsia, DigiCert, NAVER Cloud) open to CA and CT log operators.</td>
+<td>2026-07-31</td>
+<td>2026-12-17</td>
+<td><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">1</a></td>
+</tr>
+<tr>
+<td><a href="../register/mtc-readiness.html#mtc-firefox">Firefox
+(Mozilla)</a></td>
+<td><span class="st st-planned">planned</span></td>
+<td>Mozilla states an aim to support MTCs in Firefox in Q1 2027; no
+shipped date, and no Firefox or NSS MTC code found.</td>
+<td>2026-12-10</td>
+<td>2026-12-17</td>
+<td><a
+href="https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/Hz2eddjL68c">1</a>
+<a
+href="https://bugzilla.mozilla.org/show_bug.cgi?id=1357226">2</a></td>
+</tr>
+<tr>
+<td><a
+href="../register/mtc-readiness.html#mtc-microsoft-edge">Microsoft
+Edge</a></td>
+<td><span class="st st-planned">planned</span></td>
+<td>Microsoft says Edge is working toward MTC support in early 2027 with
+its Trusted Root Program, after ending trust in P-256 CA keys by 15
+March 2027; Windows TLS support is not addressed.</td>
+<td>2026-12-04</td>
+<td>2026-12-17</td>
+<td><a
+href="https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/">1</a></td>
+</tr>
+<tr>
+<td><a href="../register/mtc-readiness.html#mtc-apple-safari">Safari
+(Apple)</a></td>
+<td><span class="st st-planned">planned</span></td>
+<td>Apple Root Program announced a new MTC policy limited to server
+authentication and promised a draft; the draft is not yet in its policy
+repository, and no Safari MTC build is known.</td>
+<td>2026-09-21</td>
+<td>2026-12-17</td>
+<td><a
+href="https://groups.google.com/a/chromium.org/g/ct-policy/c/QGZw2ADMXvk/m/pR3A5uRZCAAJ">1</a>
+<a
+href="https://github.com/apple/apple-root-program/blob/main/policy.md">2</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="certificate-authorities">Certificate authorities</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Who</th>
+<th>Status</th>
+<th>What</th>
+<th>Since</th>
+<th>Last checked</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a
+href="../register/mtc-readiness.html#mtc-cloudflare-ca">Cloudflare
+(public MTC CA)</a></td>
+<td><span class="st st-experimental">experimental</span></td>
+<td>Ran a live MTC bootstrap experiment with Chrome Beta 146 that ended
+in August 2026, and is building its own public CA with MTC issuance
+aimed at Chrome’s quantum-resistant root store in early 2027.</td>
+<td>–</td>
+<td>2026-12-17</td>
+<td><a href="https://blog.cloudflare.com/pq-ca-with-mtcs/">1</a> <a
+href="https://blog.cloudflare.com/bootstrap-mtc/">2</a></td>
+</tr>
+<tr>
+<td><a
+href="../register/mtc-readiness.html#mtc-digicert">DigiCert</a></td>
+<td><span class="st st-experimental">experimental</span></td>
+<td>Is listed as a public test issuer of experimental MTCs in Chrome’s
+test root store and says it is beta-testing MTCs in the Chrome
+Quantum-resistant Root Program, with an open-source MTC Playground for
+local learning.</td>
+<td>–</td>
+<td>2026-12-17</td>
+<td><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">1</a>
+<a
+href="https://www.digicert.com/blog/what-are-merkle-tree-certificates">2</a>
+<a
+href="https://www.digicert.com/blog/digicert-mtc-playground">3</a></td>
+</tr>
+<tr>
+<td><a
+href="../register/mtc-readiness.html#mtc-naver-cloud-trust-services">NAVER
+Cloud Trust Services</a></td>
+<td><span class="st st-experimental">experimental</span></td>
+<td>Is listed as a public test issuer of experimental MTCs in Chrome’s
+MTC test root store.</td>
+<td>–</td>
+<td>2026-12-17</td>
+<td><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">1</a></td>
+</tr>
+<tr>
+<td><a
+href="../register/mtc-readiness.html#mtc-trustasia">TrustAsia</a></td>
+<td><span class="st st-experimental">experimental</span></td>
+<td>Is a public test issuer in Chrome’s MTC test root store, after
+filing a test MTC CA operator request on July 24 2026 that uses
+TrustAsia’s CT log shards.</td>
+<td>2026-07-24</td>
+<td>2026-12-17</td>
+<td><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">1</a>
+<a
+href="https://postquantum.com/security-pqc/trustasia-mtc-chrome-test-root/">2</a></td>
+</tr>
+<tr>
+<td><a
+href="../register/mtc-readiness.html#mtc-google-trust-services">Google
+Trust Services</a></td>
+<td><span class="st st-planned">planned</span></td>
+<td>Plans an MTC test endpoint for subscribers and ACME client
+maintainers in January 2027, with production endpoints to follow soon
+after.</td>
+<td>2026-12-03</td>
+<td>2026-12-17</td>
+<td><a
+href="https://developers.google.com/public-key-infrastructure/updates/december2026-issuing-ca-defaults">1</a></td>
+</tr>
+<tr>
+<td><a href="../register/mtc-readiness.html#mtc-lets-encrypt">Let’s
+Encrypt</a></td>
+<td><span class="st st-planned">planned</span></td>
+<td>Has chosen Merkle Tree Certificates as its post-quantum path and
+targets general availability in early February 2027, with no staging
+date given in the December update.</td>
+<td>2026-06-03</td>
+<td>2026-12-17</td>
+<td><a href="https://letsencrypt.org/2026/06/03/pq-certs">1</a> <a
+href="https://letsencrypt.org/2026/12/03/crypto-algorithms">2</a></td>
+</tr>
+<tr>
+<td><a href="../register/mtc-readiness.html#mtc-microsoft-pki">Microsoft
+PKI (Edge and Trusted Root Program)</a></td>
+<td><span class="st st-planned">planned</span></td>
+<td>Says Edge is working toward MTC support for post-quantum
+authentication in early 2027, working with the Microsoft Trusted Root
+Program and CAs.</td>
+<td>2026-12-04</td>
+<td>2026-12-17</td>
+<td><a
+href="https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/">1</a>
+<a
+href="https://www.microsoft.com/en-us/security/blog/2026/10/08/post-quantum-authentication-why-organizations-should-start-testing-certificate-ecosystems-now">2</a></td>
+</tr>
+<tr>
+<td><a
+href="../register/mtc-readiness.html#mtc-sectigo">Sectigo</a></td>
+<td><span class="st st-planned">planned</span></td>
+<td>Says MTCs are in early access from December 2026 and plans MTCs over
+ACME in Sectigo Certificate Manager in early 2027, with a bundled public
+PKI option planned for 2027.</td>
+<td>–</td>
+<td>2026-12-17</td>
+<td><a
+href="https://www.sectigo.com/uploads/resources/Sectigo-MTC-Customer-Training-Brief.pdf">1</a>
+<a
+href="https://www.sectigo.com/resource-library/sectigo-statement-pqc-news-crypto-agility">2</a></td>
+</tr>
+<tr>
+<td><a
+href="../register/mtc-readiness.html#mtc-actalis">Actalis</a></td>
+<td><span class="st st-none">none</span></td>
+<td>No public MTC work found.</td>
+<td>–</td>
+<td>2026-12-17</td>
+<td><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">1</a></td>
+</tr>
+<tr>
+<td><a
+href="../register/mtc-readiness.html#mtc-amazon-trust-services">Amazon
+Trust Services</a></td>
+<td><span class="st st-none">none</span></td>
+<td>No public MTC work found.</td>
+<td>–</td>
+<td>2026-12-17</td>
+<td><a
+href="https://aws.amazon.com/about-aws/whats-new/2026/07/aws-certificate-manager-acme">1</a></td>
+</tr>
+<tr>
+<td><a
+href="../register/mtc-readiness.html#mtc-buypass">Buypass</a></td>
+<td><span class="st st-none">none</span></td>
+<td>No public MTC work found.</td>
+<td>–</td>
+<td>2026-12-17</td>
+<td><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">1</a></td>
+</tr>
+<tr>
+<td><a
+href="../register/mtc-readiness.html#mtc-certainly-fastly">Certainly
+(Fastly)</a></td>
+<td><span class="st st-none">none</span></td>
+<td>No public MTC work found.</td>
+<td>–</td>
+<td>2026-12-17</td>
+<td><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">1</a></td>
+</tr>
+<tr>
+<td><a
+href="../register/mtc-readiness.html#mtc-entrust">Entrust</a></td>
+<td><span class="st st-none">none</span></td>
+<td>No public MTC work found.</td>
+<td>–</td>
+<td>2026-12-17</td>
+<td><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">1</a></td>
+</tr>
+<tr>
+<td><a
+href="../register/mtc-readiness.html#mtc-globalsign">GlobalSign</a></td>
+<td><span class="st st-none">none</span></td>
+<td>No public MTC work found.</td>
+<td>–</td>
+<td>2026-12-17</td>
+<td><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">1</a></td>
+</tr>
+<tr>
+<td><a
+href="../register/mtc-readiness.html#mtc-ssl-com">SSL.com</a></td>
+<td><span class="st st-none">none</span></td>
+<td>No public MTC work found.</td>
+<td>–</td>
+<td>2026-12-17</td>
+<td><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">1</a></td>
+</tr>
+</tbody>
+</table>
+  </article>
+
+
+  <nav class="pager" aria-label="Parts">
+    <a class="pager-up" href="index.html"><span>Up</span>Merkle Tree Certificates</a>
+  </nav>
+</main>
+
+<footer class="colophon">
+  <p>Every statement is cited to a public source.
+     The ledger takes no editorial position and endorses no product.</p>
+</footer>
+</div>
+</div>
+</body>
+</html>

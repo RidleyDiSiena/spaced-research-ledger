@@ -16,7 +16,7 @@
       var href = it.ext ? it.h : base + it.h;
       var on = !it.ext && norm(href) === here;
       if (it.sub) {
-        var open = on, subs = '';
+        var open = on || (norm(href).length > base.length && here.indexOf(norm(href)) === 0), subs = '';
         it.sub.forEach(function (s) {
           var son = norm(base + s.h) === here;
           if (son) open = true;

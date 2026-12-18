@@ -24,7 +24,8 @@
 <main>
   <div class="titleblock">
     <h1>Merkle Tree Certificates</h1>
-    <p class="updated">Last updated: 2026-12-13</p>
+    <p class="standfirst"><a href="index.html">Overview</a> &middot; <a href="backers.html">Who Is Backing It</a> &middot; <a href="standards.html">IETF and Specifications</a> &middot; <a href="forum.html">CA/Browser Forum</a> &middot; <a href="rollout.html">Rollout Timeline</a> &middot; <a href="testing.html">Testing Progress</a></p>
+    <p class="updated">Last updated: 2026-12-17</p>
   </div>
 
 
@@ -52,254 +53,15 @@ Mozilla’s stated aim) and the IETF. This is our reading, and the
 evidence is under “Forum vote” below.</li>
 <li><strong>Earliest realistic public-trust start: Q1 to Q3
 2027</strong>, first for new MTC-only CAs, not for today’s CAs.</li>
-<li><strong>What moved this week (to 13 Dec):</strong> Chrome’s policy
-reached version 1.0.0 (4 Dec). Mozilla said on 10 Dec that it aims to
-support MTCs in Firefox in Q1 2027. The IETF draft moved to WG Last Call
-(11 Dec). Apple’s draft policy has slipped past its October date and is
+<li><strong>What moved (to 17 Dec):</strong> Microsoft’s Edge team said
+on 4 Dec that it is working toward MTC support in Edge in early 2027.
+This is the first primary Microsoft position on MTC, and it is in the
+table below. Chrome’s testing page was updated on 7 Dec. Mozilla’s Q1
+2027 aim (10 Dec) and the IETF WG Last Call (from 11 Dec) stand.
+<strong>Nothing dated 13 to 17 Dec comes from Chrome, Apple, Mozilla or
+the IETF.</strong> The new items in the window are implementation
+trackers (nginx, certbot, pyca), listed below. Apple’s draft policy is
 still not out.</li>
-</ul>
-<h2 id="who-is-backing-it">Who is backing it</h2>
-<table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
-<thead>
-<tr>
-<th>Who</th>
-<th>Position</th>
-<th>Source</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Chrome</td>
-<td>Committed. Separate Quantum-resistant Root Store, MTC only. Policy
-1.0.0 final (changelog dated 4 Dec); the draft was 0.4.0 (28 Oct).</td>
-<td><a
-href="https://googlechrome.github.io/chromerootprogram/cqrp/policy/">Chrome
-policy 1.0.0</a></td>
-</tr>
-<tr>
-<td>Apple</td>
-<td>Committed (21 Sep). Draft policy slipped. Apple’s 30 Oct reply says
-a WebPKI incident “derailed” the end-October plan and it will publish
-“as soon as we can”. Not out at 13 Dec.</td>
-<td><a
-href="https://groups.google.com/a/chromium.org/g/ct-policy/c/QGZw2ADMXvk">ct-policy
-thread</a></td>
-</tr>
-<tr>
-<td>Let’s Encrypt</td>
-<td>Committed (3 Jun). Staging late 2026, production 2027.</td>
-<td><a href="https://letsencrypt.org/2026/06/03/pq-certs">LE
-blog</a></td>
-</tr>
-<tr>
-<td>Cloudflare</td>
-<td>Co-author; building its own public CA, applied to Chrome, Apple,
-Microsoft and Mozilla.</td>
-<td><a
-href="https://siliconangle.com/2026/09/29/cloudflare-to-become-a-public-certificate-authority-with-post-quantum-certificates/">SiliconANGLE</a></td>
-</tr>
-<tr>
-<td>Geomys (Filippo Valsorda)</td>
-<td>Co-author of the IETF draft.</td>
-<td><a
-href="https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/">datatracker</a></td>
-</tr>
-<tr>
-<td>TrustAsia</td>
-<td>First CA with a public test issuer in Chrome’s test store.</td>
-<td><a
-href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">Chrome
-testing page</a></td>
-</tr>
-<tr>
-<td>Microsoft</td>
-<td>Not committed. “Looking into them” (March, May). Separately deployed
-ML-DSA pilot roots on 27 Aug, which is a different track.</td>
-<td><a
-href="https://cabforum.org/2026/03/11/2026-03-11-minutes-of-the-forum-f2f-meeting-67/">F2F
-67 minutes</a></td>
-</tr>
-<tr>
-<td>Mozilla</td>
-<td><strong>Stated aim, not yet a policy.</strong> Ben Wilson, Mozilla’s
-CA program, posted on 10 Dec: “We aim to support Merkle Tree
-Certificates (MTCs) in Firefox in Q1 2027.” Read directly. The 3 Dec
-date from an earlier glossary and secondary podcast is not supported by
-a primary source and is not used.</td>
-<td><a
-href="https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/Hz2eddjL68c">Mozilla
-dev-security-policy, 10 Dec</a></td>
-</tr>
-</tbody>
-</table>
-<p>Objections on record: Seo Suchan objected on ct-policy (29 Sep) to
-bringing in the 7-day certificate cap through MTC (<a
-href="https://groups.google.com/a/chromium.org/g/ct-policy/c/QGZw2ADMXvk">Apple
-thread</a>). An SSL.com support specialist asked how revocation and
-incident handling work when trust hangs on a tree head (<a
-href="https://www.infoq.com/news/2026/11/cloudflare-merkle-certificates/">InfoQ</a>).</p>
-<h2 id="forum-vote-when">Forum vote: when?</h2>
-<p><strong>No ballot exists and none is drafted.</strong> Our watch has
-checked every week since 26 Sep.</p>
-<ul>
-<li>The closest item is <strong>SC-106</strong>, “Enable Post-Quantum
-Key Pairs in TLS Server Certificates”. It is about pure ML-DSA X.509
-chains, <strong>not</strong> MTC. It is at “proposed”, with no update
-since the 10 Sep call, and Chrome and Mozilla representatives object to
-its pure-chain rule. See <a
-href="https://github.com/cabforum/servercert/pull/679">PR 679</a>.</li>
-<li>Microsoft and Apple both said in March they had nothing on MTC for
-the Forum (<a
-href="https://cabforum.org/2026/03/11/2026-03-11-minutes-of-the-forum-f2f-meeting-67/">F2F
-67 minutes</a>). The only mention since is a passing reference in the 27
-Aug Server Certificate minutes.</li>
-<li>Chrome’s policy 1.0.0 <strong>exempts MTC CAs, for now, from the
-Baseline Requirements audit</strong> (section 2.7.1, which points to
-section 8). Chrome does not need the Forum’s rules to admit them.</li>
-</ul>
-<p><strong>Our estimate:</strong> no Forum vote on MTC before mid-2027,
-and it may never be needed. The Forum would matter if Baseline
-Requirements text must change to allow or constrain these certificates;
-nobody has proposed that yet. Treat this as a reading, not a report.</p>
-<h2 id="when-does-it-roll-out">When does it roll out?</h2>
-<table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
-<thead>
-<tr>
-<th>When</th>
-<th>What</th>
-<th>Who says</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Done (to Aug 2026)</td>
-<td>Chrome and Cloudflare experiment: billions of MTCs to 50% of Chrome
-Beta 146, 9% faster median, classical signatures only</td>
-<td><a
-href="https://www.infoq.com/news/2026/11/cloudflare-merkle-certificates/">InfoQ</a></td>
-</tr>
-<tr>
-<td>Now</td>
-<td>Test root store in Chrome Canary 152+ (two flags), test issuers
-open</td>
-<td><a
-href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">Chrome
-testing</a></td>
-</tr>
-<tr>
-<td>Late 2026</td>
-<td>Let’s Encrypt staging issues MTCs</td>
-<td><a href="https://letsencrypt.org/2026/06/03/pq-certs">LE
-blog</a></td>
-</tr>
-<tr>
-<td>Q1 2027</td>
-<td>Chrome Phase 2: existing CT log operators run first public MTC logs
-and mirrors. Cloudflare says production MTC issuance starts.</td>
-<td><a
-href="https://googlechrome.github.io/chromerootprogram/cqrp/faq/">Chrome
-FAQ</a>, <a
-href="https://siliconangle.com/2026/09/29/cloudflare-to-become-a-public-certificate-authority-with-post-quantum-certificates/">SiliconANGLE</a></td>
-</tr>
-<tr>
-<td>Q1 2027</td>
-<td>Mozilla aims to support MTCs in Firefox. An aim, not a shipped
-date.</td>
-<td><a
-href="https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/Hz2eddjL68c">Mozilla
-dev-security-policy, 10 Dec</a></td>
-</tr>
-<tr>
-<td>2027</td>
-<td>Let’s Encrypt production</td>
-<td><a href="https://letsencrypt.org/2026/06/03/pq-certs">LE
-blog</a></td>
-</tr>
-<tr>
-<td>Late summer 2027</td>
-<td>Apple opens MTC CA applications</td>
-<td><a
-href="https://postquantum.com/security-pqc/apple-mtc-policy-post-quantum/">Apple
-summary</a></td>
-</tr>
-<tr>
-<td>Q3 2027</td>
-<td>Chrome Phase 3: Quantum-resistant Root Store launches, first MTC CAs
-onboarded</td>
-<td><a
-href="https://googlechrome.github.io/chromerootprogram/cqrp/faq/">Chrome
-FAQ</a></td>
-</tr>
-<tr>
-<td>No date yet</td>
-<td>Chrome policy 1.0.0 (section 2.4.4): pre-issuance linting is SHOULD,
-and a future update is expected to make it mandatory. The 15 Sep 2027
-date in the earlier draft is not in 1.0.0.</td>
-<td><a
-href="https://googlechrome.github.io/chromerootprogram/cqrp/policy/">Chrome
-policy 1.0.0</a></td>
-</tr>
-<tr>
-<td>1 Jan 2029</td>
-<td>Chrome policy 1.0.0 (section 2.6.1): the HSM holding CA Cosigner
-keys that Chrome does not already trust must have CMVP certification
-covering ML-DSA and ML-KEM</td>
-<td><a
-href="https://googlechrome.github.io/chromerootprogram/cqrp/policy/">Chrome
-policy 1.0.0</a></td>
-</tr>
-</tbody>
-</table>
-<p>Not found anywhere: a date by which <strong>all</strong> public-trust
-CAs must support MTC. The plan is a new, separate store, so existing CAs
-are not required to move. Chrome says it expects classical X.509 to
-continue alongside it.</p>
-<p>Risks to these dates: the IETF draft is still moving (-09 on 2 Dec;
-in WG Last Call since 11 Dec; no IESG stage yet) (<a
-href="https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/">datatracker</a>);
-Chrome’s test store accepts only draft -07 and later; Apple has already
-missed its own October draft date.</p>
-<h2 id="what-is-in-testing-right-now">What is in testing right now</h2>
-<ul>
-<li><strong>Chrome test root store</strong> (Canary 152+, flags
-<code>verify-mtcs</code> and <code>test-root-store</code>). Open to
-anyone running a Chrome-included root CA or CT log; requests processed
-since 31 Jul; testing page updated 4 Dec. Supports standalone and
-landmark-relative MTCs. Test keys cannot be reused in production. (<a
-href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">Chrome
-testing</a>)</li>
-<li><strong>TrustAsia</strong> public test issuer. (<a
-href="https://postquantum.com/security-pqc/trustasia-mtc-chrome-test-root/">postquantum.com</a>)</li>
-<li><strong>Let’s Encrypt (Boulder)</strong>: MTC issuance code landing
-through 14 Oct; staging planned. (<a
-href="../cabforum/05-revocation-and-transparency.html">CA/Browser Forum
-Tracker, part 5</a>)</li>
-<li><strong>Cloudflare</strong>: the Chrome experiment wound down in
-Aug; its CA and mirroring cosigners are being built. (<a
-href="https://blog.cloudflare.com/pq-ca-with-mtcs/">Cloudflare
-blog</a>)</li>
-<li><strong>Specs</strong>: IETF PLANTS draft -09 (2 Dec), in WG Last
-Call since 11 Dec (<a
-href="https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/">datatracker</a>);
-C2SP tagged the supporting log specs (tiles, mirrors, cosignatures,
-checkpoints, witnesses) on 7 Oct. (<a
-href="../cabforum/05-revocation-and-transparency.html">CA/Browser Forum
-Tracker, part 5</a>)</li>
-<li><strong>Private PKI</strong>: Chrome 150+ accepts ML-DSA in private
-hierarchies, so non-MTC post-quantum X.509 can be tried locally. This
-does not reach the public root store. (<a
-href="https://googlechrome.github.io/chromerootprogram/cqrp/faq/">Chrome
-FAQ</a>)</li>
 </ul>
 <h2 id="what-to-watch-next">What to watch next</h2>
 <ol type="1">
@@ -314,37 +76,28 @@ text.</li>
 to an IESG stage.</li>
 <li>Any SCWG minutes or ballot that names MTC or changes BR section
 8.</li>
-<li>Microsoft stating a position on MTC in a primary source. Let’s
-Encrypt staging going live; Cloudflare CA acceptance by any root
-program.</li>
+<li>Microsoft’s Trusted Root Program publishing an MTC policy (Edge’s
+early-2027 target is in its 4 Dec post). Let’s Encrypt staging going
+live; Cloudflare CA acceptance by any root program.</li>
 </ol>
-<h2 id="where-this-connects-to-the-cabrowser-forum-tracker">Where this
-connects to the CA/Browser Forum Tracker</h2>
-<ul>
-<li><a href="../cabforum/05-revocation-and-transparency.html">Revocation
-and Transparency, section 3 (Merkle Tree Certificates)</a> holds the
-weekly record of the specification, Chrome and Apple policy moves from
-September to November.</li>
-<li><a href="../cabforum/04-public-trust-programs.html">Public Trust
-Programs</a> covers the root programs that decide which CAs browsers
-trust.</li>
-<li><a href="../cabforum/index.html">Tracker overview and updates</a>
-lists each week’s changes.</li>
-<li>This week’s patrol claim doc <a
-href="../patrol/cabforum/2026-12-13-claims/root-store-policies-2026-12-13.md">root
-store policies</a> covers the Chrome, Mozilla and Microsoft P-256
-notices; the MTC moves above are cited to primary sources in the
-tables.</li>
-<li>The related but different ballot, SC-106 (pure ML-DSA chains), is
-tracked in the Server Certificate part of the same tracker.</li>
-</ul>
 <h2 id="new-since-the-last-watch-entry-2026-11-08">New since the last
 watch entry (2026-11-08)</h2>
 <p>The tracker’s last MTC text stops at 8 Nov. Since then, from primary
 sources: Chrome policy 1.0.0 (4 Dec); IETF draft -09 (2 Dec) and WG Last
-Call (11 Dec); Chrome’s testing page updated 4 Dec; Mozilla’s Q1 2027
-aim for Firefox MTC support (10 Dec). Apple’s 30 Oct slip reply predates
-the 8 Nov entry; this page missed it last week.</p>
+Call (11 Dec); Chrome’s testing page (7 Dec); Mozilla’s Q1 2027 aim for
+Firefox MTC support (10 Dec); Microsoft Edge’s early-2027 MTC target (4
+Dec). Apple’s 30 Oct slip reply predates the 8 Nov entry; the 13 Dec
+page missed it.</p>
+<p>Implementation trackers, 13 to 17 Dec (GitHub, primary for each
+project, none moves a status): <a
+href="https://github.com/nginx/nginx-acme/issues/248">nginx-acme issue
+248</a> (opened 16 Dec, a 17 Dec reply describes a standalone MTC test
+path, no timeline); <a
+href="https://github.com/certbot/certbot/issues/10706">certbot issue
+10706</a> (a request to track Let’s Encrypt MTC support, updated 17
+Dec); <a
+href="https://github.com/pyca/cryptography/issues/16143">pyca/cryptography
+issue 16143</a> (an open request, updated 7 Dec).</p>
 <p>Also this week, not MTC-specific: Chrome’s notice (3 Dec, CCADB
 public list) that it will distrust TLS chains with a P-256 CA key from
 15 Mar 2027, with Microsoft (4 Dec) and Mozilla (10 Dec) following.
@@ -353,12 +106,81 @@ Chrome calls it an interim step before post-quantum. Details are in the
 href="../patrol/cabforum/2026-12-13-claims/root-store-policies-2026-12-13.md">root
 store claim doc</a>. Not yet folded into the tracker.</p>
 <h2 id="not-checked">Not checked</h2>
-<p>Microsoft’s own MTC position was not searched this week; its 4 Dec
-P-256 notice is taken from the claim doc. Chrome’s 0.4.0 draft was not
-re-read (the 1.0.0 policy page was). Mozilla’s policy v3.1 was not
-searched for MTC text. The Apple GitHub policy repo showed no MTC draft
-in the fetch, and the repo page gave no dated commits, so “not out”
-rests on that plus the absence of any Apple post after 30 Oct.</p>
+<p>Checked this week (17 Dec), closing 13 Dec caveats: Microsoft’s own
+position (Edge team post, primary); Chrome policy 1.0.0 and its 0.4.0
+date (changelog read; the 0.4.0 text itself was not opened); Mozilla
+policy v3.1 (no MTC text); the Sectigo PDF’s metadata; JEP 527 read
+directly (Closed / Delivered in JDK 27, and it covers key exchange only,
+not MTC).</p>
+<p>Still not checked, or checked only in part:</p>
+<ul>
+<li><strong>[HUMAN CHECK NEEDED: no automated read]</strong>
+<strong>Chromium issue tracker.</strong> <a
+href="https://issues.chromium.org">issues.chromium.org</a> sends only an
+empty page shell; the text is drawn by JavaScript, so our reader sees
+nothing. The TrustAsia filing (<a
+href="https://issues.chromium.org/issues/538260165">issue 538260165</a>,
+24 Jul) and the Geomys test-operator filing (31 Jul, issue number not
+known, per a secondary article) have no status we could read. Open them
+in a normal browser. Status blocked, not absent.</li>
+<li><strong>Sectigo training brief.</strong> Read in full on 17 Dec (PDF
+text, not just metadata): it says early access in December 2026 and MTCs
+over ACME in early 2027, and that Sectigo plans MTCs only via ACME. <a
+href="https://www.sectigo.com/uploads/resources/Sectigo-MTC-Customer-Training-Brief.pdf">Source</a>.
+Closed.</li>
+<li><strong>[HUMAN CHECK NEEDED: anti-bot]</strong> <strong>Entrust
+newsroom</strong> (<a
+href="https://www.entrust.com/newsroom">entrust.com/newsroom</a>)
+answers automated readers with a Cloudflare “Just a moment” challenge.
+Nothing on this page depends on it; Entrust’s own release notes (<a
+href="https://nshielddocs.entrust.com/release-notes/intro.html">nshielddocs.entrust.com</a>)
+are readable and were used instead.</li>
+<li><strong>[HUMAN CHECK NEEDED: anti-bot]</strong> <strong>Red Hat RHEL
+10.3 release notes</strong> (<a
+href="https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10">docs.redhat.com</a>)
+return “Access Denied” to automated readers. Red Hat’s <a
+href="https://access.redhat.com/security/pqc/rhel">post-quantum status
+page</a> is readable and was used instead.</li>
+<li><strong>Geomys July blog post.</strong> Not found after two queries.
+Confirmed only: Geomys is a co-author of draft -05 (dated July 2026) and
+of draft -09.</li>
+<li><strong>Chrome 0.4.0 draft text.</strong> Not opened; only its
+changelog date (28 Oct, labelled RC 1.0.0).</li>
+<li><strong>Microsoft Trusted Root Program’s 4 Dec GitHub
+announcements.</strong> Linked from the Edge post; not opened.</li>
+<li><strong>Apple.</strong> The repository root was read; policy.md was
+not re-read this week, and the repo showed no commit dates. “Not out”
+rests on that plus no Apple post after 30 Oct.</li>
+<li><strong>Let’s Encrypt 3 Dec post and Google Trust Services’ December
+update.</strong> Cited from the register’s record; not re-opened this
+week.</li>
+<li><strong>Forum (CA/B Forum minutes, ballots, SCWG).</strong> Not
+re-searched this week; the Forum estimate above is unchanged from 13
+Dec.</li>
+<li><strong>Safari and Firefox rows.</strong> No Safari-specific MTC
+source exists; the Apple row is the only evidence. For Firefox, the
+Mozilla thread and Bugzilla checks are from the register’s record; no
+shipped code was found.</li>
+</ul>
+<h2 id="where-to-go">Where to Go</h2>
+<ul>
+<li><a href="backers.html">Who is backing it</a>: browsers, root
+programs and CAs, and what each has said.</li>
+<li><a href="standards.html">IETF and specifications</a>: the PLANTS
+draft, the C2SP log specs and reference code.</li>
+<li><a href="forum.html">CA/Browser Forum</a>: why there is no ballot,
+and where the Forum tracker covers it.</li>
+<li><a href="rollout.html">Rollout timeline</a> and <a
+href="testing.html">testing progress</a>.</li>
+<li><a href="../register/mtc-readiness.html">Library and tool
+readiness</a>: 24 TLS libraries, servers and ACME tools, 6 with MTC work
+you can run or read today.</li>
+</ul>
+<p>Across all 50 participants the register tracks: <span
+class="st st-available">available</span> 1 · <span
+class="st st-experimental">experimental</span> 12 · <span
+class="st st-planned">planned</span> 14 · <span
+class="st st-none">none</span> 23.</p>
   </article>
 
 

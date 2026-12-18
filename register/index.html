@@ -24,795 +24,114 @@
 <main>
   <div class="titleblock">
     <h1>PQC Readiness Register</h1>
-    <p class="standfirst">Where each cryptographic component stands on post-quantum support, cell by cell, every cell cited to a public source or left unknown. A companion to the reports above: the reports say what sources said, the register says where each named thing stands. Covering libraries and language stacks, hardware and key management, and platforms and edge today.</p>
+    <p class="standfirst">Where each cryptographic component stands on post-quantum support, cell by cell, every cell cited to a public source or left unknown. A companion to the reports above: the reports say what sources said, the register says where each named thing stands. Covering libraries and language stacks, TLS, SSH and ipsec stacks, hardware and key management, and platforms and edge today.</p>
     <p class="updated">43 components &middot; 6 questions &middot; JSON: <a href="register.json">register.json</a></p>
   </div>
 
   <nav class="contents" id="page-contents" aria-label="Contents">
     <h2 class="contents-heading">Contents</h2>
 <ul>
-<li><a href="#cat-libraries" id="toc-cat-libraries">Libraries and
-Language Stacks</a></li>
-<li><a href="#cat-hardware" id="toc-cat-hardware">Hardware and Key
-Management</a></li>
-<li><a href="#cat-platforms" id="toc-cat-platforms">Platforms and
-Edge</a></li>
-<li><a href="#reading-the-table" id="toc-reading-the-table">Reading the
-Table</a></li>
+<li><a href="#where-things-stand" id="toc-where-things-stand">Where
+Things Stand</a></li>
+<li><a href="#the-sections" id="toc-the-sections">The Sections</a></li>
+<li><a href="#questions-the-register-answers"
+id="toc-questions-the-register-answers">Questions the Register
+Answers</a></li>
+<li><a href="#more" id="toc-more">More</a></li>
 <li><a href="#recent-changes" id="toc-recent-changes">Recent
 Changes</a></li>
 </ul>
   </nav>
 
   <article class="prose">
-<nav class="jumpbar" aria-label="Jump to a section, a question or a vendor">
-<div class="jumpbar-group">
-<p class="jumpbar-label">
-Sections
-</p>
-<ul class="jumpbar-links">
-<li>
-<a href="#cat-libraries">Libraries and Language Stacks</a>
+<h2 id="where-things-stand">Where Things Stand</h2>
+<p><strong>43 components</strong>, <strong>362 of 1577</strong>
+answerable questions answered, and <strong>7</strong> components not
+re-read in the last 35 days (Apple Network framework and URLSession, AWS
+KMS, Crypto4A QASM, Utimaco u.trust General Purpose HSM, Apple CryptoKit
+and corecrypto, RHEL system-wide crypto-policies, and others). Every
+table in the register has a Last checked column, so a quiet component is
+visible as quiet.</p>
+<p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="the-sections">The Sections</h2>
+<ul class="cards cards-boxed">
+<li class="card">
+<a class="card-link" href="s-libraries.html"> <span
+class="card-title">Libraries and Language Stacks</span> <span
+class="card-summary">The code almost everything else inherits its
+cryptography from: the general-purpose libraries and the language
+standard libraries and runtimes. This is where a migration usually
+starts, because a component here decides what thousands of applications
+can negotiate.</span> <span class="card-meta"><span>19
+components</span></span> </a>
 </li>
-<li>
-<a href="#cat-hardware">Hardware and Key Management</a>
+<li class="card">
+<a class="card-link" href="s-protocol-stacks.html"> <span
+class="card-title">TLS, SSH and IPsec Stacks</span> <span
+class="card-summary">The protocol implementations that sit directly on a
+library: TLS stacks, SSH clients and servers, and IKEv2 daemons. A stack
+here decides which key exchanges and certificate types a connection can
+actually use, whatever its library underneath supports.</span> <span
+class="card-meta"><span>10 components</span></span> </a>
 </li>
-<li>
-<a href="#cat-platforms">Platforms and Edge</a>
+<li class="card">
+<a class="card-link" href="s-hardware.html"> <span
+class="card-title">Hardware and Key Management</span> <span
+class="card-summary">Where keys are generated and held rather than used:
+hardware security modules and the cloud key management services built on
+them. Readiness here gates what a regulated deployment may do at all,
+and it moves on validation timelines rather than release
+timelines.</span> <span class="card-meta"><span>6
+components</span></span> </a>
 </li>
-</ul>
-</div>
-<div class="jumpbar-group">
-<p class="jumpbar-label">
-Questions
-</p>
-<ul class="jumpbar-links">
-<li>
-<a href="q-pure-ml-dsa.html">Pure ML-DSA</a>
-</li>
-<li>
-<a href="q-hybrid-tls.html">Hybrid TLS</a>
-</li>
-<li>
-<a href="q-hybrid-tls-by-default.html">Hybrid TLS, no configuration</a>
-</li>
-<li>
-<a href="q-pure-ml-kem-tls.html">Pure ML-KEM TLS</a>
-</li>
-<li>
-<a href="q-ml-dsa-certificates.html">ML-DSA certificates</a>
-</li>
-<li>
-<a href="q-fips-validated-ml-kem.html">FIPS-validated ML-KEM</a>
-</li>
-</ul>
-</div>
-<div class="jumpbar-group">
-<p class="jumpbar-label">
-<a href="vendor-microsoft.html">Microsoft</a>
-</p>
-<ul class="jumpbar-links">
-<li>
-<a href="dotnet.html">.NET</a>
-</li>
-<li>
-<a href="windows-adcs.html">AD CS</a>
-</li>
-<li>
-<a href="windows-schannel.html">Schannel</a>
-</li>
-<li>
-<a href="windows-cng.html">Windows CNG</a>
-</li>
-<li>
-<a href="windows-capi2.html">Windows CryptoAPI (CAPI2)</a>
+<li class="card">
+<a class="card-link" href="s-platforms.html"> <span
+class="card-title">Platforms and Edge</span> <span
+class="card-summary">The systems and intermediaries between an
+application and the wire: operating system cryptographic stacks, the
+proxies and load balancers that terminate TLS, and the tooling that
+issues certificates. A component here can enable post-quantum protection
+for software that knows nothing about it.</span> <span
+class="card-meta"><span>8 components</span></span> </a>
 </li>
 </ul>
-</div>
-<div class="jumpbar-group">
-<p class="jumpbar-label">
-<a href="vendor-amazon-web-services.html">Amazon Web Services</a>
-</p>
-<ul class="jumpbar-links">
-<li>
-<a href="aws-kms.html">AWS KMS</a>
-</li>
-<li>
-<a href="aws-lc.html">AWS-LC</a>
-</li>
-<li>
-<a href="aws-lc-rs.html">aws-lc-rs</a>
-</li>
-<li>
-<a href="s2n-tls.html">s2n-tls</a>
-</li>
-</ul>
-</div>
-<div class="jumpbar-group">
-<p class="jumpbar-label">
-<a href="vendor-apple.html">Apple</a>
-</p>
-<ul class="jumpbar-links">
-<li>
-<a href="apple-cryptokit.html">Apple CryptoKit and corecrypto</a>
-</li>
-<li>
-<a href="apple-network.html">Apple Network framework and URLSession</a>
-</li>
-<li>
-<a href="swift-nio-ssl.html">swift-nio-ssl</a>
-</li>
-</ul>
-</div>
-<div class="jumpbar-group">
-<p class="jumpbar-label">
-<a href="vendor-google.html">Google</a>
-</p>
-<ul class="jumpbar-links">
-<li>
-<a href="boringssl.html">BoringSSL</a>
-</li>
-<li>
-<a href="go.html">Go standard library</a>
-</li>
-</ul>
-</div>
-</nav>
-<h2 id="cat-libraries">Libraries and Language Stacks</h2>
-<p>The code almost everything else inherits its cryptography from: the
-general-purpose libraries, the language standard libraries and runtimes,
-and the protocol implementations that sit directly on them. This is
-where a migration usually starts, because a component here decides what
-thousands of applications can negotiate.</p>
-<div class="tablewrap" role="region" tabindex="0" aria-label="Libraries and Language Stacks, scrollable table"><table style="width:100%;">
-<thead>
-<tr>
-<th>Component</th>
-<th>Kind</th>
-<th>KEM</th>
-<th>Hybrid key exchange</th>
-<th>Pure ML-KEM key exchange</th>
-<th>Signatures</th>
-<th>Composite signatures</th>
-<th>Stateful hash-based signatures</th>
-<th>Answered</th>
-<th>Open</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td data-label="Component"><a href="dotnet.html">.NET</a></td>
-<td data-label="Kind">language-stack</td>
-<td data-label="KEM"><span class="st st-available">available</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Signatures"><span class="st st-experimental">experimental</span></td>
-<td data-label="Composite signatures"><span class="st st-experimental">experimental</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">11 of 42</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="apple-network.html">Apple Network framework and
-URLSession</a></td>
-<td data-label="Kind">tls-stack</td>
-<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-default">default</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">4 of 30</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="aws-lc.html">AWS-LC</a></td>
-<td data-label="Kind">library</td>
-<td data-label="KEM"><span class="st st-available">available</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-default">default</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-available">available</span></td>
-<td data-label="Signatures"><span class="st st-available">available</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">11 of 55</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="aws-lc-rs.html">aws-lc-rs</a></td>
-<td data-label="Kind">library</td>
-<td data-label="KEM"><span class="st st-available">available</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Signatures"><span class="st st-available">available</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">3 of 55</td>
-<td data-label="Open">1</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="boringssl.html">BoringSSL</a></td>
-<td data-label="Kind">library</td>
-<td data-label="KEM"><span class="st st-available">available</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-default">default</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-available">available</span></td>
-<td data-label="Signatures"><span class="st st-available">available</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">13 of 55</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="botan.html">Botan</a></td>
-<td data-label="Kind">library</td>
-<td data-label="KEM"><span class="st st-available">available</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-default">default</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-available">available</span></td>
-<td data-label="Signatures"><span class="st st-available">available</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-available">available</span></td>
-<td data-label="Answered">17 of 55</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="bouncycastle-java.html">Bouncy Castle (Java)</a></td>
-<td data-label="Kind">library</td>
-<td data-label="KEM"><span class="st st-available">available</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-default">default</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-available">available</span></td>
-<td data-label="Signatures"><span class="st st-available">available</span></td>
-<td data-label="Composite signatures"><span class="st st-available">available</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-available">available</span></td>
-<td data-label="Answered">16 of 55</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="gnutls.html">GnuTLS</a></td>
-<td data-label="Kind">library</td>
-<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-experimental">experimental</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-none">none</span></td>
-<td data-label="Signatures"><span class="st st-experimental">experimental</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">14 of 55</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="go.html">Go standard library</a></td>
-<td data-label="Kind">language-stack</td>
-<td data-label="KEM"><span class="st st-available">available</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-default">default</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-available">available</span></td>
-<td data-label="Signatures"><span class="st st-available">available</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">14 of 42</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="jdk.html">Java (OpenJDK)</a></td>
-<td data-label="Kind">language-stack</td>
-<td data-label="KEM"><span class="st st-available">available</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-default">default</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-none">none</span></td>
-<td data-label="Signatures"><span class="st st-available">available</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">15 of 42</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="liboqs.html">liboqs</a></td>
-<td data-label="Kind">library</td>
-<td data-label="KEM"><span class="st st-available">available</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-none">none</span></td>
-<td data-label="Signatures"><span class="st st-available">available</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-experimental">experimental</span></td>
-<td data-label="Answered">13 of 55</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="libressl.html">LibreSSL</a></td>
-<td data-label="Kind">library</td>
-<td data-label="KEM"><span class="st st-available">available</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-default">default</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-none">none</span></td>
-<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">12 of 55</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="libreswan.html">Libreswan</a></td>
-<td data-label="Kind">ipsec-stack</td>
-<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">2 of 5</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="libsodium.html">libsodium</a></td>
-<td data-label="Kind">library</td>
-<td data-label="KEM"><span class="st st-available">available</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Signatures"><span class="st st-planned">planned</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">8 of 55</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="libssh.html">libssh</a></td>
-<td data-label="Kind">ssh-stack</td>
-<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">2 of 8</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="mbedtls.html">Mbed TLS</a></td>
-<td data-label="Kind">library</td>
-<td data-label="KEM"><span class="st st-planned">planned</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-none">none</span></td>
-<td data-label="Signatures"><span class="st st-experimental">experimental</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-available">available</span></td>
-<td data-label="Answered">12 of 55</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="mlkem-native.html">mlkem-native</a></td>
-<td data-label="Kind">library</td>
-<td data-label="KEM"><span class="st st-available">available</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Signatures"><span class="st st-none">none</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">8 of 55</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="nodejs.html">Node.js</a></td>
-<td data-label="Kind">language-stack</td>
-<td data-label="KEM"><span class="st st-available">available</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-default">default</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-available">available</span></td>
-<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">5 of 42 · 10 inherited</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="nss.html">NSS</a></td>
-<td data-label="Kind">library</td>
-<td data-label="KEM"><span class="st st-available">available</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-default">default</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-available">available</span></td>
-<td data-label="Signatures"><span class="st st-available">available</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">15 of 55</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="openssh.html">OpenSSH</a></td>
-<td data-label="Kind">ssh-stack</td>
-<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">4 of 8</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="openssl.html">OpenSSL</a></td>
-<td data-label="Kind">library</td>
-<td data-label="KEM"><span class="st st-available">available</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-default">default</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-available">available</span></td>
-<td data-label="Signatures"><span class="st st-available">available</span></td>
-<td data-label="Composite signatures"><span class="st st-planned">planned</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-available">available</span></td>
-<td data-label="Answered">19 of 55</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="putty.html">PuTTY</a></td>
-<td data-label="Kind">ssh-stack</td>
-<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">2 of 8</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="pyca-cryptography.html">pyca/cryptography (Python)</a></td>
-<td data-label="Kind">language-stack</td>
-<td data-label="KEM"><span class="st st-available">available</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Signatures"><span class="st st-available">available</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">4 of 42</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="rustls.html">rustls</a></td>
-<td data-label="Kind">tls-stack</td>
-<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-default">default</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-available">available</span></td>
-<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">7 of 30</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="s2n-tls.html">s2n-tls</a></td>
-<td data-label="Kind">tls-stack</td>
-<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-default">default</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-available">available</span></td>
-<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">8 of 30</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="windows-schannel.html">Schannel</a></td>
-<td data-label="Kind">tls-stack</td>
-<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-available">available</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-available">available</span></td>
-<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">6 of 30</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="strongswan.html">strongSwan</a></td>
-<td data-label="Kind">ipsec-stack</td>
-<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">2 of 5</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="swift-nio-ssl.html">swift-nio-ssl</a></td>
-<td data-label="Kind">tls-stack</td>
-<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-default">default</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-available">available</span></td>
-<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">6 of 30</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="wolfssl.html">wolfSSL / wolfCrypt</a></td>
-<td data-label="Kind">library</td>
-<td data-label="KEM"><span class="st st-available">available</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-default">default</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-experimental">experimental</span></td>
-<td data-label="Signatures"><span class="st st-available">available</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-available">available</span></td>
-<td data-label="Answered">18 of 55</td>
-<td data-label="Open">–</td>
-</tr>
-</tbody>
-</table></div>
-<p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="cat-hardware">Hardware and Key Management</h2>
-<p>Where keys are generated and held rather than used: hardware security
-modules and the cloud key management services built on them. Readiness
-here gates what a regulated deployment may do at all, and it moves on
-validation timelines rather than release timelines.</p>
-<div class="tablewrap" role="region" tabindex="0" aria-label="Hardware and Key Management, scrollable table"><table style="width:100%;">
-<thead>
-<tr>
-<th>Component</th>
-<th>Kind</th>
-<th>KEM</th>
-<th>Hybrid key exchange</th>
-<th>Pure ML-KEM key exchange</th>
-<th>Signatures</th>
-<th>Composite signatures</th>
-<th>Stateful hash-based signatures</th>
-<th>Answered</th>
-<th>Open</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td data-label="Component"><a href="aws-kms.html">AWS KMS</a></td>
-<td data-label="Kind">kms</td>
-<td data-label="KEM"><span class="st st-none">none</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Signatures"><span class="st st-available">available</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">7 of 30</td>
-<td data-label="Open">1</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="crypto4a-qasm.html">Crypto4A QASM</a></td>
-<td data-label="Kind">hsm</td>
-<td data-label="KEM"><span class="st st-available">available</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Signatures"><span class="st st-available">available</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-available">available</span></td>
-<td data-label="Answered">11 of 36</td>
-<td data-label="Open">2</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="entrust-nshield.html">Entrust nShield</a></td>
-<td data-label="Kind">hsm</td>
-<td data-label="KEM"><span class="st st-available">available</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Signatures"><span class="st st-available">available</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-experimental">experimental</span></td>
-<td data-label="Answered">8 of 36</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="google-cloud-kms.html">Google Cloud KMS</a></td>
-<td data-label="Kind">kms</td>
-<td data-label="KEM"><span class="st st-experimental">experimental</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Signatures"><span class="st st-available">available</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">5 of 30</td>
-<td data-label="Open">1</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="thales-luna.html">Thales Luna HSM</a></td>
-<td data-label="Kind">hsm</td>
-<td data-label="KEM"><span class="st st-available">available</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Signatures"><span class="st st-available">available</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-available">available</span></td>
-<td data-label="Answered">13 of 36</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="utimaco-hsm.html">Utimaco u.trust General Purpose
-HSM</a></td>
-<td data-label="Kind">hsm</td>
-<td data-label="KEM"><span class="st st-available">available</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Signatures"><span class="st st-available">available</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-available">available</span></td>
-<td data-label="Answered">8 of 36</td>
-<td data-label="Open">–</td>
-</tr>
-</tbody>
-</table></div>
-<p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="cat-platforms">Platforms and Edge</h2>
-<p>The systems and intermediaries between an application and the wire:
-operating system cryptographic stacks, the proxies and load balancers
-that terminate TLS, and the tooling that issues certificates. A
-component here can enable post-quantum protection for software that
-knows nothing about it.</p>
-<div class="tablewrap" role="region" tabindex="0" aria-label="Platforms and Edge, scrollable table"><table style="width:100%;">
-<thead>
-<tr>
-<th>Component</th>
-<th>Kind</th>
-<th>KEM</th>
-<th>Hybrid key exchange</th>
-<th>Pure ML-KEM key exchange</th>
-<th>Signatures</th>
-<th>Composite signatures</th>
-<th>Stateful hash-based signatures</th>
-<th>Answered</th>
-<th>Open</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td data-label="Component"><a href="windows-adcs.html">AD CS</a></td>
-<td data-label="Kind">pki-tool</td>
-<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Composite signatures"><span class="st st-planned">planned</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">4 of 8</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="apple-cryptokit.html">Apple CryptoKit and
-corecrypto</a></td>
-<td data-label="Kind">os</td>
-<td data-label="KEM"><span class="st st-available">available</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Signatures"><span class="st st-available">available</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-none">none</span></td>
-<td data-label="Answered">5 of 42</td>
-<td data-label="Open">2</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="cloudflare-edge.html">Cloudflare edge</a></td>
-<td data-label="Kind">tls-terminator</td>
-<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-default">default</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-none">none</span></td>
-<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">5 of 11</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="haproxy.html">HAProxy</a></td>
-<td data-label="Kind">tls-terminator</td>
-<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-available">available</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">5 of 11 · 5 inherited</td>
-<td data-label="Open">1</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="nginx.html">nginx</a></td>
-<td data-label="Kind">tls-terminator</td>
-<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-available">available</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-available">available</span></td>
-<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">4 of 11 · 5 inherited</td>
-<td data-label="Open">1</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="rhel-crypto-policies.html">RHEL system-wide
-crypto-policies</a></td>
-<td data-label="Kind">os</td>
-<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-default">default</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-experimental">experimental</span></td>
-<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">5 of 42</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="windows-cng.html">Windows CNG</a></td>
-<td data-label="Kind">os</td>
-<td data-label="KEM"><span class="st st-available">available</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Signatures"><span class="st st-available">available</span></td>
-<td data-label="Composite signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-none">none</span></td>
-<td data-label="Answered">8 of 42</td>
-<td data-label="Open">–</td>
-</tr>
-<tr>
-<td data-label="Component"><a href="windows-capi2.html">Windows CryptoAPI (CAPI2)</a></td>
-<td data-label="Kind">os</td>
-<td data-label="KEM"><span class="st st-unknown">unknown</span></td>
-<td data-label="Hybrid key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Pure ML-KEM key exchange"><span class="st st-unknown">unknown</span></td>
-<td data-label="Signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Composite signatures"><span class="st st-available">available</span></td>
-<td data-label="Stateful hash-based signatures"><span class="st st-unknown">unknown</span></td>
-<td data-label="Answered">3 of 42</td>
-<td data-label="Open">–</td>
-</tr>
-</tbody>
-</table></div>
-<p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="reading-the-table">Reading the Table</h2>
-<p>Each family column shows the highest standing any member algorithm
-reaches in the family’s headline capability. Open a component for every
-row and its evidence. The scale, lowest first:</p>
+<p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="questions-the-register-answers">Questions the Register
+Answers</h2>
+<p>Each question is one sentence, answered by a table of the components
+that can and cannot do it yet.</p>
 <ul>
-<li><span class="st st-none">none</span> A source states the component
-does not support it, or has decided not to. Not the same as unknown:
-this needs a citation too.</li>
-<li><span class="st st-planned">planned</span> Announced, roadmapped, or
-in an open pull request or draft release note. Nothing a user can run
-yet.</li>
-<li><span class="st st-experimental">experimental</span> Runnable but
-gated: a build flag, an unstable feature, a preview or beta channel, a
-separate provider or plugin that the project itself ships or
-endorses.</li>
-<li><span class="st st-available">available</span> Shipped in a general
-release, usable through the normal API or configuration, but not
-selected unless the user asks for it.</li>
-<li><span class="st st-default">default</span> On without configuration
-in the capability’s own context (see capabilities.yaml). For a TLS key
-exchange this means offered in the default group list; for a signature
-it means accepted by default in verification paths; for a FIPS module it
-means inside the validated boundary.</li>
-<li><span class="st st-unknown">unknown</span> No cited cell and no gap
-recorded – the question has not been asked.</li>
-<li><abbr class="st-na" title="Not a real question -- An example: a TLS named group is not a certificate key type.">n/a</abbr>
-Not a real question: a combination nobody would build, such as a
-composite signature over SSH or a TLS named group in a certificate. The
-reason is on the cell; the pairs are declared once, for every component,
-in the register’s vocabulary.</li>
-<li><span class="st st-derived">available · via OpenSSL</span> An answer
-this component does not hold: its upstream’s, as of the version this one
-carries. Greyed because it is borrowed, and labelled with where from –
-the day the upstream ships something new, this does not follow until the
-component rebuilds.</li>
+<li><a href="q-pure-ml-dsa.html">Which components can sign with pure
+ML-DSA today?</a></li>
+<li><a href="q-hybrid-tls.html">Which components can negotiate a hybrid
+post-quantum TLS group?</a></li>
+<li><a href="q-hybrid-tls-by-default.html">Which components offer a
+hybrid post-quantum TLS group with no configuration?</a></li>
+<li><a href="q-pure-ml-kem-tls.html">Which components can negotiate a
+pure ML-KEM TLS group?</a></li>
+<li><a href="q-ml-dsa-certificates.html">Which components can handle
+ML-DSA X.509 certificates?</a></li>
+<li><a href="q-fips-validated-ml-kem.html">Which components have ML-KEM
+inside a FIPS 140-3 validated module?</a></li>
 </ul>
-<p><strong>Answered</strong> is a fraction now, and the denominator is
-the honest part. It counts only the questions a component can actually
-be asked: its kind’s capabilities against the algorithm rows, minus
-every pair the register marks not a real question – a composite
-signature over SSH, a TLS group in a certificate. The numerator is cells
-backed by a cited source plus absences somebody searched for and
-confirmed, because a checked absence is knowledge too. Answers INHERITED
-from an upstream are shown separately and deliberately not counted: they
-are real, but they are not this component’s. <strong>Open</strong>
-counts the questions still being worked.</p>
-<p>Across the whole register that is <strong>362 of 1577</strong>, or
-22%. This figure was withheld until 2026-09-14, because the earlier
-denominator counted combinations nobody would build and so reported the
-register as far emptier than it was. A fraction against a meaningless
-denominator is worse than no fraction at all: it is the first number a
-reader disbelieves, and they would have been right to.</p>
-<p>An empty cell says what was done about it: <span
-class="st st-notchecked">not checked</span> nobody has looked; <span
-class="st st-searching">searching, 1 of 2 passes</span> a pass is done,
-not yet the second; <span class="st st-absent">none found
-2026-01-01</span> searched to completion and came back empty, with the
-artifacts named on the component page. A completed search older than 90
-days is marked for recheck.</p>
-<p>Every chip states its own meaning in words, so the colour is a
-shortcut rather than the message: the table reads the same in greyscale,
-in print, and to a reader who does not separate the hues.</p>
+<p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="more">More</h2>
+<ul>
+<li><a href="vendors.html">Vendors</a>: the vendors with more than one
+component, and where each platform stands as a whole.</li>
+<li><a href="mtc-readiness.html">MTC readiness</a>: who is experimenting
+with Merkle Tree Certificates, by role.</li>
+<li><a href="how-to-read.html">How to read the tables</a>: the status
+scale, what Answered and Open count, and what an empty cell says.</li>
+<li><a href="all.html">Everything on one page</a>: the long tables
+together, for searching across all of it.</li>
+</ul>
 <p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="recent-changes">Recent Changes</h2>
 <ul>
+<li>2026-12-17: register: restructure into category pages, MTC
+readiness, MTC site section; patrol 2026-12-17 – no status moves (19
+stale components re-read, libressl 4.3.5), Microsoft/Edge MTC row
+corrected</li>
+<li>2026-12-13: patrol: 2026-12-13 – boringssl ML-DSA to default, aws-lc
+5.17.0 and aws-lc-rs 1.20.0, strongswan 6.2.0 ML-DSA, liboqs 0.17.0, go
+1.27.5, nodejs 26.15.0; cabforum update and edition v10</li>
 <li>2026-12-06: patrol: 2026-12-06</li>
 <li>2026-11-29: patrol: 2026-11-29 cabforum and register; update and
 full edition 2026-11-29-v8</li>
@@ -844,10 +163,6 @@ update 2026-10-15; launch agent waits for background agents</li>
 slot)</li>
 <li>2026-09-26: patrol: first cabforum and register patrol, cabforum off
 the paid schedule</li>
-<li>2026-09-23: register: the last four gaps that were ours to
-answer</li>
-<li>2026-09-14: register: B3 phase 3 – propagation, and the refusals
-that make it honest</li>
 </ul>
   <p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p></article>
 

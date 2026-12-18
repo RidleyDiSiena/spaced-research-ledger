@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MTC Readiness | PQC Readiness Register</title>
+  <meta name="description" content="Who is experimenting with Merkle Tree Certificates: browsers, TLS libraries, servers, CAs and log operators.">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/console.css">
+  <script>(function(){var t="blue";try{var s=localStorage.getItem("srl-theme");if(s==="blue"||s==="classic")t=s}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
+  <script src="../assets/menu.js" defer></script>
+  <script src="../assets/rail.js" defer></script>
+</head>
+<body class="wide">
+<div class="shell">
+<nav class="rail" id="rail" aria-label="Site menu"><a href="../index.html">SRL Home</a></nav>
+<div class="pane">
+<header class="masthead">
+  <div class="bar" aria-hidden="true"><i class="elbow"></i><i class="seg b"></i><i class="seg"></i></div>
+  <span class="thm" id="theme" role="group" aria-label="Theme"><button type="button" data-t="blue" aria-pressed="true" title="Console blue (default)">Blue</button><button type="button" data-t="classic" aria-pressed="false" title="Classic console colours">Classic</button></span>
+</header>
+
+<main>
+  <div class="titleblock">
+    <h1>MTC Readiness</h1>
+    <p class="standfirst">Who is experimenting with Merkle Tree Certificates: browsers, TLS libraries, servers, CAs and log operators.</p>
+    <p class="updated">50 participants &middot; newest check 2026-12-17</p>
+  </div>
+
+  <nav class="contents" id="page-contents" aria-label="Contents">
+    <h2 class="contents-heading">Contents</h2>
+<ul>
+<li><a href="#at-a-glance" id="toc-at-a-glance">At a Glance</a></li>
+<li><a href="#browsers-and-root-programs"
+id="toc-browsers-and-root-programs">Browsers and root programs</a></li>
+<li><a href="#tls-libraries-and-language-stacks"
+id="toc-tls-libraries-and-language-stacks">TLS libraries and language
+stacks</a></li>
+<li><a href="#servers-proxies-and-acme-software"
+id="toc-servers-proxies-and-acme-software">Servers, proxies and ACME
+software</a></li>
+<li><a href="#certificate-authorities"
+id="toc-certificate-authorities">Certificate authorities</a></li>
+<li><a href="#log-operators-mirrors-and-cosigners"
+id="toc-log-operators-mirrors-and-cosigners">Log operators, mirrors and
+cosigners</a></li>
+<li><a href="#specifications-and-tooling"
+id="toc-specifications-and-tooling">Specifications and tooling</a></li>
+</ul>
+  </nav>
+
+  <article class="prose">
+<p>Merkle Tree Certificates (MTC) are a proposed certificate format from
+the IETF PLANTS working group: a CA signs a tree of many certificates at
+once, so each connection carries a short proof in place of several large
+post-quantum signatures. MTC is <strong>not</strong> part of FIPS 205
+(SLH-DSA); both use hash trees, which is where the two get confused.
+Only some components could ever use it: TLS stacks, browsers, and the
+CAs and log operators that would issue and mirror it, which is why it
+has a table of its own here and not a column on every component.</p>
+<p>This page is the per-participant view. The story around it, from the
+same data, is in the <a href="../mtc-status/index.html">Merkle Tree
+Certificates section</a>: <a href="../mtc-status/backers.html">who is
+backing it</a>, <a href="../mtc-status/standards.html">the IETF work and
+specifications</a>, <a href="../mtc-status/forum.html">the CA/Browser
+Forum angle</a>, <a href="../mtc-status/rollout.html">rollout dates</a>,
+<a href="../mtc-status/testing.html">testing progress</a>.</p>
+<p>Status for MTC reads: <span class="st st-none">none</span> checked,
+nothing public found; <span class="st st-planned">planned</span>
+announced, nothing to run; <span
+class="st st-experimental">experimental</span> behind a flag, in a test
+root store or staging; <span class="st st-available">available</span> in
+a release or service usable without a flag; <span
+class="st st-default">default</span> on by default.</p>
+<p>A <strong>none</strong> means two web searches and the project’s
+release notes found nothing public on the date shown. It is not a code
+audit: an unmerged branch or private work would not appear.</p>
+<h2 id="at-a-glance">At a Glance</h2>
+<p><span class="st st-available">available</span> 1 · <span
+class="st st-experimental">experimental</span> 12 · <span
+class="st st-planned">planned</span> 14 · <span
+class="st st-none">none</span> 23</p>
+<p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="browsers-and-root-programs">Browsers and root programs</h2>
+<div class="tablewrap" role="region" tabindex="0" aria-label="Browsers and root programs, scrollable table"><table style="width:100%;">
+<thead>
+<tr>
+<th>Who</th>
+<th>Status</th>
+<th>What</th>
+<th>Since</th>
+<th>Last checked</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Who"><span id="mtc-chrome"></span>Chrome</td>
+<td data-label="Status"><span class="st st-experimental">experimental</span></td>
+<td data-label="What">Runs the phase 1 MTC experiment: a Chrome Canary test root store
+behind the verify-mtcs and test-root-store flags, with test issuers
+(TrustAsia, DigiCert, NAVER Cloud) open to CA and CT log operators.</td>
+<td data-label="Since">2026-07-31</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">1</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-firefox"></span>Firefox (Mozilla)</td>
+<td data-label="Status"><span class="st st-planned">planned</span></td>
+<td data-label="What">Mozilla states an aim to support MTCs in Firefox in Q1 2027; no
+shipped date, and no Firefox or NSS MTC code found.</td>
+<td data-label="Since">2026-12-10</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a
+href="https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/Hz2eddjL68c">1</a>
+<a
+href="https://bugzilla.mozilla.org/show_bug.cgi?id=1357226">2</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-microsoft-edge"></span>Microsoft Edge</td>
+<td data-label="Status"><span class="st st-planned">planned</span></td>
+<td data-label="What">Microsoft says Edge is working toward MTC support in early 2027 with
+its Trusted Root Program, after ending trust in P-256 CA keys by 15
+March 2027; Windows TLS support is not addressed.</td>
+<td data-label="Since">2026-12-04</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a
+href="https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/">1</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-apple-safari"></span>Safari (Apple)</td>
+<td data-label="Status"><span class="st st-planned">planned</span></td>
+<td data-label="What">Apple Root Program announced a new MTC policy limited to server
+authentication and promised a draft; the draft is not yet in its policy
+repository, and no Safari MTC build is known.</td>
+<td data-label="Since">2026-09-21</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a
+href="https://groups.google.com/a/chromium.org/g/ct-policy/c/QGZw2ADMXvk/m/pR3A5uRZCAAJ">1</a>
+<a
+href="https://github.com/apple/apple-root-program/blob/main/policy.md">2</a></td>
+</tr>
+</tbody>
+</table></div>
+<p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="tls-libraries-and-language-stacks">TLS libraries and language
+stacks</h2>
+<div class="tablewrap" role="region" tabindex="0" aria-label="TLS libraries and language stacks, scrollable table"><table style="width:100%;">
+<thead>
+<tr>
+<th>Who</th>
+<th>Status</th>
+<th>What</th>
+<th>Since</th>
+<th>Last checked</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Who"><span id="mtc-bouncycastle-java"></span><a
+href="bouncycastle-java.html">Bouncy Castle (Java)</a></td>
+<td data-label="Status"><span class="st st-available">available</span></td>
+<td data-label="What">Bouncy Castle’s Java library ships an MTC package (cert.plants) with
+MTC CA, cosigner and validator classes in its released 1.87 Javadoc;
+whether it is marked experimental was not checked.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a
+href="https://downloads.bouncycastle.org/java/docs/bcpkix-jdk18on-javadoc/org/bouncycastle/cert/plants/package-summary.html">1</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-boringssl"></span><a
+href="boringssl.html">BoringSSL</a></td>
+<td data-label="Status"><span class="st st-experimental">experimental</span></td>
+<td data-label="What">Google’s BoringSSL has MTC verification code on main (Merkle
+inclusion proofs, standalone MTC verification and draft-07 updates),
+with the draft-07 flag removed in November 2026; no released build is
+named.</td>
+<td data-label="Since">2025-09-09</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a
+href="https://github.com/google/boringssl/commit/f53c8ff1a32f280a62bd65b6c9b70f2fcabb970a">1</a>
+<a
+href="https://boringssl.googlesource.com/boringssl.git/+/f89068d3030374395c4b070838d1f4d9bbef5465">2</a>
+<a href="https://github.com/google/boringssl">3</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-openssl"></span><a
+href="openssl.html">OpenSSL</a></td>
+<td data-label="Status"><span class="st st-experimental">experimental</span></td>
+<td data-label="What">OpenSSL merged an MTC and TLS Trust Anchor Identifiers feature
+branch, with follow-up PRs on draft references and MTC callbacks still
+open; no release includes it.</td>
+<td data-label="Since">2026-09-27</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a href="https://github.com/openssl/openssl/pull/33014">1</a> <a
+href="https://github.com/openssl/openssl/pull/34444">2</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-rustls"></span><a href="rustls.html">rustls</a></td>
+<td data-label="Status"><span class="st st-planned">planned</span></td>
+<td data-label="What">Rustls has only a tracker issue asking for MTC support, where a
+maintainer says they will definitely want it; a webpki MTC verification
+PR was closed unmerged.</td>
+<td data-label="Since">2026-06-03</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a href="https://github.com/rustls/rustls/issues/3079">1</a> <a
+href="https://github.com/rustls/webpki/pull/547">2</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-wolfssl"></span><a
+href="wolfssl.html">wolfSSL</a></td>
+<td data-label="Status"><span class="st st-planned">planned</span></td>
+<td data-label="What">An open wolfSSL PR adds MTC draft-08 verification only, targeting
+master and not a released version.</td>
+<td data-label="Since">2026-11-29</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a href="https://github.com/wolfSSL/wolfssl/pull/12310">1</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-aws-lc"></span><a href="aws-lc.html">AWS-LC</a></td>
+<td data-label="Status"><span class="st st-none">none</span></td>
+<td data-label="What">No public MTC work found.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a href="https://github.com/awslabs/aws-lc/releases">1</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-gnutls"></span><a href="gnutls.html">GnuTLS</a></td>
+<td data-label="Status"><span class="st st-none">none</span></td>
+<td data-label="What">No public MTC work found.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a href="https://www.gnutls.org/news.html">1</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-go"></span><a href="go.html">Go crypto/tls and
+crypto/x509</a></td>
+<td data-label="Status"><span class="st st-none">none</span></td>
+<td data-label="What">No public MTC work found.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a href="https://go.dev/doc/go1.27">1</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-jdk"></span><a href="jdk.html">JDK (OpenJDK)</a></td>
+<td data-label="Status"><span class="st st-none">none</span></td>
+<td data-label="What">No public MTC work found; JDK 27 hybrid post-quantum TLS key
+exchange (JEP 527) covers key exchange only, not certificates.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a href="https://openjdk.org/jeps/527">1</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-mbedtls"></span><a href="mbedtls.html">Mbed
+TLS</a></td>
+<td data-label="Status"><span class="st st-none">none</span></td>
+<td data-label="What">No public MTC work found.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a href="https://github.com/Mbed-TLS/mbedtls/releases">1</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-nodejs"></span><a href="nodejs.html">Node.js</a></td>
+<td data-label="Status"><span class="st st-none">none</span></td>
+<td data-label="What">No public MTC work found.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a href="https://nodejs.org/api/tls.html">1</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-nss"></span><a href="nss.html">NSS</a></td>
+<td data-label="Status"><span class="st st-none">none</span></td>
+<td data-label="What">No public MTC work found.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a href="https://github.com/nss-dev/nss/releases">1</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-pyca-cryptography"></span><a
+href="pyca-cryptography.html">pyca/cryptography</a></td>
+<td data-label="Status"><span class="st st-none">none</span></td>
+<td data-label="What">No public MTC work found; only third-party Python MTC code (a 2023
+reference implementation and an ASN.1 package) was seen.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a
+href="https://github.com/pyca/cryptography/blob/main/CHANGELOG.rst">1</a>
+<a href="https://github.com/pyca/cryptography/issues/16143">2</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-s2n-tls"></span><a
+href="s2n-tls.html">s2n-tls</a></td>
+<td data-label="Status"><span class="st st-none">none</span></td>
+<td data-label="What">No public MTC work found.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a
+href="https://aws.github.io/s2n-tls/usage-guide/ch16-post-quantum.html">1</a></td>
+</tr>
+</tbody>
+</table></div>
+<p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="servers-proxies-and-acme-software">Servers, proxies and ACME
+software</h2>
+<div class="tablewrap" role="region" tabindex="0" aria-label="Servers, proxies and ACME software, scrollable table"><table style="width:100%;">
+<thead>
+<tr>
+<th>Who</th>
+<th>Status</th>
+<th>What</th>
+<th>Since</th>
+<th>Last checked</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Who"><span id="mtc-cloudflare-edge"></span><a
+href="cloudflare-edge.html">Cloudflare (edge and CA)</a></td>
+<td data-label="Status"><span class="st st-experimental">experimental</span></td>
+<td data-label="What">Cloudflare ran a Chrome Beta bootstrap MTC experiment serving MTCs
+to 50 percent of Beta 146 users for selected free-plan domains (wound
+down August 2026), and is building an MTC CA and mirroring cosigners
+targeting early 2027.</td>
+<td data-label="Since">2025-06-10</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a href="https://blog.cloudflare.com/pq-ca-with-mtcs/">1</a> <a
+href="https://github.com/cloudflare/azul/pull/48">2</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-letsencrypt-boulder"></span>Let’s Encrypt
+(Boulder)</td>
+<td data-label="Status"><span class="st st-experimental">experimental</span></td>
+<td data-label="What">Let’s Encrypt’s Boulder has MTC code merged (an MTC CA service and a
+standalone MTC endpoint); a staging environment issuing MTCs is targeted
+for late 2026 and not yet confirmed live.</td>
+<td data-label="Since">2026-06-03</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a href="https://github.com/letsencrypt/boulder/pull/8776">1</a> <a
+href="https://github.com/letsencrypt/boulder/pull/9102">2</a> <a
+href="https://letsencrypt.org/2026/06/03/pq-certs">3</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-nginx"></span><a href="nginx.html">nginx</a></td>
+<td data-label="Status"><span class="st st-experimental">experimental</span></td>
+<td data-label="What">An nginx-acme request for MTC support was opened 16 Dec 2026; a
+maintainer-side reply says a standalone MTC can be issued and loaded by
+nginx for TLS, with no commitment to full support.</td>
+<td data-label="Since">2026-12-16</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a href="https://github.com/nginx/nginx-acme/issues/248">1</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-acme-sh"></span>acme.sh</td>
+<td data-label="Status"><span class="st st-none">none</span></td>
+<td data-label="What">No public MTC work found.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a
+href="https://github.com/acmesh-official/acme.sh/releases">1</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-apache-httpd"></span>Apache httpd (mod_ssl)</td>
+<td data-label="Status"><span class="st st-none">none</span></td>
+<td data-label="What">No public MTC work found; mod_ssl_ct covers RFC 6962 Certificate
+Transparency only.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a
+href="https://httpd.apache.org/docs/trunk/mod/mod_ssl_ct.html">1</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-caddy"></span>Caddy</td>
+<td data-label="Status"><span class="st st-none">none</span></td>
+<td data-label="What">No public MTC work found.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a href="https://github.com/caddyserver/caddy/releases">1</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-certbot"></span>Certbot</td>
+<td data-label="Status"><span class="st st-none">none</span></td>
+<td data-label="What">No public MTC work found.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a href="https://github.com/certbot/certbot/releases">1</a> <a
+href="https://github.com/certbot/certbot/issues/10706">2</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-haproxy"></span><a
+href="haproxy.html">HAProxy</a></td>
+<td data-label="Status"><span class="st st-none">none</span></td>
+<td data-label="What">No public MTC work found.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a href="https://github.com/haproxy/haproxy/releases">1</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-lego"></span>lego</td>
+<td data-label="Status"><span class="st st-none">none</span></td>
+<td data-label="What">No public MTC work found.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a href="https://github.com/go-acme/lego/releases">1</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-pebble"></span>Pebble</td>
+<td data-label="Status"><span class="st st-none">none</span></td>
+<td data-label="What">No public MTC work found.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a href="https://github.com/letsencrypt/pebble">1</a></td>
+</tr>
+</tbody>
+</table></div>
+<p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="certificate-authorities">Certificate authorities</h2>
+<div class="tablewrap" role="region" tabindex="0" aria-label="Certificate authorities, scrollable table"><table style="width:100%;">
+<thead>
+<tr>
+<th>Who</th>
+<th>Status</th>
+<th>What</th>
+<th>Since</th>
+<th>Last checked</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Who"><span id="mtc-cloudflare-ca"></span>Cloudflare (public MTC CA)</td>
+<td data-label="Status"><span class="st st-experimental">experimental</span></td>
+<td data-label="What">Ran a live MTC bootstrap experiment with Chrome Beta 146 that ended
+in August 2026, and is building its own public CA with MTC issuance
+aimed at Chrome’s quantum-resistant root store in early 2027.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a href="https://blog.cloudflare.com/pq-ca-with-mtcs/">1</a> <a
+href="https://blog.cloudflare.com/bootstrap-mtc/">2</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-digicert"></span>DigiCert</td>
+<td data-label="Status"><span class="st st-experimental">experimental</span></td>
+<td data-label="What">Is listed as a public test issuer of experimental MTCs in Chrome’s
+test root store and says it is beta-testing MTCs in the Chrome
+Quantum-resistant Root Program, with an open-source MTC Playground for
+local learning.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">1</a>
+<a
+href="https://www.digicert.com/blog/what-are-merkle-tree-certificates">2</a>
+<a
+href="https://www.digicert.com/blog/digicert-mtc-playground">3</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-naver-cloud-trust-services"></span>NAVER Cloud Trust
+Services</td>
+<td data-label="Status"><span class="st st-experimental">experimental</span></td>
+<td data-label="What">Is listed as a public test issuer of experimental MTCs in Chrome’s
+MTC test root store.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">1</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-trustasia"></span>TrustAsia</td>
+<td data-label="Status"><span class="st st-experimental">experimental</span></td>
+<td data-label="What">Is a public test issuer in Chrome’s MTC test root store, after
+filing a test MTC CA operator request on July 24 2026 that uses
+TrustAsia’s CT log shards.</td>
+<td data-label="Since">2026-07-24</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">1</a>
+<a
+href="https://postquantum.com/security-pqc/trustasia-mtc-chrome-test-root/">2</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-google-trust-services"></span>Google Trust
+Services</td>
+<td data-label="Status"><span class="st st-planned">planned</span></td>
+<td data-label="What">Plans an MTC test endpoint for subscribers and ACME client
+maintainers in January 2027, with production endpoints to follow soon
+after.</td>
+<td data-label="Since">2026-12-03</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a
+href="https://developers.google.com/public-key-infrastructure/updates/december2026-issuing-ca-defaults">1</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-lets-encrypt"></span>Let’s Encrypt</td>
+<td data-label="Status"><span class="st st-planned">planned</span></td>
+<td data-label="What">Has chosen Merkle Tree Certificates as its post-quantum path and
+targets general availability in early February 2027, with no staging
+date given in the December update.</td>
+<td data-label="Since">2026-06-03</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a href="https://letsencrypt.org/2026/06/03/pq-certs">1</a> <a
+href="https://letsencrypt.org/2026/12/03/crypto-algorithms">2</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-microsoft-pki"></span>Microsoft PKI (Edge and Trusted
+Root Program)</td>
+<td data-label="Status"><span class="st st-planned">planned</span></td>
+<td data-label="What">Says Edge is working toward MTC support for post-quantum
+authentication in early 2027, working with the Microsoft Trusted Root
+Program and CAs.</td>
+<td data-label="Since">2026-12-04</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a
+href="https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/">1</a>
+<a
+href="https://www.microsoft.com/en-us/security/blog/2026/10/08/post-quantum-authentication-why-organizations-should-start-testing-certificate-ecosystems-now">2</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-sectigo"></span>Sectigo</td>
+<td data-label="Status"><span class="st st-planned">planned</span></td>
+<td data-label="What">Says MTCs are in early access from December 2026 and plans MTCs over
+ACME in Sectigo Certificate Manager in early 2027, with a bundled public
+PKI option planned for 2027.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a
+href="https://www.sectigo.com/uploads/resources/Sectigo-MTC-Customer-Training-Brief.pdf">1</a>
+<a
+href="https://www.sectigo.com/resource-library/sectigo-statement-pqc-news-crypto-agility">2</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-actalis"></span>Actalis</td>
+<td data-label="Status"><span class="st st-none">none</span></td>
+<td data-label="What">No public MTC work found.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">1</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-amazon-trust-services"></span>Amazon Trust
+Services</td>
+<td data-label="Status"><span class="st st-none">none</span></td>
+<td data-label="What">No public MTC work found.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a
+href="https://aws.amazon.com/about-aws/whats-new/2026/07/aws-certificate-manager-acme">1</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-buypass"></span>Buypass</td>
+<td data-label="Status"><span class="st st-none">none</span></td>
+<td data-label="What">No public MTC work found.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">1</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-certainly-fastly"></span>Certainly (Fastly)</td>
+<td data-label="Status"><span class="st st-none">none</span></td>
+<td data-label="What">No public MTC work found.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">1</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-entrust"></span>Entrust</td>
+<td data-label="Status"><span class="st st-none">none</span></td>
+<td data-label="What">No public MTC work found.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">1</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-globalsign"></span>GlobalSign</td>
+<td data-label="Status"><span class="st st-none">none</span></td>
+<td data-label="What">No public MTC work found.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">1</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-ssl-com"></span>SSL.com</td>
+<td data-label="Status"><span class="st st-none">none</span></td>
+<td data-label="What">No public MTC work found.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">1</a></td>
+</tr>
+</tbody>
+</table></div>
+<p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="log-operators-mirrors-and-cosigners">Log operators, mirrors and
+cosigners</h2>
+<div class="tablewrap" role="region" tabindex="0" aria-label="Log operators, mirrors and cosigners, scrollable table"><table style="width:100%;">
+<thead>
+<tr>
+<th>Who</th>
+<th>Status</th>
+<th>What</th>
+<th>Since</th>
+<th>Last checked</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Who"><span id="mtc-cloudflare-azul-mirror"></span>Cloudflare (Azul
+mirroring cosigner)</td>
+<td data-label="Status"><span class="st st-planned">planned</span></td>
+<td data-label="What">Is building a mirroring cosigner into its open-source Rust log Azul
+using the C2SP tlog-mirror protocol, and plans to run mirrors for other
+pilot CAs.</td>
+<td data-label="Since">2026-09-29</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a href="https://blog.cloudflare.com/pq-ca-with-mtcs/">1</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-geomys"></span>Geomys (Filippo Valsorda)</td>
+<td data-label="Status"><span class="st st-planned">planned</span></td>
+<td data-label="What">Filed a Chrome test-operator request on July 31 2026 for a mirroring
+cosigner and co-authors the IETF MTC draft; acceptance into the test
+store is not confirmed.</td>
+<td data-label="Since">2026-07-31</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a
+href="https://postquantum.com/security-pqc/trustasia-mtc-chrome-test-root/">1</a>
+<a
+href="https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/">2</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-google-ct-log-operators"></span>Google CT log
+operators (Chrome Phase 2)</td>
+<td data-label="Status"><span class="st st-planned">planned</span></td>
+<td data-label="What">Chrome plans to invite existing CT log operators with a usable log
+before February 1 2026 to bootstrap public MTC logs and mirrors in Phase
+2, targeted for Q1 2027.</td>
+<td data-label="Since">2026-02-27</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a
+href="https://security.googleblog.com/2026/02/cultivating-robust-and-efficient.html?m=1">1</a>
+<a
+href="https://groups.google.com/a/chromium.org/g/mtcs/c/l1urhXU_Zg8">2</a></td>
+</tr>
+</tbody>
+</table></div>
+<p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="specifications-and-tooling">Specifications and tooling</h2>
+<div class="tablewrap" role="region" tabindex="0" aria-label="Specifications and tooling, scrollable table"><table style="width:100%;">
+<thead>
+<tr>
+<th>Who</th>
+<th>Status</th>
+<th>What</th>
+<th>Since</th>
+<th>Last checked</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Who"><span id="mtc-bwesterb-mtc-go"></span>bwesterb Go implementation of
+MTC (github.com/bwesterb/mtc)</td>
+<td data-label="Status"><span class="st st-experimental">experimental</span></td>
+<td data-label="What">A personal Go implementation with CA, mirror and verification code
+that is based on an outdated pre-photosynthesis draft and has no TLS or
+ACME integration yet.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a href="https://github.com/bwesterb/mtc">1</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-chrome-mtc-test-root-store"></span>Chrome MTC test
+root store (CQRP testing)</td>
+<td data-label="Status"><span class="st st-experimental">experimental</span></td>
+<td data-label="What">Chrome’s test root store for MTCs is accepting test requests since
+July 31 2026 and runs only in Chrome 152 or later behind the verify-mtcs
+and test-root-store flags.</td>
+<td data-label="Since">2026-07-31</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">1</a>
+<a
+href="https://groups.google.com/a/chromium.org/g/mtcs/c/vGcZyAM4ra8">2</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-c2sp-tlog-specs"></span>C2SP tlog specifications
+(tiles, mirror, cosignature, checkpoint, witness, mtc-tlog)</td>
+<td data-label="Status"><span class="st st-planned">planned</span></td>
+<td data-label="What">The C2SP repository holds the tiled-log specifications that MTC
+logs, mirrors and cosigners would use, including an mtc-tlog spec file,
+with no release tags shown.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a href="https://github.com/C2SP/C2SP/tree/main">1</a></td>
+</tr>
+<tr>
+<td data-label="Who"><span id="mtc-ietf-plants-merkle-tree-certs"></span>IETF PLANTS
+draft-ietf-plants-merkle-tree-certs</td>
+<td data-label="Status"><span class="st st-planned">planned</span></td>
+<td data-label="What">The PLANTS working group draft for MTCs is at version 09 and in
+working group last call, with no IESG stage yet.</td>
+<td data-label="Since">–</td>
+<td data-label="Last checked">2026-12-17</td>
+<td data-label="Source"><a
+href="https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/">1</a></td>
+</tr>
+</tbody>
+</table></div>
+  <p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p></article>
+
+
+  <nav class="pager" aria-label="Parts">
+    <a class="pager-up" href="index.html"><span>Up</span>PQC Readiness Register</a>
+  </nav>
+</main>
+
+<footer class="colophon">
+  <p>Every statement is cited to a public source.
+     The ledger takes no editorial position and endorses no product.</p>
+</footer>
+</div>
+</div>
+</body>
+</html>

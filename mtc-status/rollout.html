@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Merkle Tree Certificates: Rollout Timeline | Spaced Research Ledger</title>
+  <meta name="description" content="Status of Merkle Tree Certificates for public-trust TLS: backers, testing, expected timing.">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/console.css">
+  <script>(function(){var t="blue";try{var s=localStorage.getItem("srl-theme");if(s==="blue"||s==="classic")t=s}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
+  <script src="../assets/menu.js" defer></script>
+  <script src="../assets/rail.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<nav class="rail" id="rail" aria-label="Site menu"><a href="../index.html">SRL Home</a></nav>
+<div class="pane">
+<header class="masthead">
+  <div class="bar" aria-hidden="true"><i class="elbow"></i><i class="seg b"></i><i class="seg"></i></div>
+  <span class="thm" id="theme" role="group" aria-label="Theme"><button type="button" data-t="blue" aria-pressed="true" title="Console blue (default)">Blue</button><button type="button" data-t="classic" aria-pressed="false" title="Classic console colours">Classic</button></span>
+</header>
+
+<main>
+  <div class="titleblock">
+    <h1>Merkle Tree Certificates: Rollout Timeline</h1>
+    <p class="standfirst"><a href="index.html">Overview</a> &middot; <a href="backers.html">Who Is Backing It</a> &middot; <a href="standards.html">IETF and Specifications</a> &middot; <a href="forum.html">CA/Browser Forum</a> &middot; <a href="rollout.html">Rollout Timeline</a> &middot; <a href="testing.html">Testing Progress</a></p>
+    <p class="updated">Last updated: 2026-12-17</p>
+  </div>
+
+
+  <article class="prose">
+<p><em>An experimental, AI-driven status page from SRL, rebuilt from
+public sources each week. AI makes mistakes: check the linked source
+before relying on any statement. Dates are plans unless stated
+otherwise.</em></p>
+<h2 id="when-does-it-roll-out">When does it roll out?</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>When</th>
+<th>What</th>
+<th>Who says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Done (to Aug 2026)</td>
+<td>Chrome and Cloudflare experiment: billions of MTCs to 50% of Chrome
+Beta 146, 9% faster median, classical signatures only</td>
+<td><a
+href="https://www.infoq.com/news/2026/11/cloudflare-merkle-certificates/">InfoQ</a></td>
+</tr>
+<tr>
+<td>Now</td>
+<td>Test root store in Chrome Canary 152+ (two flags), test issuers
+open</td>
+<td><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">Chrome
+testing</a></td>
+</tr>
+<tr>
+<td>Late 2026</td>
+<td>Let’s Encrypt staging issues MTCs</td>
+<td><a href="https://letsencrypt.org/2026/06/03/pq-certs">LE
+blog</a></td>
+</tr>
+<tr>
+<td>Q1 2027</td>
+<td>Chrome Phase 2: existing CT log operators run first public MTC logs
+and mirrors. Cloudflare says production MTC issuance starts.</td>
+<td><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/faq/">Chrome
+FAQ</a>, <a
+href="https://siliconangle.com/2026/09/29/cloudflare-to-become-a-public-certificate-authority-with-post-quantum-certificates/">SiliconANGLE</a></td>
+</tr>
+<tr>
+<td>Q1 2027</td>
+<td>Mozilla aims to support MTCs in Firefox. An aim, not a shipped
+date.</td>
+<td><a
+href="https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/Hz2eddjL68c">Mozilla
+dev-security-policy, 10 Dec</a></td>
+</tr>
+<tr>
+<td>Jan 2027</td>
+<td>Google Trust Services: MTC test endpoint for subscribers and ACME
+client maintainers, per its December announcement (updated 7 Dec). Taken
+from the register’s record; not re-opened this week.</td>
+<td><a
+href="https://developers.google.com/public-key-infrastructure/updates/december2026-issuing-ca-defaults">GTS
+December 2026 update</a></td>
+</tr>
+<tr>
+<td>Early 2027</td>
+<td>Microsoft Edge: working toward MTC support. A target in the Edge
+team’s post, not a release build.</td>
+<td><a
+href="https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/">Edge
+blog, 4 Dec</a></td>
+</tr>
+<tr>
+<td>Early Feb 2027 (target)</td>
+<td>Let’s Encrypt MTC general availability, per its 3 Dec post, which
+says no specific timeline is announced. Taken from the register’s
+record; not re-opened this week.</td>
+<td><a href="https://letsencrypt.org/2026/12/03/crypto-algorithms">LE 3
+Dec post</a></td>
+</tr>
+<tr>
+<td>Late summer 2027</td>
+<td>Apple opens MTC CA applications</td>
+<td><a
+href="https://postquantum.com/security-pqc/apple-mtc-policy-post-quantum/">Apple
+summary</a></td>
+</tr>
+<tr>
+<td>Q3 2027</td>
+<td>Chrome Phase 3: Quantum-resistant Root Store launches, first MTC CAs
+onboarded</td>
+<td><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/faq/">Chrome
+FAQ</a></td>
+</tr>
+<tr>
+<td>No date yet</td>
+<td>Chrome policy 1.0.0 (section 2.4.4): pre-issuance linting is SHOULD,
+and a future update is expected to make it mandatory. The 15 Sep 2027
+date in the earlier draft is not in 1.0.0.</td>
+<td><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/policy/">Chrome
+policy 1.0.0</a></td>
+</tr>
+<tr>
+<td>1 Jan 2029</td>
+<td>Chrome policy 1.0.0 (section 2.6.1): the HSM holding CA Cosigner
+keys that Chrome does not already trust must have CMVP certification
+covering ML-DSA and ML-KEM</td>
+<td><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/policy/">Chrome
+policy 1.0.0</a></td>
+</tr>
+</tbody>
+</table>
+<p>Not found anywhere: a date by which <strong>all</strong> public-trust
+CAs must support MTC. The plan is a new, separate store, so existing CAs
+are not required to move. Chrome says it expects classical X.509 to
+continue alongside it.</p>
+<p>Risks to these dates: the IETF draft is still moving (-09 on 2 Dec;
+in WG Last Call since 11 Dec; no IESG stage yet) (<a
+href="https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/">datatracker</a>);
+Chrome’s testing page requires new cosigner requests to adhere to draft
+-07 (it still supports -05 and not -06; page updated 7 Dec); Apple has
+already missed its own October draft date.</p>
+  </article>
+
+
+  <nav class="pager" aria-label="Parts">
+    <a class="pager-up" href="index.html"><span>Up</span>Merkle Tree Certificates</a>
+  </nav>
+</main>
+
+<footer class="colophon">
+  <p>Every statement is cited to a public source.
+     The ledger takes no editorial position and endorses no product.</p>
+</footer>
+</div>
+</div>
+</body>
+</html>

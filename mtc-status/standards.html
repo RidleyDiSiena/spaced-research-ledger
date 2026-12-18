@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Merkle Tree Certificates: IETF and Specifications | Spaced Research Ledger</title>
+  <meta name="description" content="Status of Merkle Tree Certificates for public-trust TLS: backers, testing, expected timing.">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/console.css">
+  <script>(function(){var t="blue";try{var s=localStorage.getItem("srl-theme");if(s==="blue"||s==="classic")t=s}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
+  <script src="../assets/menu.js" defer></script>
+  <script src="../assets/rail.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<nav class="rail" id="rail" aria-label="Site menu"><a href="../index.html">SRL Home</a></nav>
+<div class="pane">
+<header class="masthead">
+  <div class="bar" aria-hidden="true"><i class="elbow"></i><i class="seg b"></i><i class="seg"></i></div>
+  <span class="thm" id="theme" role="group" aria-label="Theme"><button type="button" data-t="blue" aria-pressed="true" title="Console blue (default)">Blue</button><button type="button" data-t="classic" aria-pressed="false" title="Classic console colours">Classic</button></span>
+</header>
+
+<main>
+  <div class="titleblock">
+    <h1>Merkle Tree Certificates: IETF and Specifications</h1>
+    <p class="standfirst"><a href="index.html">Overview</a> &middot; <a href="backers.html">Who Is Backing It</a> &middot; <a href="standards.html">IETF and Specifications</a> &middot; <a href="forum.html">CA/Browser Forum</a> &middot; <a href="rollout.html">Rollout Timeline</a> &middot; <a href="testing.html">Testing Progress</a></p>
+    <p class="updated">Last updated: 2026-12-17</p>
+  </div>
+
+
+  <article class="prose">
+<p><em>An experimental, AI-driven status page from SRL, rebuilt from
+public sources each week. AI makes mistakes: check the linked source
+before relying on any statement. Dates are plans unless stated
+otherwise.</em></p>
+<h2 id="the-ietf-draft-and-the-log-specifications">The IETF Draft and
+the Log Specifications</h2>
+<p>MTC is specified by the IETF PLANTS working group’s draft <a
+href="https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/">draft-ietf-plants-merkle-tree-certs</a>.
+It builds on a set of tiled-log specifications kept in the C2SP
+repository. MTC is a certificate format; it is <strong>not</strong> FIPS
+205 (SLH-DSA), which is a signature algorithm. The draft’s stage and
+dates are in the <a href="rollout.html">rollout timeline</a> and <a
+href="testing.html">testing progress</a>.</p>
+<h3 id="specifications-drafts-and-reference-code">Specifications, drafts
+and reference code</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Who</th>
+<th>Status</th>
+<th>What</th>
+<th>Since</th>
+<th>Last checked</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a
+href="../register/mtc-readiness.html#mtc-bwesterb-mtc-go">bwesterb Go
+implementation of MTC (github.com/bwesterb/mtc)</a></td>
+<td><span class="st st-experimental">experimental</span></td>
+<td>A personal Go implementation with CA, mirror and verification code
+that is based on an outdated pre-photosynthesis draft and has no TLS or
+ACME integration yet.</td>
+<td>–</td>
+<td>2026-12-17</td>
+<td><a href="https://github.com/bwesterb/mtc">1</a></td>
+</tr>
+<tr>
+<td><a
+href="../register/mtc-readiness.html#mtc-chrome-mtc-test-root-store">Chrome
+MTC test root store (CQRP testing)</a></td>
+<td><span class="st st-experimental">experimental</span></td>
+<td>Chrome’s test root store for MTCs is accepting test requests since
+July 31 2026 and runs only in Chrome 152 or later behind the verify-mtcs
+and test-root-store flags.</td>
+<td>2026-07-31</td>
+<td>2026-12-17</td>
+<td><a
+href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">1</a>
+<a
+href="https://groups.google.com/a/chromium.org/g/mtcs/c/vGcZyAM4ra8">2</a></td>
+</tr>
+<tr>
+<td><a href="../register/mtc-readiness.html#mtc-c2sp-tlog-specs">C2SP
+tlog specifications (tiles, mirror, cosignature, checkpoint, witness,
+mtc-tlog)</a></td>
+<td><span class="st st-planned">planned</span></td>
+<td>The C2SP repository holds the tiled-log specifications that MTC
+logs, mirrors and cosigners would use, including an mtc-tlog spec file,
+with no release tags shown.</td>
+<td>–</td>
+<td>2026-12-17</td>
+<td><a href="https://github.com/C2SP/C2SP/tree/main">1</a></td>
+</tr>
+<tr>
+<td><a
+href="../register/mtc-readiness.html#mtc-ietf-plants-merkle-tree-certs">IETF
+PLANTS draft-ietf-plants-merkle-tree-certs</a></td>
+<td><span class="st st-planned">planned</span></td>
+<td>The PLANTS working group draft for MTCs is at version 09 and in
+working group last call, with no IESG stage yet.</td>
+<td>–</td>
+<td>2026-12-17</td>
+<td><a
+href="https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/">1</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="log-operators-mirrors-and-cosigners">Log operators, mirrors and
+cosigners</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Who</th>
+<th>Status</th>
+<th>What</th>
+<th>Since</th>
+<th>Last checked</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a
+href="../register/mtc-readiness.html#mtc-cloudflare-azul-mirror">Cloudflare
+(Azul mirroring cosigner)</a></td>
+<td><span class="st st-planned">planned</span></td>
+<td>Is building a mirroring cosigner into its open-source Rust log Azul
+using the C2SP tlog-mirror protocol, and plans to run mirrors for other
+pilot CAs.</td>
+<td>2026-09-29</td>
+<td>2026-12-17</td>
+<td><a href="https://blog.cloudflare.com/pq-ca-with-mtcs/">1</a></td>
+</tr>
+<tr>
+<td><a href="../register/mtc-readiness.html#mtc-geomys">Geomys (Filippo
+Valsorda)</a></td>
+<td><span class="st st-planned">planned</span></td>
+<td>Filed a Chrome test-operator request on July 31 2026 for a mirroring
+cosigner and co-authors the IETF MTC draft; acceptance into the test
+store is not confirmed.</td>
+<td>2026-07-31</td>
+<td>2026-12-17</td>
+<td><a
+href="https://postquantum.com/security-pqc/trustasia-mtc-chrome-test-root/">1</a>
+<a
+href="https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/">2</a></td>
+</tr>
+<tr>
+<td><a
+href="../register/mtc-readiness.html#mtc-google-ct-log-operators">Google
+CT log operators (Chrome Phase 2)</a></td>
+<td><span class="st st-planned">planned</span></td>
+<td>Chrome plans to invite existing CT log operators with a usable log
+before February 1 2026 to bootstrap public MTC logs and mirrors in Phase
+2, targeted for Q1 2027.</td>
+<td>2026-02-27</td>
+<td>2026-12-17</td>
+<td><a
+href="https://security.googleblog.com/2026/02/cultivating-robust-and-efficient.html?m=1">1</a>
+<a
+href="https://groups.google.com/a/chromium.org/g/mtcs/c/l1urhXU_Zg8">2</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="libraries-that-would-have-to-implement-it">Libraries that would
+have to implement it</h3>
+<p>The draft is only useful once TLS libraries can verify it. The <a
+href="../register/mtc-readiness.html">readiness page</a> holds the 24
+libraries, servers and ACME tools checked so far, with the work each has
+done.</p>
+  </article>
+
+
+  <nav class="pager" aria-label="Parts">
+    <a class="pager-up" href="index.html"><span>Up</span>Merkle Tree Certificates</a>
+  </nav>
+</main>
+
+<footer class="colophon">
+  <p>Every statement is cited to a public source.
+     The ledger takes no editorial position and endorses no product.</p>
+</footer>
+</div>
+</div>
+</body>
+</html>
