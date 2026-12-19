@@ -176,10 +176,11 @@ Cyber Technologies, FIPS 140-3 certificate 5450 issued 2026-07-29.
 Sunset 2031-07-28. The commercial Luna Network/PCIe line (K7 module)
 holds certificate 4684 on firmware 7.8.4/7.8.5, which predates the
 post-quantum firmware; on 2026-10-15 a new “Thales Luna K7 Cryptographic
-Module” is Pending Review in the CMVP queue (entered 2026-10-15) and
-Thales names firmware 7.9.2 as “the next candidate for FIPS 140
-certification”. Whether this cell should say which product the validated
-algorithm sits in is the user’s call.</li>
+Module” entered the CMVP queue at Pending Review on 2026-10-15 and moved
+to Review on 2026-11-04 (queue read 2026-12-19) and Thales names
+firmware 7.9.2 as “the next candidate for FIPS 140 certification”.
+Whether this cell should say which product the validated algorithm sits
+in is the user’s call.</li>
 <li><strong>ML-KEM, PKCS#11</strong>: Through the STANDARD interface
 rather than a vendor extension, which is the distinction this column
 exists to make: compare Utimaco, which reaches the same algorithms
@@ -198,10 +199,11 @@ Cyber Technologies, FIPS 140-3 certificate 5450 issued 2026-07-29.
 Sunset 2031-07-28. The commercial Luna Network/PCIe line (K7 module)
 holds certificate 4684 on firmware 7.8.4/7.8.5, which predates the
 post-quantum firmware; on 2026-10-15 a new “Thales Luna K7 Cryptographic
-Module” is Pending Review in the CMVP queue (entered 2026-10-15) and
-Thales names firmware 7.9.2 as “the next candidate for FIPS 140
-certification”. Whether this cell should say which product the validated
-algorithm sits in is the user’s call.</li>
+Module” entered the CMVP queue at Pending Review on 2026-10-15 and moved
+to Review on 2026-11-04 (queue read 2026-12-19) and Thales names
+firmware 7.9.2 as “the next candidate for FIPS 140 certification”.
+Whether this cell should say which product the validated algorithm sits
+in is the user’s call.</li>
 <li><strong>SLH-DSA, Primitive</strong>: TWO SOURCES, NEITHER MENTIONING
 IT, one of them exhaustive. The 89-page security policy for certificate
 5450 does not contain the string SLH-DSA ANYWHERE – while mentioning LMS
@@ -217,15 +219,16 @@ hardware limitation.</li>
 project: the CMVP validated list and the Modules In Process list were
 scanned on 2026-09-13 and name none carrying it. Queue on 2026-10-15
 (reverse lookup): a NEW “Thales Luna K7 Cryptographic Module” entered at
-Pending Review on 2026-10-15, and “Thales Cryptovisor K7” moved Pending
-Review -&gt; Review since 2026-10-07. The queue names no algorithms.
-Thales’s own release notes say firmware 7.9.2 “is the next candidate for
-FIPS 140 certification”, so the new K7 entry most plausibly is 7.9.2
-(the issued K7 certificate 4684 covers 7.8.4/7.8.5) – an inference, not
-a vendor statement. 7.9.x firmware carries ML-KEM, ML-DSA and LMS-HSS,
-not SLH-DSA or XMSS, so this <code>none</code> is not under pressure
-from the pending rows; the tension for the ML-KEM/ML-DSA fips cells
-(issued on T7, pending on K7) is for the user.</li>
+Pending Review on 2026-10-15 (moved to Review on 2026-11-04, queue read
+2026-12-19), and “Thales Cryptovisor K7” moved Pending Review -&gt;
+Review since 2026-10-07. The queue names no algorithms. Thales’s own
+release notes say firmware 7.9.2 “is the next candidate for FIPS 140
+certification”, so the new K7 entry most plausibly is 7.9.2 (the issued
+K7 certificate 4684 covers 7.8.4/7.8.5) – an inference, not a vendor
+statement. 7.9.x firmware carries ML-KEM, ML-DSA and LMS-HSS, not
+SLH-DSA or XMSS, so this <code>none</code> is not under pressure from
+the pending rows; the tension for the ML-KEM/ML-DSA fips cells (issued
+on T7, pending on K7) is for the user.</li>
 <li><strong>LMS / HSS, Primitive</strong>: Shipped BEFORE the lattice
 algorithms, which is the pattern across this category: stateful
 hash-based signatures were standardised first (SP 800-208) and the
@@ -238,10 +241,11 @@ Trusted Cyber Technologies, FIPS 140-3 certificate 5450 issued
 2026-07-29. Sunset 2031-07-28. The commercial Luna Network/PCIe line (K7
 module) holds certificate 4684 on firmware 7.8.4/7.8.5, which predates
 the post-quantum firmware; on 2026-10-15 a new “Thales Luna K7
-Cryptographic Module” is Pending Review in the CMVP queue (entered
-2026-10-15) and Thales names firmware 7.9.2 as “the next candidate for
-FIPS 140 certification”. Whether this cell should say which product the
-validated algorithm sits in is the user’s call.</li>
+Cryptographic Module” entered the CMVP queue at Pending Review on
+2026-10-15 and moved to Review on 2026-11-04 (queue read 2026-12-19) and
+Thales names firmware 7.9.2 as “the next candidate for FIPS 140
+certification”. Whether this cell should say which product the validated
+algorithm sits in is the user’s call.</li>
 <li><strong>LMS / HSS, Firmware signing</strong>: The security policy
 for certificate 5450 states it outright: “The Firmware component is
 digitally signed using a Thales TCT Manufacturing signature key using
@@ -271,16 +275,16 @@ rather than a hardware limitation.</li>
 this project: the CMVP validated list and the Modules In Process list
 were scanned on 2026-09-13 and name none carrying it. Queue on
 2026-10-15 (reverse lookup): a NEW “Thales Luna K7 Cryptographic Module”
-entered at Pending Review on 2026-10-15, and “Thales Cryptovisor K7”
-moved Pending Review -&gt; Review since 2026-10-07. The queue names no
-algorithms. Thales’s own release notes say firmware 7.9.2 “is the next
-candidate for FIPS 140 certification”, so the new K7 entry most
-plausibly is 7.9.2 (the issued K7 certificate 4684 covers 7.8.4/7.8.5) –
-an inference, not a vendor statement. 7.9.x firmware carries ML-KEM,
-ML-DSA and LMS-HSS, not SLH-DSA or XMSS, so this <code>none</code> is
-not under pressure from the pending rows; the tension for the
-ML-KEM/ML-DSA fips cells (issued on T7, pending on K7) is for the
-user.</li>
+entered at Pending Review on 2026-10-15 (moved to Review on 2026-11-04,
+queue read 2026-12-19), and “Thales Cryptovisor K7” moved Pending Review
+-&gt; Review since 2026-10-07. The queue names no algorithms. Thales’s
+own release notes say firmware 7.9.2 “is the next candidate for FIPS 140
+certification”, so the new K7 entry most plausibly is 7.9.2 (the issued
+K7 certificate 4684 covers 7.8.4/7.8.5) – an inference, not a vendor
+statement. 7.9.x firmware carries ML-KEM, ML-DSA and LMS-HSS, not
+SLH-DSA or XMSS, so this <code>none</code> is not under pressure from
+the pending rows; the tension for the ML-KEM/ML-DSA fips cells (issued
+on T7, pending on K7) is for the user.</li>
 </ul>
 <p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="releases">Releases</h2>
 <ul>
