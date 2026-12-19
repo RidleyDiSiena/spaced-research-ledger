@@ -2,7 +2,7 @@
   "schema_version": 1,
   "register": "PQC Readiness Register",
   "generated": "2026-12-19",
-  "commit": "0bf18ee",
+  "commit": "3b9a949",
   "statuses": [
     "none",
     "planned",
@@ -13468,6 +13468,15 @@
               "confidence": null,
               "checked_on": "2026-11-15",
               "note": "Vendor known-issues page, patrol 2026-11-15 (R7), quoted: LUNA-37825, Luna HSM Client 10.9.4, FIXED IN 10.9.5: \"ML-DSA (post-quantum) algorithms are not available under the Microsoft Software Key Storage Provider\"; enrolment with ML-DSA fails with CRYPT_E_NO_PROVIDER (0x80092006); workaround: none. Read with the 10.9.5 KSP sentence above, the vendor says the KSP ML-DSA route works from 10.9.5. Vendor statement only: no third-party confirmation found. NO CELL CHANGED: the KSP route has no column yet; whether to add one is for the user (see the 2026-11-15 review, R7)."
+            },
+            {
+              "claim": null,
+              "source": "https://thalesdocs.com/gphsm/luna/7/docs/network/Content/CRN/Luna/client/10-9-5.htm",
+              "url": null,
+              "as_of": "2026-12-07",
+              "confidence": null,
+              "checked_on": "2026-12-19",
+              "note": "Patrol 2026-12-19 (R2): page re-read, 'Last Updated: 2026-12-07 13:49:50 GMT+00:00'; still 'Luna HSM Client 10.9.5 was released in November 2026'. Release-notes navigation lists no client newer than 10.9.5 (highest 10.9.5, then 10.9.4 and below). Nothing newer than 10.9.5 found; no cell changed."
             }
           ]
         },
@@ -13484,6 +13493,15 @@
               "confidence": null,
               "checked_on": "2026-11-08",
               "note": "Found by the 2026-11-08 patrol. Thales's own page: 'Luna HSM firmware 7.10.0 was released in November 2026. It includes bug fixes and improvements.' No new-features list. The only post-quantum text is in the backup-and-restore constraints (HSS/LMS private keys cannot be cloned or included in encrypted SKS blobs; ML-KEM, ML-DSA and HSS/LMS public keys are not backed up from V0 partitions). Nothing on SLH-DSA or XMSS. NO CELL CHANGED: the firmware line already carries the ML-KEM, ML-DSA and LMS/HSS cells. Page last updated 2026-11-05."
+            },
+            {
+              "claim": null,
+              "source": "https://thalesdocs.com/gphsm/luna/7/docs/network/Content/CRN/Luna/firmware/7-10-0.htm",
+              "url": null,
+              "as_of": "2026-12-02",
+              "confidence": null,
+              "checked_on": "2026-12-19",
+              "note": "Patrol 2026-12-19 (R2): page re-read, 'Last Updated: 2026-12-02 15:50:02 GMT+00:00'; still 'Luna HSM firmware 7.10.0 was released in November 2026'. Release-notes navigation names no firmware newer than 7.10.0 (7.10.0 has no separate navigation link; the list reads 7.9.3 down). Nothing newer found; no cell changed. CMVP Modules In Process list (checked 2026-12-19): 'Thales Luna K7 Cryptographic Module' now reads 'Review (11/4/2026)', where the 2026-10-15 entry read Pending Review. This is a queue status, not a firmware or cell fact; the ml-kem/ml-dsa fips cells still rest on certificate 5450 (Luna T7)."
             }
           ]
         },
