@@ -127,7 +127,8 @@ Unknowns</a></li>
 </tr>
 <tr>
 <td data-label="Algorithm"><strong>SLH-DSA</strong></td>
-<td data-label="Primitive"><span class="st st-none">none</span> <a class="cite" href="#src-2">[2]</a> <a class="cite" href="#src-4">[4]</a> <a class="cite" href="#src-5">[5]</a> <a class="cite" href="#src-6">[6]</a> <a class="cite" href="#src-7">[7]</a></td>
+<td data-label="Primitive"><span class="st st-none">none</span> <a class="cite" href="#src-2">[2]</a> <a class="cite" href="#src-4">[4]</a> <a class="cite" href="#src-5">[5]</a> <a class="cite" href="#src-6">[6]</a> <a class="cite" href="#src-7">[7]</a> <a class="cite" href="#src-8">[8]</a>
+<a class="cite" href="#src-9">[9]</a></td>
 <td data-label="TLS 1.3"><span class="st st-unknown">unknown</span></td>
 <td data-label="X.509"><span class="st st-unknown">unknown</span></td>
 <td data-label="FIPS 140-3"><span class="st st-unknown">unknown</span></td>
@@ -148,7 +149,7 @@ Unknowns</a></li>
 </tr>
 <tr>
 <td data-label="Algorithm"><strong>LMS / HSS</strong></td>
-<td data-label="Primitive"><span class="st st-none">none</span> <a class="cite" href="#src-2">[2]</a> <a class="cite" href="#src-4">[4]</a> <a class="cite" href="#src-5">[5]</a> <a class="cite" href="#src-8">[8]</a> <a class="cite" href="#src-9">[9]</a></td>
+<td data-label="Primitive"><span class="st st-none">none</span> <a class="cite" href="#src-2">[2]</a> <a class="cite" href="#src-4">[4]</a> <a class="cite" href="#src-5">[5]</a> <a class="cite" href="#src-10">[10]</a> <a class="cite" href="#src-11">[11]</a></td>
 <td data-label="TLS 1.3"><abbr class="st-na" title="Not a real question -- TLS registers no SignatureScheme for LMS or XMSS, and an online handshake signer -- one key, many signatures, no shared state -- is precisely the use SP 800-208 excludes.">n/a</abbr></td>
 <td data-label="X.509"><span class="st st-unknown">unknown</span></td>
 <td data-label="FIPS 140-3"><span class="st st-unknown">unknown</span></td>
@@ -228,10 +229,13 @@ issue. Patrol 2026-11-08 (queue read): the two OS 26 Software SL1 rows
 moved from Review to Comment Resolution - Lab on 2026-10-26; the two
 Secure Key Store Hardware rows are still in Review (2026-10-09 and
 2026-10-16). Nothing issued and no algorithm list, so the gap stands.
-Examined: CMVP validated module search, vendor Apple (32 corecrypto
-modules on 2026-09-13; 29 active on 2026-10-15), certificate page 5387
-(approved-algorithm list), CMVP Modules In Process list (four OS 26 rows
-on 2026-10-18).</li>
+Re-checked 2026-12-19: all four OS 26 corecrypto rows are in Comment
+Resolution (dated 2026-12-04 to 2026-12-16), none issued and none with
+an algorithm list, so the gap stands. Examined: CMVP validated module
+search, vendor Apple (32 corecrypto modules on 2026-09-13; 29 active on
+2026-10-15), certificate page 5387 (approved-algorithm list), CMVP
+Modules In Process list (four OS 26 rows on 2026-10-18), CMVP Modules In
+Process list (four OS 26 rows on 2026-12-19, Comment Resolution).</li>
 <li>ml-dsa / fips – <strong>searching, 1 of 2 passes</strong>: As
 ML-KEM, and for the same reason: shipped in CryptoKit with the 26
 releases, absent from every issued corecrypto certificate, and blocked
@@ -239,9 +243,12 @@ from absence by the OS 26 modules still in the queue (four rows on
 2026-10-18, all in Review: two Software SL1 since July, two Secure Key
 Store Hardware SL2/PHY3 since 2026-10-09 and 2026-10-16). Patrol
 2026-11-08: the two Software SL1 rows moved to Comment Resolution - Lab
-on 2026-10-26; the Secure Key Store rows are unchanged. Examined:
-certificate page 5387 (approved-algorithm list), CMVP Modules In Process
-list (four OS 26 rows on 2026-10-18).</li>
+on 2026-10-26; the Secure Key Store rows are unchanged. Re-checked
+2026-12-19: all four OS 26 rows are in Comment Resolution (Lab or CMVP);
+none issued. Examined: certificate page 5387 (approved-algorithm list),
+CMVP Modules In Process list (four OS 26 rows on 2026-10-18), CMVP
+Modules In Process list (four OS 26 rows on 2026-12-19, Comment
+Resolution).</li>
 </ul>
 <p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="sources">Sources</h2>
 <ol type="1">
@@ -274,8 +281,15 @@ class="uri">https://support.apple.com/en-us/149230</a> (as of
 <li id="src-8"><a
 href="https://developer.apple.com/tutorials/data/documentation/cryptokit.json"
 class="uri">https://developer.apple.com/tutorials/data/documentation/cryptokit.json</a>
+(date not recorded; checked 2026-12-19)</li>
+<li id="src-9"><a href="https://support.apple.com/en-us/100100"
+class="uri">https://support.apple.com/en-us/100100</a> (as of
+2026-12-14; checked 2026-12-19)</li>
+<li id="src-10"><a
+href="https://developer.apple.com/tutorials/data/documentation/cryptokit.json"
+class="uri">https://developer.apple.com/tutorials/data/documentation/cryptokit.json</a>
 (date not recorded; checked 2026-10-25)</li>
-<li id="src-9"><a
+<li id="src-11"><a
 href="https://developer.apple.com/tutorials/data/documentation/cryptokit.json"
 class="uri">https://developer.apple.com/tutorials/data/documentation/cryptokit.json</a>
 (date not recorded; checked 2026-11-01)</li>

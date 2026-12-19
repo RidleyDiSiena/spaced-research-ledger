@@ -53,8 +53,9 @@ Unknowns</a></li>
 <tbody>
 <tr>
 <td data-label="Algorithm"><strong>ML-KEM</strong></td>
-<td data-label="Primitive"><span class="st st-none">none</span> <a class="cite" href="#src-1">[1]</a> <a class="cite" href="#src-2">[2]</a> <a class="cite" href="#src-3">[3]</a> <a class="cite" href="#src-4">[4]</a> <a class="cite" href="#src-5">[5]</a> <a class="cite" href="#src-6">[6]</a></td>
-<td data-label="FIPS 140-3"><span class="st st-none">none</span> <a class="cite" href="#src-7">[7]</a> <a class="cite" href="#src-8">[8]</a></td>
+<td data-label="Primitive"><span class="st st-none">none</span> <a class="cite" href="#src-1">[1]</a> <a class="cite" href="#src-2">[2]</a> <a class="cite" href="#src-3">[3]</a> <a class="cite" href="#src-4">[4]</a> <a class="cite" href="#src-5">[5]</a> <a class="cite" href="#src-6">[6]</a>
+<a class="cite" href="#src-7">[7]</a></td>
+<td data-label="FIPS 140-3"><span class="st st-none">none</span> <a class="cite" href="#src-8">[8]</a> <a class="cite" href="#src-9">[9]</a></td>
 <td data-label="PKCS#11"><span class="st st-unknown">unknown</span></td>
 </tr>
 <tr>
@@ -108,15 +109,15 @@ Unknowns</a></li>
 <tr>
 <td data-label="Algorithm"><strong>ML-DSA</strong></td>
 <td data-label="Primitive"><span class="st st-available">available</span> since generally
-available from June 2025, Region by Region <a class="cite" href="#src-9">[9]</a> <a class="cite" href="#src-10">[10]</a></td>
-<td data-label="FIPS 140-3"><span class="st st-none">none</span> <a class="cite" href="#src-7">[7]</a> <a class="cite" href="#src-11">[11]</a> <a class="cite" href="#src-12">[12]</a></td>
+available from June 2025, Region by Region <a class="cite" href="#src-10">[10]</a> <a class="cite" href="#src-11">[11]</a></td>
+<td data-label="FIPS 140-3"><span class="st st-none">none</span> <a class="cite" href="#src-8">[8]</a> <a class="cite" href="#src-12">[12]</a> <a class="cite" href="#src-13">[13]</a> <a class="cite" href="#src-14">[14]</a></td>
 <td data-label="PKCS#11"><span class="st st-absent">no public answer, checked
-2026-09-13</span></td>
+2026-12-19</span></td>
 </tr>
 <tr>
 <td data-label="Algorithm"><strong>SLH-DSA</strong></td>
 <td data-label="Primitive"><span class="st st-unknown">unknown</span></td>
-<td data-label="FIPS 140-3"><span class="st st-none">none</span> <a class="cite" href="#src-7">[7]</a></td>
+<td data-label="FIPS 140-3"><span class="st st-none">none</span> <a class="cite" href="#src-8">[8]</a></td>
 <td data-label="PKCS#11"><span class="st st-unknown">unknown</span></td>
 </tr>
 <tr>
@@ -134,13 +135,13 @@ available from June 2025, Region by Region <a class="cite" href="#src-9">[9]</a>
 <tr>
 <td data-label="Algorithm"><strong>LMS / HSS</strong></td>
 <td data-label="Primitive"><span class="st st-unknown">unknown</span></td>
-<td data-label="FIPS 140-3"><span class="st st-none">none</span> <a class="cite" href="#src-7">[7]</a></td>
+<td data-label="FIPS 140-3"><span class="st st-none">none</span> <a class="cite" href="#src-8">[8]</a></td>
 <td data-label="PKCS#11"><span class="st st-unknown">unknown</span></td>
 </tr>
 <tr>
 <td data-label="Algorithm"><strong>XMSS / XMSS^MT</strong></td>
 <td data-label="Primitive"><span class="st st-unknown">unknown</span></td>
-<td data-label="FIPS 140-3"><span class="st st-none">none</span> <a class="cite" href="#src-7">[7]</a></td>
+<td data-label="FIPS 140-3"><span class="st st-none">none</span> <a class="cite" href="#src-8">[8]</a></td>
 <td data-label="PKCS#11"><span class="st st-unknown">unknown</span></td>
 </tr>
 </tbody>
@@ -216,7 +217,7 @@ empty, and the artifacts examined are named; a result older than 90 days
 is marked for recheck.</p>
 <ul>
 <li>ml-dsa / pkcs11 – <strong>no public answer, checked
-2026-09-13</strong>: Searched twice with no statement either way. AWS
+2026-12-19</strong>: Searched twice with no statement either way. AWS
 KMS is reached through its own API, SDKs and CLI; PKCS#11 is what AWS
 offers for CloudHSM, a different service. So the answer is almost
 certainly that there is no PKCS#11 route to a KMS key, and AWS never
@@ -224,9 +225,12 @@ says so – the absence is inferable from the shape of the service and is
 not stated anywhere read. The register does not promote its own
 inference to a citation, so this ends as unpublished rather than as a
 <code>none</code>. A third-party PKCS#11 provider for KMS exists, which
-would be that software’s answer and not this component’s. Examined: AWS
-KMS developer guide (ML-DSA keys, key spec reference), AWS KMS GA
-announcement for ML-DSA.</li>
+would be that software’s answer and not this component’s. Re-checked
+2026-12-19: the key spec reference and the document-history feed name no
+PKCS#11 route to a KMS key; still unpublished. Examined: AWS KMS
+developer guide (ML-DSA keys, key spec reference), AWS KMS GA
+announcement for ML-DSA, AWS KMS key spec reference (re-read
+2026-12-19).</li>
 </ul>
 <p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p><h2 id="sources">Sources</h2>
 <ol type="1">
@@ -255,29 +259,37 @@ href="https://aws.amazon.com/about-aws/whats-new/2026/10/kms-ml-kem-post-quantum
 class="uri">https://aws.amazon.com/about-aws/whats-new/2026/10/kms-ml-kem-post-quantum/</a>
 (as of 2026-10-26; checked 2026-11-01)</li>
 <li id="src-7"><a
+href="https://docs.aws.amazon.com/kms/latest/developerguide/asymmetric-key-specs.html"
+class="uri">https://docs.aws.amazon.com/kms/latest/developerguide/asymmetric-key-specs.html</a>
+(as of 2026-10-23; checked 2026-12-19)</li>
+<li id="src-8"><a
 href="https://csrc.nist.gov/Projects/cryptographic-module-validation-program/modules-in-process/Modules-In-Process-List"
 class="uri">https://csrc.nist.gov/Projects/cryptographic-module-validation-program/modules-in-process/Modules-In-Process-List</a>
 (date not recorded; checked 2026-09-13)</li>
-<li id="src-8"><a
+<li id="src-9"><a
 href="https://docs.aws.amazon.com/kms/latest/developerguide/pqkeys.html"
 class="uri">https://docs.aws.amazon.com/kms/latest/developerguide/pqkeys.html</a>
 (as of 2026-10-23; checked 2026-11-01)</li>
-<li id="src-9"><a
+<li id="src-10"><a
 href="https://docs.aws.amazon.com/kms/latest/developerguide/mldsa.html"
 class="uri">https://docs.aws.amazon.com/kms/latest/developerguide/mldsa.html</a>
 (date not recorded; checked 2026-09-13)</li>
-<li id="src-10"><a
+<li id="src-11"><a
 href="https://aws.amazon.com/about-aws/whats-new/2025/06/aws-kms-post-quantum-ml-dsa-digital-signatures/"
 class="uri">https://aws.amazon.com/about-aws/whats-new/2025/06/aws-kms-post-quantum-ml-dsa-digital-signatures/</a>
 (date not recorded; checked 2026-09-13)</li>
-<li id="src-11"><a
-href="https://csrc.nist.gov/Projects/cryptographic-module-validation-program/modules-in-process/Modules-In-Process-List"
-class="uri">https://csrc.nist.gov/Projects/cryptographic-module-validation-program/modules-in-process/Modules-In-Process-List</a>
-(as of 2026-10-15; checked 2026-10-15)</li>
 <li id="src-12"><a
 href="https://csrc.nist.gov/Projects/cryptographic-module-validation-program/modules-in-process/Modules-In-Process-List"
 class="uri">https://csrc.nist.gov/Projects/cryptographic-module-validation-program/modules-in-process/Modules-In-Process-List</a>
+(as of 2026-10-15; checked 2026-10-15)</li>
+<li id="src-13"><a
+href="https://csrc.nist.gov/Projects/cryptographic-module-validation-program/modules-in-process/Modules-In-Process-List"
+class="uri">https://csrc.nist.gov/Projects/cryptographic-module-validation-program/modules-in-process/Modules-In-Process-List</a>
 (as of 2026-11-02; checked 2026-11-08)</li>
+<li id="src-14"><a
+href="https://csrc.nist.gov/projects/cryptographic-module-validation-program/modules-in-process/modules-in-process-list"
+class="uri">https://csrc.nist.gov/projects/cryptographic-module-validation-program/modules-in-process/modules-in-process-list</a>
+(date not recorded; checked 2026-12-19)</li>
 </ol>
   <p class="backtotop"><a href="#page-contents">&uarr; Contents</a></p></article>
 

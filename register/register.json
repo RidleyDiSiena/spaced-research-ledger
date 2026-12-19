@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "register": "PQC Readiness Register",
-  "generated": "2026-12-18",
-  "commit": "d96eb73",
+  "generated": "2026-12-19",
+  "commit": "0bf18ee",
   "statuses": [
     "none",
     "planned",
@@ -1026,6 +1026,24 @@
               "confidence": null,
               "checked_on": "2026-11-01",
               "note": "Patrol 2026-11-01, two passes (Apple security releases page and the iOS 27.2 security content; CryptoKit symbol index re-read). The general 27.2 line SHIPPED on 2026-10-26: iOS and iPadOS 27.2, macOS Golden Gate 27.2, tvOS, watchOS and visionOS 27.2 (with iOS 26.7.2, macOS Tahoe 26.7.2 and Sequoia 15.8.2 the same day; Xcode 27.2 on 2026-10-29). The iOS 27.2 security content has no CryptoKit or Network entry; CoreCrypto appears only under additional recognition ('We would like to acknowledge Niels Hofmans for their assistance'). The CryptoKit index still lists exactly MLDSA65, MLDSA87, MLKEM768, MLKEM1024 and XWingMLKEM768X25519, and no SLH, LMS, HSS or XMSS symbol. The 27.2 developer release-notes page still returns its title only."
+            },
+            {
+              "claim": null,
+              "source": "https://developer.apple.com/tutorials/data/documentation/cryptokit.json",
+              "url": null,
+              "as_of": null,
+              "confidence": null,
+              "checked_on": "2026-12-19",
+              "note": "Re-checked 2026-12-19: the CryptoKit symbol index still lists exactly MLDSA65, MLDSA87, MLKEM768, MLKEM1024 and XWingMLKEM768X25519, and no SLH, LMS, XMSS or HSS symbol."
+            },
+            {
+              "claim": null,
+              "source": "https://support.apple.com/en-us/100100",
+              "url": null,
+              "as_of": "2026-12-14",
+              "confidence": null,
+              "checked_on": "2026-12-19",
+              "note": "Re-checked 2026-12-19, security releases page: iOS and iPadOS 27.3, macOS Golden Gate 27.3, tvOS, watchOS, visionOS and Xcode 27.3 are listed dated 14 Dec 2026; neither CoreCrypto nor CryptoKit appears on the page. No new post-quantum algorithm is named, so no cell moves."
             }
           ],
           "note": "A CITED ABSENCE FROM AN ENUMERATION, which is the bar this register sets for `none`. CryptoKit's own symbol index lists exactly five post-quantum types -- MLDSA65, MLDSA87, MLKEM768, MLKEM1024 and XWingMLKEM768X25519 -- and no stateless or stateful hash-based signature scheme appears among them. That agrees with the second source read on 2026-09-13, Apple's Platform Security guide, which names ML-KEM and ML-DSA and no other family: two independent Apple documents, neither mentioning it, one of them an enumeration. Note what the same index shows about parameter sets -- ML-DSA-44 and ML-KEM-512 are absent too, so Apple ships a curated subset rather than the standards entire."
@@ -1108,25 +1126,27 @@
         {
           "algorithm": "ml-kem",
           "capability": "fips",
-          "why": "The same shape as Windows, from the same scan. Apple held 32 corecrypto certificates on 2026-09-13 (29 active on 2026-10-15, the FIPS 140-2 ones having gone historical) and the one read in detail (5387, Apple corecrypto Module 18.3 [Apple silicon, Kernel, Software, SL1]) lists 52 approved algorithms, none post-quantum. The OS 26 submissions in the queue are FOUR rows, all in Review (read 2026-10-18): two Apple corecrypto Module OS 26 Software SL1, in Review since 30 and 31 July 2026, and two Secure Key Store Hardware SL2/PHY3, in Review since 2026-10-09 and since 2026-10-16 (Pending Review since 2026-09-17 until then). OS 26 is exactly the release that shipped ML-KEM to CryptoKit -- so the pending modules are the ones that would carry it, and calling this absent would be wrong. Second pass: those certificates when they issue. Patrol 2026-11-08 (queue read): the two OS 26 Software SL1 rows moved from Review to Comment Resolution - Lab on 2026-10-26; the two Secure Key Store Hardware rows are still in Review (2026-10-09 and 2026-10-16). Nothing issued and no algorithm list, so the gap stands.",
+          "why": "The same shape as Windows, from the same scan. Apple held 32 corecrypto certificates on 2026-09-13 (29 active on 2026-10-15, the FIPS 140-2 ones having gone historical) and the one read in detail (5387, Apple corecrypto Module 18.3 [Apple silicon, Kernel, Software, SL1]) lists 52 approved algorithms, none post-quantum. The OS 26 submissions in the queue are FOUR rows, all in Review (read 2026-10-18): two Apple corecrypto Module OS 26 Software SL1, in Review since 30 and 31 July 2026, and two Secure Key Store Hardware SL2/PHY3, in Review since 2026-10-09 and since 2026-10-16 (Pending Review since 2026-09-17 until then). OS 26 is exactly the release that shipped ML-KEM to CryptoKit -- so the pending modules are the ones that would carry it, and calling this absent would be wrong. Second pass: those certificates when they issue. Patrol 2026-11-08 (queue read): the two OS 26 Software SL1 rows moved from Review to Comment Resolution - Lab on 2026-10-26; the two Secure Key Store Hardware rows are still in Review (2026-10-09 and 2026-10-16). Nothing issued and no algorithm list, so the gap stands. Re-checked 2026-12-19: all four OS 26 corecrypto rows are in Comment Resolution (dated 2026-12-04 to 2026-12-16), none issued and none with an algorithm list, so the gap stands.",
           "passes": 1,
-          "checked": "2026-10-15",
+          "checked": "2026-12-19",
           "sources": [
             "CMVP validated module search, vendor Apple (32 corecrypto modules on 2026-09-13; 29 active on 2026-10-15)",
             "certificate page 5387 (approved-algorithm list)",
-            "CMVP Modules In Process list (four OS 26 rows on 2026-10-18)"
+            "CMVP Modules In Process list (four OS 26 rows on 2026-10-18)",
+            "CMVP Modules In Process list (four OS 26 rows on 2026-12-19, Comment Resolution)"
           ],
           "outcome": null
         },
         {
           "algorithm": "ml-dsa",
           "capability": "fips",
-          "why": "As ML-KEM, and for the same reason: shipped in CryptoKit with the 26 releases, absent from every issued corecrypto certificate, and blocked from absence by the OS 26 modules still in the queue (four rows on 2026-10-18, all in Review: two Software SL1 since July, two Secure Key Store Hardware SL2/PHY3 since 2026-10-09 and 2026-10-16). Patrol 2026-11-08: the two Software SL1 rows moved to Comment Resolution - Lab on 2026-10-26; the Secure Key Store rows are unchanged.",
+          "why": "As ML-KEM, and for the same reason: shipped in CryptoKit with the 26 releases, absent from every issued corecrypto certificate, and blocked from absence by the OS 26 modules still in the queue (four rows on 2026-10-18, all in Review: two Software SL1 since July, two Secure Key Store Hardware SL2/PHY3 since 2026-10-09 and 2026-10-16). Patrol 2026-11-08: the two Software SL1 rows moved to Comment Resolution - Lab on 2026-10-26; the Secure Key Store rows are unchanged. Re-checked 2026-12-19: all four OS 26 rows are in Comment Resolution (Lab or CMVP); none issued.",
           "passes": 1,
-          "checked": "2026-10-15",
+          "checked": "2026-12-19",
           "sources": [
             "certificate page 5387 (approved-algorithm list)",
-            "CMVP Modules In Process list (four OS 26 rows on 2026-10-18)"
+            "CMVP Modules In Process list (four OS 26 rows on 2026-10-18)",
+            "CMVP Modules In Process list (four OS 26 rows on 2026-12-19, Comment Resolution)"
           ],
           "outcome": null
         }
@@ -1186,6 +1206,15 @@
               "confidence": null,
               "checked_on": "2026-09-14",
               "note": ""
+            },
+            {
+              "claim": null,
+              "source": "https://support.apple.com/en-us/122756",
+              "url": null,
+              "as_of": "2026-06-18",
+              "confidence": null,
+              "checked_on": "2026-12-17",
+              "note": "Re-read 2026-12-17 (patrol slice R1, register/review/2026-12-17-R1.md): \"Prepare your network for quantum-secure encryption in TLS\" still says X25519MLKEM768 is advertised by default on iOS 26, iPadOS 26, macOS Tahoe 26 and visionOS 26, with fallback for servers that do not support it. The en-us page shows June 18, 2026 and the en-gb page June 25, 2026; the mismatch is noted, not resolved. No iOS 27 or macOS 27 release-note text on post-quantum TLS was found. No status move."
             }
           ],
           "note": "THE GROUP, NAMED AT LAST, and the gap was right to hold out for it. The Apple Platform Security guide says: \"On devices with iOS 26, iPadOS 26, or later, TLS 1.3 with quantum-secure encryption (with the X25519MLKEM768 key exchange algorithm) is enabled by default for URLSession framework and the Network APIs.\" The web version of this page renders its body in JavaScript and the sentence never reached a fetcher; the PDF edition of the same guide carries it in plain text. That is the whole lesson of this gap: the answer had been published all along in a form nobody had tried. `default` is Apple's own word and the strongest in the register -- an application that does nothing gets post-quantum key agreement. Recording it here rather than guessing it from 'everyone deploys X25519MLKEM768' is the difference between a register and a summary of expectations."
@@ -1394,6 +1423,15 @@
               "confidence": null,
               "checked_on": "2026-11-08",
               "note": "Patrol 2026-11-08 (queue read, Modules In Process list, 189 of 203 rows visible): the two AWS Key Management Service HSM rows that were Pending Review since 2026-10-15 now read Pending Resubmission since 2026-11-02; the third row, in Review since 2026-10-06, is unchanged. Still no algorithm list. A resubmission is the lab's comments going back to the vendor, not a certificate, so the cell stays none."
+            },
+            {
+              "claim": null,
+              "source": "https://csrc.nist.gov/projects/cryptographic-module-validation-program/modules-in-process/modules-in-process-list",
+              "url": null,
+              "as_of": null,
+              "confidence": null,
+              "checked_on": "2026-12-19",
+              "note": "Patrol 2026-12-19 (queue read, filtered to AWS Key Management Service HSM): three rows, all in Review, dated 2026-10-06, 2026-11-10 and 2026-11-30. The two 2026-11-02 Pending Resubmission rows of 2026-11-08 are no longer shown in that state. Still no algorithm list, so the cell stays none."
             }
           ],
           "note": "THE FINDING OF THE HARDWARE PASS, and it is a distinction rather than a contradiction. PATROL 2026-10-15: the sentence below that nothing is pending is no longer true -- three AWS KMS HSM submissions are in the CMVP queue (see the evidence); the cell stays `none` because no issued certificate names ML-DSA and the queue names no algorithms, and whether a pending submission should turn a `none` into a gap is for the user. The rest of this note is the 2026-09-13 reading, kept as written. The AWS KMS developer guide says: \"AWS KMS creates and protects all ML-DSA keys and signature operations in FIPS 140-3 Security Level 3 validated hardware security modules.\" That is true. The 2026-09-13 CMVP scan then read the certificate those modules hold -- AWS Key Management Service HSM, certificate 4884, issued 2024-11-18 -- and its approved-algorithm list has thirty entries, not one of them post-quantum. Both facts stand together: the MODULE is validated, and ML-DSA is not a validated ALGORITHM within it, so using it means using a non-approved algorithm inside a validated boundary. Nothing is pending either: no AWS KMS HSM appears on the Modules In Process list, which is why this is `none` and not a gap. This is the same class of claim as the aws-lc-rs one resolved on 2026-09-13 -- a FIPS build is not a FIPS validation -- wearing different clothes: a validated module is not a validated algorithm. Expect the phrasing again; check the approved list every time."
@@ -1511,6 +1549,15 @@
               "confidence": null,
               "checked_on": "2026-11-01",
               "note": "Patrol 2026-11-01. The What's New announcement, posted 2026-10-26: 'KMS supports all three ML-KEM key specs defined in NIST FIPS 203: ML-KEM-512, ML-KEM-768, and ML-KEM-1024.' 'The Encapsulate API uses the public key to produce a random 32-byte shared secret and its ciphertext form. The Decapsulate API recovers the shared secret from ciphertext using the corresponding private key.' 'ML-KEM is available in all AWS Regions where KMS is available', except Middle East (UAE), Middle East (Bahrain) and the China Regions. The developer guide's post-quantum page (pqkeys.html) adds: keys are created with KeyUsage ENCAPSULATE_DECAPSULATE, the public key can be exported with GetPublicKey for encapsulation outside KMS, and a direct Encrypt (PQ-HPKE) API is not offered yet ('AWS KMS is closely tracking the standardization of this draft'). Status not changed here: `none` -> `available` is proposed for the user's ruling."
+            },
+            {
+              "claim": null,
+              "source": "https://docs.aws.amazon.com/kms/latest/developerguide/asymmetric-key-specs.html",
+              "url": null,
+              "as_of": "2026-10-23",
+              "confidence": null,
+              "checked_on": "2026-12-19",
+              "note": "Re-checked 2026-12-19. The key spec reference still lists ML_KEM_512, ML_KEM_768 and ML_KEM_1024 with the encapsulation algorithm; the document-history feed's only item after 2026-10-23 is unrelated (AWS RAM sharing, 2026-11-16). Status not changed: the user's ruling on none -> available is still open."
             }
           ],
           "note": "PATROL 2026-11-01: SUPERSEDED. AWS KMS added ML-KEM key specs (ML_KEM_512, ML_KEM_768, ML_KEM_1024) with Encapsulate and Decapsulate operations -- document history dated 2026-10-23, announcement posted 2026-10-26 -- so the sentence below that KMS 'will not create or hold an ML-KEM key' is no longer true; see the evidence. The status is left for the user's ruling. The rest of this note is the 2026-09-13 reading, kept as written. SETTLED BY AN ENUMERATION, which is what the gap asked for. The Key spec reference lists every key spec a KMS key can have -- SYMMETRIC_DEFAULT, the RSA specs, the elliptic curve specs, the HMAC specs, SM2, and ML_DSA_44, ML_DSA_65 and ML_DSA_87 -- and there is no ML-KEM spec among them. AWS KMS will not create or hold an ML-KEM key. THE CONFUSION THIS RESOLVES IS WORTH KEEPING: AWS does support ML-KEM for KMS, but for the TRANSPORT -- hybrid post-quantum TLS to the KMS endpoints, on non-FIPS endpoints across the aws partition. A reader who sees 'AWS KMS supports ML-KEM' in an announcement is being told about the connection to the service, not about a key the service will hold. The two are one word apart and a migration plan away."
@@ -1521,12 +1568,13 @@
         {
           "algorithm": "ml-dsa",
           "capability": "pkcs11",
-          "why": "Searched twice with no statement either way. AWS KMS is reached through its own API, SDKs and CLI; PKCS#11 is what AWS offers for CloudHSM, a different service. So the answer is almost certainly that there is no PKCS#11 route to a KMS key, and AWS never says so -- the absence is inferable from the shape of the service and is not stated anywhere read. The register does not promote its own inference to a citation, so this ends as unpublished rather than as a `none`. A third-party PKCS#11 provider for KMS exists, which would be that software's answer and not this component's.",
-          "passes": 2,
-          "checked": "2026-09-13",
+          "why": "Searched twice with no statement either way. AWS KMS is reached through its own API, SDKs and CLI; PKCS#11 is what AWS offers for CloudHSM, a different service. So the answer is almost certainly that there is no PKCS#11 route to a KMS key, and AWS never says so -- the absence is inferable from the shape of the service and is not stated anywhere read. The register does not promote its own inference to a citation, so this ends as unpublished rather than as a `none`. A third-party PKCS#11 provider for KMS exists, which would be that software's answer and not this component's. Re-checked 2026-12-19: the key spec reference and the document-history feed name no PKCS#11 route to a KMS key; still unpublished.",
+          "passes": 3,
+          "checked": "2026-12-19",
           "sources": [
             "AWS KMS developer guide (ML-DSA keys, key spec reference)",
-            "AWS KMS GA announcement for ML-DSA"
+            "AWS KMS GA announcement for ML-DSA",
+            "AWS KMS key spec reference (re-read 2026-12-19)"
           ],
           "outcome": "unpublished"
         }
@@ -3954,6 +4002,15 @@
               "confidence": null,
               "checked_on": "2026-11-01",
               "note": "Patrol 2026-11-01, two passes (newsroom; crypto4a.com homepage): newest item still the 2026-08-21 blog post, newest news still the 2026-08-19 FIPS 140-3 Level 3 announcement for QASM. No firmware version, release, PKCS#11 or integration statement published (the homepage shows partner logos only). Quiet."
+            },
+            {
+              "claim": null,
+              "source": "https://crypto4a.com/resources/newsroom",
+              "url": null,
+              "as_of": "2026-11-26",
+              "confidence": null,
+              "checked_on": "2026-12-19",
+              "note": "Re-checked 2026-12-19. Newest item is the 2026-11-26 Adfinis partnership news (secrets management; the excerpt names no firmware, release, PKCS#11 or algorithm). The 2026-08-19 FIPS 140-3 announcement remains the newest QASM item. Nothing moved."
             }
           ],
           "note": "`since` names the CERTIFICATE rather than a firmware version, because Crypto4A publishes no version for these and the certificate's issue date is the only dated fact available. The XMSS row says \"version not stated\" for the same reason and cannot even say that much -- it is not on the certificate. Classic McEliece is also supported and is not a register row -- one component carrying it is not two, which is the bar for adding one."
@@ -4071,6 +4128,15 @@
               "confidence": null,
               "checked_on": "2026-11-01",
               "note": "Patrol 2026-11-01, certificate page read directly: 5497 is Active, FIPS 140-3 Overall Level 3, initial validation 2026-08-19 (atsec) with an update on 2026-08-21, sunset 2031-08-18; the approved list still carries ML-KEM (KeyGen, EncapDecap), ML-DSA, SLH-DSA and LMS (KeyGen, SigGen, SigVer), all on CAVP A5631. So the four fips `available` cells stand. The OLDER certificate raised by the 2026-10-25 reverse lookup, read directly the same day: certificate 4250, 'QASM Cryptographic Module', Crypto4A, is HISTORICAL -- 'Moved to the historical list due to sunsetting' -- a FIPS 140-2 Overall Level 3 hardware module (hardware 1.0, firmware 2.1.0), initially validated 2022-06-13 (Lightship Security), whose approved list is classical only (AES, CKG, CVL, DRBG, ECDSA, ENT, HMAC, KAS, KTS, KTS-RSA, RSA, SHA-3, SHS on A893): no ML-KEM, ML-DSA, SLH-DSA, LMS, HSS or XMSS. No cell here cites 4250, so nothing in this file moves; its record belongs to validations/crypto4a.yaml."
+            },
+            {
+              "claim": null,
+              "source": "https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5497",
+              "url": null,
+              "as_of": "2026-08-21",
+              "confidence": null,
+              "checked_on": "2026-12-19",
+              "note": "Re-checked 2026-12-19: certificate 5497 still Active, FIPS 140-3 Overall Level 3, update 2026-08-21, sunset 2031-08-18; the approved list still carries ML-KEM KeyGen and EncapDecap (A5631), with ML-DSA, SLH-DSA and LMS entries also present and no XMSS entry."
             }
           ],
           "note": "Inside QASM Cryptographic Module, Crypto4A Technologies Inc., FIPS 140-3 certificate 5497 issued 2026-08-19. Sunset 2031-08-18."
@@ -4153,30 +4219,32 @@
         {
           "algorithm": "ml-dsa",
           "capability": "pkcs11",
-          "why": "Searched twice and the artifact is not public. Crypto4A documents thoroughly WHAT the module does -- the architecture paper enumerates LMS, XMSS, FIPS 203/204/205, HSS, XMSS-MT and Classic McEliece, and the certificate corroborates four of them -- and nowhere public says WHICH INTERFACE reaches them. The integration documentation lives behind a support portal. For a device whose entire pitch is quantum-safe-by-design, PKCS#11 coverage is likely good; likely is not a citation, and this column exists precisely because Entrust's answer on the same question was counter-intuitive.",
-          "passes": 4,
-          "checked": "2026-11-01",
+          "why": "Searched twice and the artifact is not public. Crypto4A documents thoroughly WHAT the module does -- the architecture paper enumerates LMS, XMSS, FIPS 203/204/205, HSS, XMSS-MT and Classic McEliece, and the certificate corroborates four of them -- and nowhere public says WHICH INTERFACE reaches them. The integration documentation lives behind a support portal. For a device whose entire pitch is quantum-safe-by-design, PKCS#11 coverage is likely good; likely is not a citation, and this column exists precisely because Entrust's answer on the same question was counter-intuitive. Re-checked 2026-12-19: the newsroom's newest item is the 2026-11-26 partnership news, with nothing on interfaces.",
+          "passes": 5,
+          "checked": "2026-12-19",
           "sources": [
             "Crypto4A, Quantum-Safe by Design (2026-01-08)",
             "Crypto4A QxHSM product page and CNSA 2.0 FAQ",
             "CMVP certificate 5497 approved-algorithm list",
             "crypto4a.com homepage and newsroom (2026-10-25: newest item 2026-08-21, nothing on interfaces)",
-            "crypto4a.com homepage and newsroom (2026-11-01: unchanged, newest item 2026-08-21, nothing on interfaces)"
+            "crypto4a.com homepage and newsroom (2026-11-01: unchanged, newest item 2026-08-21, nothing on interfaces)",
+            "crypto4a.com newsroom (2026-12-19: newest item 2026-11-26, partnership news, nothing on interfaces)"
           ],
           "outcome": "unpublished"
         },
         {
           "algorithm": "ml-kem",
           "capability": "pkcs11",
-          "why": "Searched twice and the artifact is not public. Crypto4A documents thoroughly WHAT the module does -- the architecture paper enumerates LMS, XMSS, FIPS 203/204/205, HSS, XMSS-MT and Classic McEliece, and the certificate corroborates four of them -- and nowhere public says WHICH INTERFACE reaches them. The integration documentation lives behind a support portal. For a device whose entire pitch is quantum-safe-by-design, PKCS#11 coverage is likely good; likely is not a citation, and this column exists precisely because Entrust's answer on the same question was counter-intuitive.",
-          "passes": 4,
-          "checked": "2026-11-01",
+          "why": "Searched twice and the artifact is not public. Crypto4A documents thoroughly WHAT the module does -- the architecture paper enumerates LMS, XMSS, FIPS 203/204/205, HSS, XMSS-MT and Classic McEliece, and the certificate corroborates four of them -- and nowhere public says WHICH INTERFACE reaches them. The integration documentation lives behind a support portal. For a device whose entire pitch is quantum-safe-by-design, PKCS#11 coverage is likely good; likely is not a citation, and this column exists precisely because Entrust's answer on the same question was counter-intuitive. Re-checked 2026-12-19: the newsroom's newest item is the 2026-11-26 partnership news, with nothing on interfaces.",
+          "passes": 5,
+          "checked": "2026-12-19",
           "sources": [
             "Crypto4A, Quantum-Safe by Design (2026-01-08)",
             "Crypto4A QxHSM product page and CNSA 2.0 FAQ",
             "CMVP certificate 5497 approved-algorithm list",
             "crypto4a.com homepage and newsroom (2026-10-25: newest item 2026-08-21, nothing on interfaces)",
-            "crypto4a.com homepage and newsroom (2026-11-01: unchanged, newest item 2026-08-21, nothing on interfaces)"
+            "crypto4a.com homepage and newsroom (2026-11-01: unchanged, newest item 2026-08-21, nothing on interfaces)",
+            "crypto4a.com newsroom (2026-12-19: newest item 2026-11-26, partnership news, nothing on interfaces)"
           ],
           "outcome": "unpublished"
         }
@@ -11817,6 +11885,15 @@
               "confidence": null,
               "checked_on": "2026-11-01",
               "note": "Forward lookup 2026-11-01, two passes (commits API on the default branch and on rhel10; merge-request list by updated_at): DEFAULT unchanged. Default branch newest commit still 2026-10-05 (14a7b30a, CI), rhel10 still 2026-08-11 (4dcd294c). The only MR touched in the window is !286 \"CNSA 1.0 support\" (open, not draft, target master, updated 2026-10-30T13:44Z; description: \"This is still supported, will send CNSA-2.0 also later on.\") -- a new CNSA 1.0 subpolicy, classical by definition, not a DEFAULT change and not post-quantum; its notes were not readable (401). !287 and !276 still closed unmerged. The two missing `default` hybrid cells (ruling 13) and the ssh-cells question (ruling 23) are unchanged."
+            },
+            {
+              "claim": null,
+              "source": "https://gitlab.com/api/v4/projects/redhat-crypto%2Ffedora-crypto-policies/merge_requests?state=all&order_by=updated_at&updated_after=2026-11-01T00:00:00Z",
+              "url": null,
+              "as_of": null,
+              "confidence": null,
+              "checked_on": "2026-12-19",
+              "note": "Forward lookup 2026-12-19: the rhel10 branch's newest commit is still 2026-08-11 (4dcd294c), so DEFAULT is unchanged on it. Merge requests updated since 2026-11-01 went to master or rhel9: !294 (openssh 10.6 mldsa LEGACY/DEFAULT/FUTURE enablement), !295 (FUTURE: drop non-hybrid P-256) and !286 (CNSA 1.0 support) merged 2026-12-04 to 2026-12-11. The one rhel10 item, !296 (assorted backports, opened 2026-12-11), is unmerged. None has reached the rhel10 branch. The two `default` hybrid cells (ruling 13) and the ssh-cells question (ruling 23) stay open for the user."
             }
           ],
           "note": "Named, so it is recorded on the named-group row rather than left on the KEM family. This is the cell Apple's networking component could not have, for the exact reason recorded in its gap: Red Hat prints the group, Apple does not."
@@ -13942,6 +14019,15 @@
               "confidence": null,
               "checked_on": "2026-09-13",
               "note": ""
+            },
+            {
+              "claim": null,
+              "source": "https://utimaco.com/data-protection/gp-hsm/application-package/quantum-protect",
+              "url": null,
+              "as_of": null,
+              "confidence": null,
+              "checked_on": "2026-12-19",
+              "note": "Planned-cell check, patrol 2026-12-19, product page read: still lists \"SLH-DSA (FIPS 205) in progress\" and \"More algorithms such as SLH-DSA are on the roadmap\", with no version, firmware or date; the other PQC lines are unchanged. `planned` stands."
             }
           ],
           "note": "PATROL 2026-09-26: none -> planned. The vendor's product page now says 'SLH-DSA (FIPS 205) in progress'. The earlier reading stands as history: TWO ENUMERATIONS OF THE SAME PACKAGE, neither containing it. The Quantum Protect product page says it \"offers the lattice-based algorithms ML-KEM and ML-DSA and the stateful hash-based signature schemes LMS and XMSS (including their multitree variants HSS and XMSS-MT)\", and the simulator page lists exactly the same six for evaluation: \"ML-KEM, ML-DSA, LMS, HSS, XMSS, and XMSS-MT\". Both are lists of what the package contains, written to be complete, and SLH-DSA is in neither. The validated module's security policy is silent on every post-quantum algorithm, which is a different fact -- that module predates the Quantum Protect package rather than excluding SLH-DSA specifically. Note the shape of Utimaco's choice: it is the STATEFUL hash-based schemes it covers most thoroughly, LMS, HSS, XMSS and XMSS-MT, while omitting the stateless one."
@@ -14236,9 +14322,9 @@
         {
           "algorithm": "ml-kem",
           "capability": "x509",
-          "why": "Second pass done and it found nothing either way, which is the answer: no Microsoft document states whether the Windows certificate functions can handle a certificate carrying an ML-KEM key. What the second pass DID establish is that the silence is not an artifact of the roadmap having stalled -- the composite half of the same promise shipped on 14 July 2026 and is now a cell above, while the ML-KEM half did not. So the two capabilities Microsoft announced together in June (\"Additional post-quantum capabilities, including ML-KEM and composite algorithm support, are planned later this year\") have diverged, and only one of them can be recorded. Not a `none` cell: nothing here ENUMERATES what the certificate layer accepts, and this register does not read a document's silence as a denial. The thing that would settle it is an ML-KEM certificate OID in the wincrypt reference or a CertEnroll page naming the key type; neither exists today. Recheck when the ML-KEM phase ships. Third pass 2026-10-15: the October cumulatives (KB5127648 Windows 11, KB5126646 Server 2025) mention certificates only for Secure Boot, the CNG algorithm identifiers page has no commit after 2026-05-29, and the AD CS table still has ML-KEM at Phase 2. Nothing either way; the gap stands. Fourth pass 2026-10-18: no Windows 11 or Server 2025 update after 2026-10-13; Release Preview KB5127936 (2026-10-16) mentions certificates only for Remote Desktop publishers and WinRE Wi-Fi; the CNG identifiers page and the AD CS page still have no commit after 2026-05-29 and 2026-05-20. The gap stands. Fifth pass 2026-10-25: still no Windows 11 or Server 2025 update after 2026-10-13 (update histories, release-health pages, message center); the Insider posts of 2026-10-16 and 2026-10-23 carry no certificate or cryptography text; the CNG identifiers page (updated_at 2026-05-30) and the AD CS page (updated_at 2026-05-20) are unchanged. The one Windows cryptography document edited in the window, Schannel's TLS Supported Groups page (2026-10-20), is about key exchange groups and says nothing about certificates. The gap stands. Sixth pass 2026-11-01: the window's Windows updates are the out-of-band KB5134133 (Windows 11 24H2/25H2/26H2, 2026-10-26) and KB5134137 (Server 2025, 2026-10-26) -- both \"an updated trusted root certificate payload\" for devices without CTL updates, linked to Microsoft's response to compromised eMudhra CA keys: trust-store content, not a new key type -- and the 2026-10-28 previews KB5127936 (25H2/26H2) and KB5127653 (26H1), whose certificate items are TPM AIK enrollment with non-Microsoft CNG providers, .rdp publisher thumbprints and RSA-3072 PIV smart cards. None names ML-KEM. The CNG identifiers page (updated_at 2026-05-30) and the AD CS page (updated_at 2026-05-20) are unchanged; the PQC blog's 2026-10-28 post gives ML-DSA-65 certificate sizes but no ML-KEM certificate. The gap stands.",
-          "passes": 6,
-          "checked": "2026-11-01",
+          "why": "Second pass done and it found nothing either way, which is the answer: no Microsoft document states whether the Windows certificate functions can handle a certificate carrying an ML-KEM key. What the second pass DID establish is that the silence is not an artifact of the roadmap having stalled -- the composite half of the same promise shipped on 14 July 2026 and is now a cell above, while the ML-KEM half did not. So the two capabilities Microsoft announced together in June (\"Additional post-quantum capabilities, including ML-KEM and composite algorithm support, are planned later this year\") have diverged, and only one of them can be recorded. Not a `none` cell: nothing here ENUMERATES what the certificate layer accepts, and this register does not read a document's silence as a denial. The thing that would settle it is an ML-KEM certificate OID in the wincrypt reference or a CertEnroll page naming the key type; neither exists today. Recheck when the ML-KEM phase ships. Third pass 2026-10-15: the October cumulatives (KB5127648 Windows 11, KB5126646 Server 2025) mention certificates only for Secure Boot, the CNG algorithm identifiers page has no commit after 2026-05-29, and the AD CS table still has ML-KEM at Phase 2. Nothing either way; the gap stands. Fourth pass 2026-10-18: no Windows 11 or Server 2025 update after 2026-10-13; Release Preview KB5127936 (2026-10-16) mentions certificates only for Remote Desktop publishers and WinRE Wi-Fi; the CNG identifiers page and the AD CS page still have no commit after 2026-05-29 and 2026-05-20. The gap stands. Fifth pass 2026-10-25: still no Windows 11 or Server 2025 update after 2026-10-13 (update histories, release-health pages, message center); the Insider posts of 2026-10-16 and 2026-10-23 carry no certificate or cryptography text; the CNG identifiers page (updated_at 2026-05-30) and the AD CS page (updated_at 2026-05-20) are unchanged. The one Windows cryptography document edited in the window, Schannel's TLS Supported Groups page (2026-10-20), is about key exchange groups and says nothing about certificates. The gap stands. Sixth pass 2026-11-01: the window's Windows updates are the out-of-band KB5134133 (Windows 11 24H2/25H2/26H2, 2026-10-26) and KB5134137 (Server 2025, 2026-10-26) -- both \"an updated trusted root certificate payload\" for devices without CTL updates, linked to Microsoft's response to compromised eMudhra CA keys: trust-store content, not a new key type -- and the 2026-10-28 previews KB5127936 (25H2/26H2) and KB5127653 (26H1), whose certificate items are TPM AIK enrollment with non-Microsoft CNG providers, .rdp publisher thumbprints and RSA-3072 PIV smart cards. None names ML-KEM. The CNG identifiers page (updated_at 2026-05-30) and the AD CS page (updated_at 2026-05-20) are unchanged; the PQC blog's 2026-10-28 post gives ML-DSA-65 certificate sizes but no ML-KEM certificate. The gap stands. Seventh pass 2026-12-17, by search only (no CAPI2 reference page re-read; register/review/2026-12-17-R1.md): no Microsoft document found that says whether the certificate functions accept an ML-KEM key. The December cumulative KB5135566 (2026-12-08) carries only Secure Boot certificate changes; the AD CS overview, re-read the same day for windows-adcs, still lists ML-KEM as \"Planned (Phase 2)\". The gap stands.",
+          "passes": 7,
+          "checked": "2026-12-17",
           "sources": [
             "Microsoft PQC GA announcement, 2025-11-18",
             "KB5127648 and KB5126646 (2026-10-13)",
@@ -14247,7 +14333,8 @@
             "CNG algorithm identifiers reference (wincrypt/BCrypt identifier table -- ML-KEM present as a CNG primitive, no certificate-side identifier)",
             "CertEnroll portal and Certificate Request Functions reference",
             "Windows 11 and Windows Server 2025 update histories and release-health pages, Windows message center, Windows Insider blog (2026-10-25 read)",
-            "KB5134133 and KB5134137 (out-of-band, 2026-10-26), KB5127936 and KB5127653 (previews, 2026-10-28), PQC tech blog feed (2026-11-01 read)"
+            "KB5134133 and KB5134137 (out-of-band, 2026-10-26), KB5127936 and KB5127653 (previews, 2026-10-28), PQC tech blog feed (2026-11-01 read)",
+            "KB5135566 (2026-12-08) and AD CS post-quantum overview (2026-12-17 read)"
           ],
           "outcome": null
         }
