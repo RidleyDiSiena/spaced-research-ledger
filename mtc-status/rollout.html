@@ -25,7 +25,7 @@
   <div class="titleblock">
     <h1>Merkle Tree Certificates: Rollout Timeline</h1>
     <p class="standfirst"><a href="index.html">Overview</a> &middot; <a href="backers.html">Who Is Backing It</a> &middot; <a href="standards.html">IETF and Specifications</a> &middot; <a href="forum.html">CA/Browser Forum</a> &middot; <a href="rollout.html">Rollout Timeline</a> &middot; <a href="testing.html">Testing Progress</a></p>
-    <p class="updated">Last updated: 2026-12-17</p>
+    <p class="updated">Last updated: 2026-12-20</p>
   </div>
 
 
@@ -65,10 +65,12 @@ href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">Chrome
 testing</a></td>
 </tr>
 <tr>
-<td>Late 2026</td>
-<td>Let’s Encrypt staging issues MTCs</td>
-<td><a href="https://letsencrypt.org/2026/06/03/pq-certs">LE
-blog</a></td>
+<td>Done (16 Dec 2026)</td>
+<td>Let’s Encrypt staging issues MTCs: open for early testing, profile
+<code>mtcshortlived</code>. Its own forum post, not a blog post.</td>
+<td><a
+href="https://community.letsencrypt.org/t/merkle-tree-certificates-in-staging/254759">LE
+community forum, 16 Dec</a></td>
 </tr>
 <tr>
 <td>Q1 2027</td>
@@ -106,9 +108,9 @@ blog, 4 Dec</a></td>
 </tr>
 <tr>
 <td>Early Feb 2027 (target)</td>
-<td>Let’s Encrypt MTC general availability, per its 3 Dec post, which
-says no specific timeline is announced. Taken from the register’s
-record; not re-opened this week.</td>
+<td>Let’s Encrypt MTC general availability, per its 3 Dec post: “we are
+aiming to make MTCs generally available in early February 2027”, with
+“no specific timeline to announce”. Re-read 20 Dec.</td>
 <td><a href="https://letsencrypt.org/2026/12/03/crypto-algorithms">LE 3
 Dec post</a></td>
 </tr>
@@ -151,8 +153,9 @@ policy 1.0.0</a></td>
 CAs must support MTC. The plan is a new, separate store, so existing CAs
 are not required to move. Chrome says it expects classical X.509 to
 continue alongside it.</p>
-<p>Risks to these dates: the IETF draft is still moving (-09 on 2 Dec;
-in WG Last Call since 11 Dec; no IESG stage yet) (<a
+<p>Risks to these dates: the IETF draft is still moving (-09 dated 2
+Dec, in WG Last Call since 11 Dec, no IESG stage yet; the datatracker
+page, re-read 20 Dec, gives an expiry of 5 June 2027) (<a
 href="https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/">datatracker</a>);
 Chrome’s testing page requires new cosigner requests to adhere to draft
 -07 (it still supports -05 and not -06; page updated 7 Dec); Apple has

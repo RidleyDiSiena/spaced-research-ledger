@@ -25,7 +25,7 @@
   <div class="titleblock">
     <h1>Merkle Tree Certificates: Testing Progress</h1>
     <p class="standfirst"><a href="index.html">Overview</a> &middot; <a href="backers.html">Who Is Backing It</a> &middot; <a href="standards.html">IETF and Specifications</a> &middot; <a href="forum.html">CA/Browser Forum</a> &middot; <a href="rollout.html">Rollout Timeline</a> &middot; <a href="testing.html">Testing Progress</a></p>
-    <p class="updated">Last updated: 2026-12-17</p>
+    <p class="updated">Last updated: 2026-12-20</p>
   </div>
 
 
@@ -45,8 +45,11 @@ href="https://googlechrome.github.io/chromerootprogram/cqrp/testing/">Chrome
 testing</a>)</li>
 <li><strong>TrustAsia</strong> public test issuer. (<a
 href="https://postquantum.com/security-pqc/trustasia-mtc-chrome-test-root/">postquantum.com</a>)</li>
-<li><strong>Let’s Encrypt (Boulder)</strong>: MTC issuance code landing
-through 14 Oct; staging planned. (<a
+<li><strong>Let’s Encrypt (Boulder)</strong>: MTC issuance code merged
+through 15 Oct. Staging open for early testing since 16 Dec (profile
+<code>mtcshortlived</code>), per its community forum. (<a
+href="https://community.letsencrypt.org/t/merkle-tree-certificates-in-staging/254759">LE
+community forum</a>; <a
 href="../cabforum/05-revocation-and-transparency.html">CA/Browser Forum
 Tracker, part 5</a>)</li>
 <li><strong>Cloudflare</strong>: the Chrome experiment wound down in
@@ -160,13 +163,15 @@ href="../register/mtc-readiness.html#mtc-letsencrypt-boulder">Let’s
 Encrypt (Boulder)</a></td>
 <td><span class="st st-experimental">experimental</span></td>
 <td>Let’s Encrypt’s Boulder has MTC code merged (an MTC CA service and a
-standalone MTC endpoint); a staging environment issuing MTCs is targeted
-for late 2026 and not yet confirmed live.</td>
+standalone MTC endpoint); a staging environment issuing MTCs has been
+open for early testing since 16 Dec 2026 (profile mtcshortlived, per its
+community forum); the production target is early 2027.</td>
 <td>2026-06-03</td>
-<td>2026-12-17</td>
+<td>2026-12-20</td>
 <td><a href="https://github.com/letsencrypt/boulder/pull/8776">1</a> <a
 href="https://github.com/letsencrypt/boulder/pull/9102">2</a> <a
-href="https://letsencrypt.org/2026/06/03/pq-certs">3</a></td>
+href="https://letsencrypt.org/2026/06/03/pq-certs">3</a> <a
+href="https://community.letsencrypt.org/t/merkle-tree-certificates-in-staging/254759">4</a></td>
 </tr>
 <tr>
 <td><a href="../register/nginx.html">nginx</a></td>

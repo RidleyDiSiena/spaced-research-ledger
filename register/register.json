@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "register": "PQC Readiness Register",
-  "generated": "2026-12-19",
+  "generated": "2026-12-20",
   "commit": "864f0f4",
   "statuses": [
     "none",
@@ -1983,6 +1983,22 @@
       "version_pattern": "AWS-LC(?: FIPS)?\\s+(\\d+\\.\\d+(?:\\.\\d+)?)",
       "releases": [
         {
+          "version": "5.18.0",
+          "date": "2026-12-15",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://github.com/aws/aws-lc/releases/tag/v5.18.0",
+              "url": null,
+              "as_of": "2026-12-15",
+              "confidence": null,
+              "checked_on": "2026-12-20",
+              "note": "Patrol 2026-12-20 (R1). v5.18.0, released 15 Dec 2026 22:57 UTC (release API published_at 2026-12-15T22:57:04Z, not a prerelease). The release notes name no ML-KEM, ML-DSA, SLH-DSA, hybrid, group, default or FIPS line; the only lines are the version bump and the changelog link. ssl/extensions.cc at v5.18.0 (raw, read 2026-12-20): kDefaultGroups is still {X25519_MLKEM768, SECP256R1_MLKEM768, SECP384R1_MLKEM1024, X25519, SECP256R1, SECP384R1}, so the hybrid `default` cells and the pure-group `available` cells stand."
+            }
+          ]
+        },
+        {
           "version": "5.17.0",
           "date": "2026-12-11",
           "lts": false,
@@ -2347,8 +2363,8 @@
       "rejected": [],
       "derives_from": [],
       "current": {
-        "version": "v5.17.0",
-        "as_of": "2026-12-11",
+        "version": "v5.18.0",
+        "as_of": "2026-12-15",
         "evidence": [
           {
             "claim": null,
@@ -2396,7 +2412,7 @@
             "note": "AWSLC_VERSION_NUMBER_STRING \"5.1.0\" and AWSLC_FIPS_VERSION_NUMBER 5 on the fips-2026-06-26-snapshot branch; commit history shows \"Bump AWSLC_FIPS_VERSION to 5 for next FIPS branch (#3316)\" (2026-06-25) and \"Prepare v5.1.0 release (#3321)\" (2026-06-26)."
           }
         ],
-        "note": "Newest release tag on 2026-12-13: v5.17.0 (2026-12-11), with v5.16.0 (2026-12-08) before it; neither names a post-quantum capability or a default group change (see `releases`). Newest release tag on 2026-11-22: v5.15.0 (2026-11-16), 20 change lines, none naming ML-KEM, a hybrid, a group or a default (a SHAKE batching rename into MLDSA is the only ML-DSA line); kDefaultGroups unchanged (see `releases`). Earlier: v5.14.0 (2026-11-10), 13 change lines, none naming ML-KEM, a hybrid, a group or a default (ML-DSA SHAKE context wipe only); kDefaultGroups unchanged (see `releases`). Earlier: v5.13.0 (2026-11-06), 34 changes, none post-quantum, kDefaultGroups unchanged (see `releases`). Earlier: v5.12.0 (2026-10-23), security and correctness fixes plus FIPS support in the aws-lc-provider (an OpenSSL provider wrapper); nothing post-quantum, and kDefaultGroups is unchanged (see `releases`). Earlier: v5.11.0 was newest from 2026-10-01 to 2026-10-22; the note below is the 2026-10-04 reading, kept as written. v5.11.0 (2026-10-01) is maintenance with one post-quantum line, \"fix(ml_kem): Gate ML-KEM x86-64 on BMI2 in addition to AVX2\" (#3596), plus \"Seed groups and signature algorithms from the system crypto policy\" (#3504) and \"Extend FIPS 3.x EOS to February 2030\" (#3539). Earlier: v5.9.0 (2026-09-15) ML-KEM in HPKE per draft-ietf-hpke-pq-05 and OpenSSL-compatible ML-DSA OID long names; v5.10.0 (2026-09-23) EVP_PKEY_check for KEMs and an ML-DSA ACVP context-length guard. The FIPS module versions run on their own numbering and are NOT this field: a library release and a validated module are different artifacts, which is the distinction the aws-lc-rs ml-kem/fips gap turns on. FIPS branch lines as read on 2026-10-04: fips-2024-09-27 is version 3.6.0 (the AWS-LC 3 line; 3.1.0 is the certified one), fips-2025-09-12-lts is 4.2.0 (AWS-LC 4, in the CMVP queue), and fips-2026-06-26-snapshot is 5.1.0 with AWSLC_FIPS_VERSION_NUMBER 5 -- the source of the 'AWS-LC 5 Cryptographic Module' (dynamic and static) that entered the queue on 2026-10-02."
+        "note": "Newest release tag on 2026-12-20: v5.18.0 (2026-12-15), notes name no post-quantum line and kDefaultGroups is unchanged (see `releases`). Earlier: newest release tag on 2026-12-13: v5.17.0 (2026-12-11), with v5.16.0 (2026-12-08) before it; neither names a post-quantum capability or a default group change (see `releases`). Newest release tag on 2026-11-22: v5.15.0 (2026-11-16), 20 change lines, none naming ML-KEM, a hybrid, a group or a default (a SHAKE batching rename into MLDSA is the only ML-DSA line); kDefaultGroups unchanged (see `releases`). Earlier: v5.14.0 (2026-11-10), 13 change lines, none naming ML-KEM, a hybrid, a group or a default (ML-DSA SHAKE context wipe only); kDefaultGroups unchanged (see `releases`). Earlier: v5.13.0 (2026-11-06), 34 changes, none post-quantum, kDefaultGroups unchanged (see `releases`). Earlier: v5.12.0 (2026-10-23), security and correctness fixes plus FIPS support in the aws-lc-provider (an OpenSSL provider wrapper); nothing post-quantum, and kDefaultGroups is unchanged (see `releases`). Earlier: v5.11.0 was newest from 2026-10-01 to 2026-10-22; the note below is the 2026-10-04 reading, kept as written. v5.11.0 (2026-10-01) is maintenance with one post-quantum line, \"fix(ml_kem): Gate ML-KEM x86-64 on BMI2 in addition to AVX2\" (#3596), plus \"Seed groups and signature algorithms from the system crypto policy\" (#3504) and \"Extend FIPS 3.x EOS to February 2030\" (#3539). Earlier: v5.9.0 (2026-09-15) ML-KEM in HPKE per draft-ietf-hpke-pq-05 and OpenSSL-compatible ML-DSA OID long names; v5.10.0 (2026-09-23) EVP_PKEY_check for KEMs and an ML-DSA ACVP context-length guard. The FIPS module versions run on their own numbering and are NOT this field: a library release and a validated module are different artifacts, which is the distinction the aws-lc-rs ml-kem/fips gap turns on. FIPS branch lines as read on 2026-10-04: fips-2024-09-27 is version 3.6.0 (the AWS-LC 3 line; 3.1.0 is the certified one), fips-2025-09-12-lts is 4.2.0 (AWS-LC 4, in the CMVP queue), and fips-2026-06-26-snapshot is 5.1.0 with AWSLC_FIPS_VERSION_NUMBER 5 -- the source of the 'AWS-LC 5 Cryptographic Module' (dynamic and static) that entered the queue on 2026-10-02."
       },
       "roll_up": {
         "kem": "available",
@@ -2598,6 +2614,15 @@
               "confidence": null,
               "checked_on": "2026-11-01",
               "note": "Patrol 2026-11-01. Commit e2cc86c (2026-10-29) 'Limit advertising ML-DSA support to TLS 1.3': 'ML-DSA is only supported with TLS 1.3, do not advertise it when TLS 1.2 is the maximum version' -- an is_post_quantum_sigalg helper makes tls12_add_verify_sigalgs skip ML-DSA-44/65/87 below TLS 1.3 (client: configured max version; server: negotiated version). Re-read on main the same day: kSignSignatureAlgorithms still opens with SSL_SIGN_ML_DSA_44, _65, _87 and kVerifySignatureAlgorithms still has no ML-DSA entry, so the sign-but-not-verify asymmetry and `available` stand."
+            },
+            {
+              "claim": null,
+              "source": "https://api.github.com/repos/google/boringssl/commits?since=2026-12-12T00:00:00Z",
+              "url": null,
+              "as_of": "2026-12-18",
+              "confidence": null,
+              "checked_on": "2026-12-20",
+              "note": "Patrol 2026-12-20 (R1), commit titles 2026-12-12 to 2026-12-18 (29 read; the list was truncated on older entries). The ML-DSA commits are internal crypto/mldsa work (matrix precomputation, NTT storage, benchmarks, zeroing); no title touches the verify algorithm list, the signing default or TLS wiring. Status unchanged."
             }
           ],
           "note": "UPDATED 2026-12-13: the verify default now includes ML-DSA-44/65/87 (commit df4897da, 2026-12-11), so the cell is `default`; the TLS 1.3 limit from commit e2cc86c still applies. Earlier reading, superseded: Asymmetric, and the asymmetry matters: ML-DSA-44/65/87 sit at positions 1 to 3 of kSignSignatureAlgorithms, the default list for SIGNING, but appear nowhere in kVerifySignatureAlgorithms, the default list for VERIFYING. BoringSSL will therefore offer an ML-DSA signature by default and still not accept one by default, so this is 'available', not 'default'."
@@ -3771,6 +3796,15 @@
           "evidence": [
             {
               "claim": null,
+              "source": "https://developers.cloudflare.com/changelog/",
+              "url": null,
+              "as_of": "2026-12-18",
+              "confidence": null,
+              "checked_on": "2026-12-20",
+              "note": "Patrol R2 2026-12-20, developer changelog read to 2026-12-18. The 2026-12-18 entry on JWT discovery for post-quantum readiness concerns JWT discovery documents for the move away from RSA and ECDSA; it names no key-exchange group and changes no cell. The other 2026-12-18 entries (Gateway regional certificates, /crawl) are not post-quantum. No cell moves."
+            },
+            {
+              "claim": null,
               "source": "https://blog.cloudflare.com/automatic-key-exchange-for-origins/",
               "url": null,
               "as_of": null,
@@ -3967,6 +4001,15 @@
           "status": "available",
           "since": "QASM module, FIPS 140-3 certificate 5497 (2026-08-19)",
           "evidence": [
+            {
+              "claim": null,
+              "source": "https://crypto4a.com/resources/newsroom",
+              "url": null,
+              "as_of": "2026-11-26",
+              "confidence": null,
+              "checked_on": "2026-12-20",
+              "note": "Patrol R2 2026-12-20, newsroom read. The newest item dated 2026-10-01 or later is 2026-11-26, the Adfinis and Crypto4A partnership for QxVault, a sovereign secrets-management platform. It names no QASM, QxHSM, FIPS or certificate change. No cell moves."
+            },
             {
               "claim": null,
               "source": "https://crypto4a.com/downloadable-content/2026-01-08-what-makes-an-hsm-quantum-safe-by-design.pdf",
@@ -4308,6 +4351,15 @@
               "confidence": null,
               "checked_on": "2026-12-13",
               "note": "Patrol R2 2026-12-13. .NET 11.0.1 servicing release dated December 08, 2026, from releases-index.json (latest-release 11.0.1, 2026-12-08, support phase active). Headline fixes: TLS certificate authentication on Linux (CVE-2026-133284) and TLS channel binding for authentication on Linux (CVE-2026-133301). Updated packages are Cose, Pkcs, ProtectedData and Xml only. Nothing post-quantum, no SslStream group change named. The release/11.0 Experimentals.cs still defines PostQuantumCryptographyDiagId = SYSLIB5006 ('Types for Post-Quantum Cryptography (PQC) are experimental'), so the MLDsa, SlhDsa and CompositeMLDsa gate stands. Cells left as they stand."
+            },
+            {
+              "claim": null,
+              "source": "https://dotnet.microsoft.com/en-us/download/dotnet",
+              "url": null,
+              "as_of": "2026-12-20",
+              "confidence": null,
+              "checked_on": "2026-12-20",
+              "note": "Patrol R2 2026-12-20: the download page still lists .NET 11.0 as latest, with 11.0.1 dated December 8, 2026 as its only patch. No 11.0.2 and no later .NET 11 patch. Cells left as they stand."
             }
           ]
         },
@@ -4791,6 +4843,22 @@
       "version_pattern": null,
       "releases": [
         {
+          "version": "Security World 14.3.2",
+          "date": "2026-12-11",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://nshielddocs.entrust.com/release-notes/nshield-security-world-v14-3-2-release-notes.html",
+              "url": null,
+              "as_of": "2026-12-11",
+              "confidence": null,
+              "checked_on": "2026-12-20",
+              "note": "Patrol R2 2026-12-20, one pass. The vendor release-notes page was read directly: revision table row 1.0, 2026-12-11; 'Security World 14.3.2 is a Standard-Term Supported (STS) release'. The release-notes index also lists nShield 5c 10G v14.4.2 above it, not read. Single source: a web search did not index the page, so the 14.3.2 date stays unconfirmed until a human reads it. The notes say ML-KEM and ML-DSA in the JCE provider need firmware v13.8 or greater with the PostQuantum feature; PKCS#11 post-quantum key wrap and unwrap (ML-DSA, ML-KEM, SLH-DSA; NSE-73200); composite signatures and PQ/T hybrid modes in nCore and CNG (NSE-65381, NSE-77980). These extend interfaces already on firmware 13.8.0. Cells not moved."
+            }
+          ]
+        },
+        {
           "version": "Security World 13.9.9",
           "date": "2026-11-09",
           "lts": false,
@@ -5073,6 +5141,15 @@
               "confidence": null,
               "checked_on": "2026-11-22",
               "note": "Patrol 2026-11-22. Announcement line \"Version 3.8.14 (released 2026-11-18)\". Build change: --with-nettle-mini removed, GMP now required. New API gnutls_pubkey_{import,export}_mldsa_raw() for raw FIPS 204 ML-DSA public keys. No ML-KEM, hybrid-group or FIPS-validation item in the announcement. Cells unchanged."
+            },
+            {
+              "claim": null,
+              "source": "https://openwall.com/lists/oss-security/2026/11/19/3",
+              "url": null,
+              "as_of": "2026-11-18",
+              "confidence": null,
+              "checked_on": "2026-12-20",
+              "note": "Patrol R2 2026-12-20, second pass. The Openwall post is the release announcement; its first line reads '* Version 3.8.14 (released 2026-11-18)'. A search found the same date and a Debian tracker entry for 3.8.14-2. The gnutls.org news page still tops out at 3.8.13 (2026-04-29), so it is stale on this release. No newer release found. Cells unchanged."
             }
           ]
         },
@@ -5484,6 +5561,15 @@
               "confidence": null,
               "checked_on": "2026-12-13",
               "note": "Tag go1.27.5 group table, as above. Cells unchanged."
+            },
+            {
+              "claim": null,
+              "source": "https://go.dev/doc/devel/release",
+              "url": null,
+              "as_of": "2026-12-08",
+              "confidence": null,
+              "checked_on": "2026-12-20",
+              "note": "Patrol R2 2026-12-20: the release page still lists go1.27.5 and go1.26.12 (both 2026-12-08) as the newest; no go1.27.6 or go1.28 entry. Cells unchanged."
             }
           ]
         },
@@ -6049,6 +6135,15 @@
               "confidence": null,
               "checked_on": "2026-10-25",
               "note": "Patrol 2026-10-25, a detail the 09-26 note did not carry: the July 16, 2026 GA entry also lists PQ_SIGN_ML_DSA_44_EXTERNAL_MU, PQ_SIGN_ML_DSA_65_EXTERNAL_MU and PQ_SIGN_ML_DSA_87_EXTERNAL_MU -- the external-mu variant (the caller supplies the FIPS 204 message representative mu, so the HSM-side signer never sees the message), GA with the rest. The digital-signatures page (re-dated 2026-10-22) says you can use \"the pure randomized variants ML-DSA-44, ML-DSA-65, ML-DSA-87 (or their external-\u03bc variants)\" and SLH-DSA-SHA2-128s \"(or its pre-hash variant)\". Same `available` cell; the mode list is wider than the note said."
+            },
+            {
+              "claim": null,
+              "source": "https://docs.cloud.google.com/kms/docs/release-notes",
+              "url": null,
+              "as_of": null,
+              "confidence": null,
+              "checked_on": "2026-12-20",
+              "note": "Patrol R2 2026-12-20: the release-notes page was fetched and a search run. No December 2026 entry found; the July 16, 2026 GA entry stands. Cells unchanged."
             }
           ],
           "note": "All three parameter sets (ML-DSA-44, -65, -87) are generally available since 2026-07-16. Until patrol 2026-09-26 this cell rested only on the February 2025 preview blog, so its `available` status was ahead of its evidence; the GA release note now carries it. The vendor frames this as a way for CUSTOMERS to build post-quantum roots of trust for firmware signing. That is the `firmware` column's question asked of somebody else's product, not of this one: this register's firmware column is about the component's own image, and a cloud service does not ship one to you."
@@ -6280,6 +6375,38 @@
       "version_pattern": null,
       "releases": [
         {
+          "version": "3.5.1",
+          "date": "2026-12-17",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://www.haproxy.org/download/3.5/src/CHANGELOG",
+              "url": null,
+              "as_of": "2026-12-17",
+              "confidence": null,
+              "checked_on": "2026-12-20",
+              "note": "Patrol R3 2026-12-20. Stable 3.5.1 dated 2026/12/17 (the haproxy.org table lists it the same day). The first post-quantum line on the 3.5 stable branch: 'BUG/MEDIUM: ssl: allow the ML-KEM groups in the FIPS curve check'. The title says the FIPS curve check did not allow ML-KEM groups before this fix; the changelog gives no more detail. Also 'CI: github: check that AWS-LC FIPS mode is active' and 'SCRIPTS: honor FIPS mode when building AWS-LC'. No line names X25519MLKEM768 or SecP256r1MLKEM768. Cell status unchanged; the FIPS point is recorded on the x25519mlkem768 cell."
+            }
+          ]
+        },
+        {
+          "version": "3.4.10",
+          "date": "2026-12-17",
+          "lts": true,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://www.haproxy.org/download/3.4/src/CHANGELOG",
+              "url": null,
+              "as_of": "2026-12-17",
+              "confidence": null,
+              "checked_on": "2026-12-20",
+              "note": "Patrol R3 2026-12-20. Maintenance release 3.4.10 dated 2026/12/17, the same day as 3.5.1, 3.3.20, 3.2.29, 3.0.33 and 2.8.34 (haproxy.org table). Ssl and QUIC fixes only: curve-fetch guards on the transport handshake, ALPN and verify fixes on duplicated crt-list configs, SSLKEYLOGFILE warning, DN parsing. No line names a post-quantum group, ML-KEM or AWS-LC. Cells unchanged."
+            }
+          ]
+        },
+        {
           "version": "3.5.0",
           "date": "2026-12-02",
           "lts": false,
@@ -6386,6 +6513,15 @@
               "confidence": null,
               "checked_on": "2026-09-13",
               "note": "\"HAProxy Enterprise 3.2+ and HAProxy Community 3.3+ support hybrid PQC natively via AWS-LC, with automatic fallback to classical curves for older clients.\" And the constraint, stated by the vendor in the same article: \"The post-quantum curves X25519MLKEM768 and SecP256r1MLKEM768 are only available when HAProxy is built by us, for HAProxy Enterprise or the HAProxy Community Performance Packages.\""
+            },
+            {
+              "claim": null,
+              "source": "https://www.haproxy.org/download/3.5/src/CHANGELOG",
+              "url": null,
+              "as_of": "2026-12-17",
+              "confidence": null,
+              "checked_on": "2026-12-20",
+              "note": "Patrol R3 2026-12-20. HAProxy 3.5.1 (2026-12-17) carries 'BUG/MEDIUM: ssl: allow the ML-KEM groups in the FIPS curve check'. Read as: before this fix, the FIPS-mode curve check did not allow the ML-KEM groups. Status stays available (vendor-built packages, unchanged). A FIPS-mode build from before 3.5.1 should not be assumed to offer X25519MLKEM768; the changelog gives no further detail, so the exact pre-3.5.1 behaviour is not confirmed."
             },
             {
               "claim": null,
@@ -6605,6 +6741,15 @@
               "confidence": null,
               "checked_on": "2026-11-29",
               "note": "Patrol R3 2026-11-29. Update tag jdk-25.0.5.1-ga (2026-11-15) on openjdk/jdk25u, after 'Bump update version for OpenJDK: jdk-25.0.5.1' (2026-10-30). Subjects on the branch include tzdata2026f, FreeType 2.15.0, libpng 1.6.59 and generic 'Enhance' items. Two TLS-titled subjects, 8387351 'Enhance TLS connections' and 8393456 'Improve TLS client connections', were not read for content. No subject names NamedGroup, ML-KEM, MLKEM or hybrid key exchange. The 25.0.5 backport of JEP 527 is carried into this line, so the default-list cell is unchanged. Cells unchanged."
+            },
+            {
+              "claim": null,
+              "source": "https://github.com/openjdk/jdk25u/tags",
+              "url": null,
+              "as_of": "2026-12-16",
+              "confidence": null,
+              "checked_on": "2026-12-20",
+              "note": "Patrol R3 2026-12-20. No new GA on jdk25u: the newest -ga tag is still jdk-25.0.5.1-ga (2026-11-15). Build tags jdk-25.0.6+1 (2026-11-05) through jdk-25.0.6+7 (2026-12-16) are the in-progress numbering of the next update, not releases; no content read. jdk27u has jdk-27.0.1.1-ga (2026-11-17), a four-component out-of-band build, not recorded as a release, consistent with the 25.0.5.0.x handling. Cells unchanged."
             }
           ]
         },
@@ -7167,6 +7312,15 @@
               "confidence": null,
               "checked_on": "2026-12-13",
               "note": "Patrol R3 2026-12-13: release page \"liboqs 0.17.0 was released on Wednesday, December 9, 2026\"; releases feed updated 2026-12-09T16:04Z. Follows 0.17.0-rc1 (2026-12-01), which was a pre-release and is not recorded as a release here. Notes: Classic McEliece is the last version to support it (removal planned for 0.18.0; OQS_ENABLE_KEM_CLASSIC_MCELIECE now defaults OFF); mqom2 identifiers removed, mqom3 added; UOV/MAYO/SNOVA outputs changed (0.16.0 keys and signatures not interoperable); libjade Kyber512/768 removed (pq-crystals ones remain); SQIsign, SDitH, QR-UOV and FAEST added as NIST on-ramp round 3 signatures; new ML-DSA-<44|65|87>-extmu identifiers (FIPS 204 External-mu interface); mlkem-native and mldsa-native v2.0.0 with no identifier change; HQC v5.1.0; AES-192 added. No ML-KEM, ML-DSA status, FN-DSA, FrodoKEM or hybrid change named. Cells unchanged."
+            },
+            {
+              "claim": null,
+              "source": "https://github.com/open-quantum-safe/liboqs/releases.atom",
+              "url": null,
+              "as_of": "2026-12-09",
+              "confidence": null,
+              "checked_on": "2026-12-20",
+              "note": "Patrol R3 2026-12-20. Feed newest entries: 0.17.0 (2026-12-09T16:04Z), 0.17.0-rc1 (2026-12-01), 0.16.0 (2026-07-09). Nothing newer than 0.17.0. Cells unchanged."
             }
           ]
         },
@@ -7604,6 +7758,15 @@
               "confidence": null,
               "checked_on": "2026-11-15",
               "note": "Patrol 2026-11-15 (R4). 4.4.1 SHIPPED 2026-11-11: FTP tarball, .asc and relnotes dated 11-Nov-2026; GitHub portable release v4.4.1 published 2026-11-11T14:10:36Z, prerelease false, with 4.3.5 published the same minute. Relnotes carry two fixes only: an out-of-bounds read during TLSv1.2 renegotiation, and TLS interoperability with peers sending more than 32 signature algorithms. Nothing post-quantum; the libtls X25519MLKEM768 line stays the 4.4.0 entry. The libressl.org releases page labels 4.3.5 and 4.4.1 as Oct 22nd, 2026, which conflicts with the FTP and GitHub dates; the 11-11 dates are used."
+            },
+            {
+              "claim": null,
+              "source": "https://github.com/libressl/portable/releases.atom",
+              "url": null,
+              "as_of": "2026-11-11",
+              "confidence": null,
+              "checked_on": "2026-12-20",
+              "note": "Patrol R3 2026-12-20, two passes (FTP mirror listing; portable releases feed). The newest files on the mirror are still the 11-Nov-2026 set (4.4.1, 4.3.5); the mirror's '../' entry stamped 20-Dec-2026 is a parent link, not a tarball. Portable feed: v4.3.5 and v4.4.1 both 2026-11-11, nothing newer. No 4.4.2 or 4.5.0. Cells unchanged."
             }
           ]
         },
@@ -8004,6 +8167,15 @@
               "confidence": null,
               "checked_on": "2026-11-22",
               "note": "Patrol 2026-11-22 (R4). Security release, marked Latest, not prerelease. Date conflict: the release heading reads \"v5.4.2 (Nov 16, 2026)\" while the GitHub publish stamp reads 17 Nov 15:14; the GitHub stamp is used. Items: CVE-2026-110339 (NPE, empty PKCS#7 payload), CVE-2026-115846 (IKE_INTERMEDIATE addkey bypass), a non-PSK INTERMEDIATE auth calculation fix, INTERNAL_IP6_DNS 16-byte fix, and a passwordless pkcs12 import fix. Nothing post-quantum: no ML-KEM, ML-DSA or NSS-version line. The ml-kem cell (v5.4) is unchanged."
+            },
+            {
+              "claim": null,
+              "source": "https://github.com/libreswan/libreswan/releases.atom",
+              "url": null,
+              "as_of": "2026-11-24",
+              "confidence": null,
+              "checked_on": "2026-12-20",
+              "note": "Patrol R3 2026-12-20. Releases feed: newest entry is still the 5.4.2 security release (feed stamp 2026-11-24, an updated time; the publish date recorded above, 2026-11-17, stands). Nothing newer, no v5.4.3 or v5.5 release. The raw CHANGES read shows the unreleased v5.5 section with no ML-KEM, ML-DSA or NSS line, and its lines carry no dates, so nothing could be dated into the window. Cells unchanged."
             }
           ]
         },
@@ -8194,6 +8366,15 @@
               "confidence": null,
               "checked_on": "2026-11-01",
               "note": "Patrol 2026-11-01, two passes (tags feed: newest 1.0.22-RELEASE 2026-04-10 and 1.0.22 2026-04-09, nothing newer; master commit feed). Still no 1.0.23. Master is active again after a twelve-day pause: commits 2026-10-27 to 10-31 include \"Add hardware support for SHA512 on aarch64\", \"Add a NEON implementation of Poly1305\", emscripten / wasm stack-zero exports, a Zig build fix, and \"ed25519 subgroup membership: use the Divide-and-Pair method\" (10-31) -- none post-quantum, no version bump."
+            },
+            {
+              "claim": null,
+              "source": "https://github.com/jedisct1/libsodium/commits/master.atom",
+              "url": null,
+              "as_of": "2026-12-20",
+              "confidence": null,
+              "checked_on": "2026-12-20",
+              "note": "Patrol R3 2026-12-20. Tags page: newest is 1.0.22-RELEASE (page date Apr 10; the 1.0.22 tag is Apr 9) and nothing newer; no 1.0.23, no release of any kind. Master commits 2026-12-17 to 2026-12-20: \"Don't include ML-DSA in minimal builds\" (12-17, unreleased), plus Argon2, ChaCha20 and RNG fixes. None names ML-KEM or X-Wing. ML-DSA-44 is still master-only; the planned cell stands."
             }
           ]
         }
@@ -8481,6 +8662,15 @@
               "confidence": null,
               "checked_on": "2026-12-17",
               "note": "Patrol 2026-12-17, two passes: GitLab mirror tags still end at libssh-0.12.2 (created 2026-07-28); a web search for 0.12.3 or 0.13.0 found no announcement. No cell moves."
+            },
+            {
+              "claim": null,
+              "source": "https://gitlab.com/api/v4/projects/libssh%2Flibssh-mirror/repository/tags",
+              "url": null,
+              "as_of": "2026-07-28",
+              "confidence": null,
+              "checked_on": "2026-12-20",
+              "note": "Patrol R3 2026-12-20. GitLab mirror tags: newest is still libssh-0.12.2 (created 2026-07-28 11:46 UTC); nothing newer, no 0.12.3 or 0.13.0. Cell unchanged."
             }
           ],
           "note": "`default` on the project's own word -- \"these are now preferred\" is the preference list, which is what this column's default means. THE CAVEAT IS IN THE SAME SENTENCE AND MATTERS: the ML-KEM methods work only on the OpenSSL 3.5+ and libgcrypt backends. libssh builds against several crypto backends, so the same libssh version gives a different answer depending on what it was compiled against -- which is the shape the derives_from machinery exists for, and is recorded here in prose because libssh's backend is a build-time choice this register does not track per build. It also offers three ML-KEM hybrids where OpenSSH offers one, including two over NIST curves."
@@ -8638,6 +8828,15 @@
               "confidence": null,
               "checked_on": "2026-11-15",
               "note": "Patrol 2026-11-15 (R4): PR #912 'ML-DSA-87 public key support' still Open; last event a force-push 2026-11-10 11:39 (no time zone shown). Release feeds of Mbed-TLS/mbedtls and TF-PSA-Crypto unchanged: newest mbedtls-4.2.0 / 4.1.1 / 3.6.7 and tf-psa-crypto-1.2.0 / 1.1.1, all 2026-07-07. Still unreleased; `planned` stands."
+            },
+            {
+              "claim": null,
+              "source": "https://github.com/Mbed-TLS/TF-PSA-Crypto/pull/912",
+              "url": null,
+              "as_of": "2026-12-11",
+              "confidence": null,
+              "checked_on": "2026-12-20",
+              "note": "Patrol 2026-12-20 (R4): PR #912 'ML-DSA-87 public key support' is merged into TF-PSA-Crypto development (merge commit 9cf5b1c; approved and moved to Done on 11 Dec 2026). Development branch only: the release feed still tops out at tf-psa-crypto-1.3.0 and mbedtls-4.3.0 (both 16 Nov 2026, read 2026-12-20), so the ML-DSA cell stays `experimental` on its release evidence and is not moved."
             }
           ],
           "note": "Patrol 2026-11-22: moved from planned to experimental on the release of TF-PSA-Crypto 1.3.0 (2026-11-16), see the evidence. Before that, roadmap items only; a 2026 mailing-list thread shows users still asking. Patrol 2026-10-15: the cell was re-verified as planned -- code has landed on TF-PSA-Crypto's development branch (ML-DSA-87 only, driver layer, 'not yet exposed to applications'), which is the scale's 'nothing a user can run yet' until a release carries it. The release that carried it (2026-11-16) set the status to `experimental`, on the project's own word ('experimental and may change without notice'), and the parameter set is 87 alone."
@@ -9513,6 +9712,38 @@
       "version_pattern": "Node\\.js\\s+v?(\\d+\\.\\d+(?:\\.\\d+)?)",
       "releases": [
         {
+          "version": "26.15.1",
+          "date": "2026-12-17",
+          "lts": true,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://nodejs.org/dist/index.json",
+              "url": null,
+              "as_of": "2026-12-17",
+              "confidence": null,
+              "checked_on": "2026-12-20",
+              "note": "Patrol 2026-12-20 (R4). dist/index.json: v26.15.1, 2026-12-17, lts \"Lithium\", bundled openssl 3.5.10 (unchanged from 26.15.0). The Node blog post for 26.15.1 names no OpenSSL line and no security-release notice, and its changelog has no line naming ML-KEM, ML-DSA, X25519, hybrid, key share, TLS group or post-quantum (one const-qualifier change to SSL_get_ciphers). Nothing post-quantum changes."
+            }
+          ]
+        },
+        {
+          "version": "22.24.0",
+          "date": "2026-12-07",
+          "lts": true,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://nodejs.org/en/blog/release/v22.24.0",
+              "url": null,
+              "as_of": "2026-12-09",
+              "confidence": null,
+              "checked_on": "2026-12-20",
+              "note": "Patrol 2026-12-20 (R4). LTS 'Jod' security release (blog 2026-12-09; dist/index.json dates it 12-07, index date recorded as for 26.15.0). Bundled OpenSSL 3.5.10 (\"deps: update openssl to 3.5.10\"), up from 3.5.9 on the 22 line. No changelog line names ML-KEM, ML-DSA, X25519, hybrid, key share, TLS group or post-quantum; the TLS lines concern session resumption, certificate identity, CRLs and renegotiation. Nothing post-quantum changes. Recorded because the 22 line's bundled OpenSSL moves, and the x25519mlkem768 `since` names 22.20."
+            }
+          ]
+        },
+        {
           "version": "26.15.0",
           "date": "2026-12-07",
           "lts": true,
@@ -9783,7 +10014,7 @@
               "note": ""
             }
           ],
-          "note": "Inherited from the bundled OpenSSL 3.5 (v26.x 3.5.9; v24.x and v22.x 3.5.9 from 24.22.1 / 22.23.4 on 2026-10-21, 3.5.8 before): lib/tls.js DEFAULT_ECDH_CURVE = 'auto' gives OpenSSL's default list, which names hybrids only; the pure groups are selectable through ecdhCurve. Node itself documents no pure group."
+          "note": "Inherited from the bundled OpenSSL 3.5 (v26.x 3.5.9 through 26.14.0, 3.5.10 from 26.15.0 on 2026-12-07; v24.x and v22.x 3.5.9 from 24.22.1 / 22.23.4 on 2026-10-21, 3.5.10 from 24.24.0 and 22.24.0 on 2026-12-09, 3.5.8 before; checked 2026-12-20): lib/tls.js DEFAULT_ECDH_CURVE = 'auto' gives OpenSSL's default list, which names hybrids only; the pure groups are selectable through ecdhCurve. Node itself documents no pure group."
         },
         {
           "algorithm": "mlkem768",
@@ -9801,7 +10032,7 @@
               "note": ""
             }
           ],
-          "note": "Inherited from the bundled OpenSSL 3.5 (v26.x 3.5.9; v24.x and v22.x 3.5.9 from 24.22.1 / 22.23.4 on 2026-10-21, 3.5.8 before): lib/tls.js DEFAULT_ECDH_CURVE = 'auto' gives OpenSSL's default list, which names hybrids only; the pure groups are selectable through ecdhCurve. Node itself documents no pure group."
+          "note": "Inherited from the bundled OpenSSL 3.5 (v26.x 3.5.9 through 26.14.0, 3.5.10 from 26.15.0 on 2026-12-07; v24.x and v22.x 3.5.9 from 24.22.1 / 22.23.4 on 2026-10-21, 3.5.10 from 24.24.0 and 22.24.0 on 2026-12-09, 3.5.8 before; checked 2026-12-20): lib/tls.js DEFAULT_ECDH_CURVE = 'auto' gives OpenSSL's default list, which names hybrids only; the pure groups are selectable through ecdhCurve. Node itself documents no pure group."
         },
         {
           "algorithm": "mlkem1024",
@@ -9819,7 +10050,7 @@
               "note": ""
             }
           ],
-          "note": "Inherited from the bundled OpenSSL 3.5 (v26.x 3.5.9; v24.x and v22.x 3.5.9 from 24.22.1 / 22.23.4 on 2026-10-21, 3.5.8 before): lib/tls.js DEFAULT_ECDH_CURVE = 'auto' gives OpenSSL's default list, which names hybrids only; the pure groups are selectable through ecdhCurve. Node itself documents no pure group."
+          "note": "Inherited from the bundled OpenSSL 3.5 (v26.x 3.5.9 through 26.14.0, 3.5.10 from 26.15.0 on 2026-12-07; v24.x and v22.x 3.5.9 from 24.22.1 / 22.23.4 on 2026-10-21, 3.5.10 from 24.24.0 and 22.24.0 on 2026-12-09, 3.5.8 before; checked 2026-12-20): lib/tls.js DEFAULT_ECDH_CURVE = 'auto' gives OpenSSL's default list, which names hybrids only; the pure groups are selectable through ecdhCurve. Node itself documents no pure group."
         }
       ],
       "extra": [],
@@ -13091,6 +13322,38 @@
       "version_pattern": "swift-nio-ssl\\s+(\\d+\\.\\d+(?:\\.\\d+)?)",
       "releases": [
         {
+          "version": "2.39.1",
+          "date": "2026-12-16",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://github.com/apple/swift-nio-ssl/releases/tag/2.39.1",
+              "url": null,
+              "as_of": "2026-12-16",
+              "confidence": null,
+              "checked_on": "2026-12-20",
+              "note": "Patrol 2026-12-20 (R5). Stable, marked Latest (released 16 Dec, not a prerelease). Only item: avoid crashes in Swift 6.3, testable, release mode (#640). No BoringSSL, ML-KEM, NIOTLSCurve or group item on the page. Package.swift at the tag reads \"// BoringSSL Commit: f4fa657fc07c4a3741fc0bfd03905d7c84d147af\", the same pin as 2.38.1, so no re-vendor. No cell changed."
+            }
+          ]
+        },
+        {
+          "version": "2.39.0",
+          "date": "2026-12-16",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://github.com/apple/swift-nio-ssl/releases/tag/2.39.0",
+              "url": null,
+              "as_of": "2026-12-16",
+              "confidence": null,
+              "checked_on": "2026-12-20",
+              "note": "Patrol 2026-12-20 (R5). Stable (released 16 Dec 09:26). Items: TLS 1.3 pre-shared keys made public (#635), server-side PSK support (#632), NIOSSLPublicKey from SubjectPublicKeyInfo bytes (#636), private keys hashed by public key (#637), PSK test coverage (#634). No BoringSSL, ML-KEM, NIOTLSCurve or group item. No cell changed."
+            }
+          ]
+        },
+        {
           "version": "2.38.1",
           "date": "2026-12-09",
           "lts": false,
@@ -13360,7 +13623,7 @@
           "capabilities": [
             "fips"
           ],
-          "pinned": "BoringSSL commit 8eb25be6fa18d475291122887a7bccd3762ff236",
+          "pinned": "BoringSSL commit f4fa657fc07c4a3741fc0bfd03905d7c84d147af",
           "pinned_version": null,
           "reviewed": "2026-09-13",
           "why": "The package vendors BoringSSL as CNIOBoringSSL rather than linking it, and Package.swift records the exact commit. A BoringSSL release therefore does NOT reach swift-nio-ssl until the project re-vendors, which is why the pin is the load-bearing part of this record. The TLS surface is swift-nio-ssl's own and is not inherited.",
@@ -13382,6 +13645,15 @@
               "confidence": null,
               "checked_on": "2026-10-15",
               "note": "On main the line now reads // BoringSSL Commit: 8eb25be6fa18d475291122887a7bccd3762ff236 (PR 607, merged 2026-10-09). Released first in 2.37.6 (2026-11-02). Patrol 2026-11-29 (R6): `pinned` moved to 8eb25be6 because 2.37.8 (2026-11-26), the newest release, carries that pin (read at the tag); the earlier 817ab07 pin was the 2.37.5 pin."
+            },
+            {
+              "claim": null,
+              "source": "https://raw.githubusercontent.com/apple/swift-nio-ssl/2.39.1/Package.swift",
+              "url": null,
+              "as_of": null,
+              "confidence": null,
+              "checked_on": "2026-12-20",
+              "note": "Patrol 2026-12-20 (R5): the tag 2.39.1 Package.swift reads \"// BoringSSL Commit: f4fa657fc07c4a3741fc0bfd03905d7c84d147af\". `pinned` moved from 8eb25be6 to f4fa657, which is the pin 2.38.1 (2026-12-09) already shipped; the 2026-11-29 entry had not caught the later re-vendor. The mlkem1024 cell's 'open' header read at 2.38.1 was not redone; no cell moved."
             },
             {
               "claim": null,
@@ -14108,6 +14380,15 @@
               "confidence": null,
               "checked_on": "2026-09-13",
               "note": "The \"PQC algorithms supported in AD CS\" table: ML-DSA, FIPS 204, digital signatures, \"Available (Phase 1)\". The platform table gives the build: AD CS servers need Windows Server 2025 with KB5087539 or later."
+            },
+            {
+              "claim": null,
+              "source": "https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/post-quantum-cryptography-overview",
+              "url": null,
+              "as_of": "2026-12-18",
+              "confidence": null,
+              "checked_on": "2026-12-20",
+              "note": "Re-read 2026-12-20 by fetch: updated_at 2026-12-18. The table is unchanged (ML-DSA Available Phase 1; ML-KEM, Composite ML-DSA and Composite ML-KEM Planned Phase 2). Server requirement still KB5087539. The client requirement now also names Windows 11 version 26H2, alongside 24H2 and 25H2 with KB5067036 or later. The page now opens with 'AD CS currently supports ML-DSA'. No status moves."
             }
           ],
           "note": "Issuance, not validation -- a CA minting ML-DSA certificates. Available rather than default because a template has to be configured for it; nothing is issued with ML-DSA unless an administrator asks."
@@ -14162,6 +14443,15 @@
               "confidence": null,
               "checked_on": "2026-12-17",
               "note": "Planned-cell re-check, patrol 2026-11-01, two passes: the live page's updated_at is still 2026-05-20T22:35 (ms.date 2026-05-12, git_commit_id 29e46330) and the table still reads ML-DSA Available (Phase 1), ML-KEM / Composite ML-DSA / Composite ML-KEM Planned (Phase 2); server requirement still KB5087539. The public mirror's ad-cs folder has no commit after 2026-10-02 (\"New AD CS articles and TOC update (#8448)\"). Windows Server 2025's only update in the window is the out-of-band KB5134137 (2026-10-26, build 26100.33674): a refreshed trusted-root certificate payload for devices without CTL updates (with a pointer to Microsoft's response to compromised eMudhra CA keys) -- trust store, not AD CS issuance. The PQC blog's one new post (2026-10-28, larger PQC keys breaking software assumptions) says nothing about AD CS."
+            },
+            {
+              "claim": null,
+              "source": "https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/post-quantum-cryptography-overview",
+              "url": null,
+              "as_of": "2026-12-18",
+              "confidence": null,
+              "checked_on": "2026-12-20",
+              "note": "Planned-cell re-check 2026-12-20 by fetch: page updated_at 2026-12-18; ML-KEM still Planned (Phase 2). The page still says Microsoft plans to extend support to CEP, CES, NDES and OCSP, with no date. planned stands."
             }
           ],
           "note": "A KEM certificate is a real thing AD CS says it will issue, so this is the vendor's own roadmap rather than an inference. Still Phase 2 on 2026-11-01."
@@ -14340,9 +14630,9 @@
         {
           "algorithm": "ml-kem",
           "capability": "x509",
-          "why": "Second pass done and it found nothing either way, which is the answer: no Microsoft document states whether the Windows certificate functions can handle a certificate carrying an ML-KEM key. What the second pass DID establish is that the silence is not an artifact of the roadmap having stalled -- the composite half of the same promise shipped on 14 July 2026 and is now a cell above, while the ML-KEM half did not. So the two capabilities Microsoft announced together in June (\"Additional post-quantum capabilities, including ML-KEM and composite algorithm support, are planned later this year\") have diverged, and only one of them can be recorded. Not a `none` cell: nothing here ENUMERATES what the certificate layer accepts, and this register does not read a document's silence as a denial. The thing that would settle it is an ML-KEM certificate OID in the wincrypt reference or a CertEnroll page naming the key type; neither exists today. Recheck when the ML-KEM phase ships. Third pass 2026-10-15: the October cumulatives (KB5127648 Windows 11, KB5126646 Server 2025) mention certificates only for Secure Boot, the CNG algorithm identifiers page has no commit after 2026-05-29, and the AD CS table still has ML-KEM at Phase 2. Nothing either way; the gap stands. Fourth pass 2026-10-18: no Windows 11 or Server 2025 update after 2026-10-13; Release Preview KB5127936 (2026-10-16) mentions certificates only for Remote Desktop publishers and WinRE Wi-Fi; the CNG identifiers page and the AD CS page still have no commit after 2026-05-29 and 2026-05-20. The gap stands. Fifth pass 2026-10-25: still no Windows 11 or Server 2025 update after 2026-10-13 (update histories, release-health pages, message center); the Insider posts of 2026-10-16 and 2026-10-23 carry no certificate or cryptography text; the CNG identifiers page (updated_at 2026-05-30) and the AD CS page (updated_at 2026-05-20) are unchanged. The one Windows cryptography document edited in the window, Schannel's TLS Supported Groups page (2026-10-20), is about key exchange groups and says nothing about certificates. The gap stands. Sixth pass 2026-11-01: the window's Windows updates are the out-of-band KB5134133 (Windows 11 24H2/25H2/26H2, 2026-10-26) and KB5134137 (Server 2025, 2026-10-26) -- both \"an updated trusted root certificate payload\" for devices without CTL updates, linked to Microsoft's response to compromised eMudhra CA keys: trust-store content, not a new key type -- and the 2026-10-28 previews KB5127936 (25H2/26H2) and KB5127653 (26H1), whose certificate items are TPM AIK enrollment with non-Microsoft CNG providers, .rdp publisher thumbprints and RSA-3072 PIV smart cards. None names ML-KEM. The CNG identifiers page (updated_at 2026-05-30) and the AD CS page (updated_at 2026-05-20) are unchanged; the PQC blog's 2026-10-28 post gives ML-DSA-65 certificate sizes but no ML-KEM certificate. The gap stands. Seventh pass 2026-12-17, by search only (no CAPI2 reference page re-read; register/review/2026-12-17-R1.md): no Microsoft document found that says whether the certificate functions accept an ML-KEM key. The December cumulative KB5135566 (2026-12-08) carries only Secure Boot certificate changes; the AD CS overview, re-read the same day for windows-adcs, still lists ML-KEM as \"Planned (Phase 2)\". The gap stands.",
-          "passes": 7,
-          "checked": "2026-12-17",
+          "why": "Second pass done and it found nothing either way, which is the answer: no Microsoft document states whether the Windows certificate functions can handle a certificate carrying an ML-KEM key. What the second pass DID establish is that the silence is not an artifact of the roadmap having stalled -- the composite half of the same promise shipped on 14 July 2026 and is now a cell above, while the ML-KEM half did not. So the two capabilities Microsoft announced together in June (\"Additional post-quantum capabilities, including ML-KEM and composite algorithm support, are planned later this year\") have diverged, and only one of them can be recorded. Not a `none` cell: nothing here ENUMERATES what the certificate layer accepts, and this register does not read a document's silence as a denial. The thing that would settle it is an ML-KEM certificate OID in the wincrypt reference or a CertEnroll page naming the key type; neither exists today. Recheck when the ML-KEM phase ships. Third pass 2026-10-15: the October cumulatives (KB5127648 Windows 11, KB5126646 Server 2025) mention certificates only for Secure Boot, the CNG algorithm identifiers page has no commit after 2026-05-29, and the AD CS table still has ML-KEM at Phase 2. Nothing either way; the gap stands. Fourth pass 2026-10-18: no Windows 11 or Server 2025 update after 2026-10-13; Release Preview KB5127936 (2026-10-16) mentions certificates only for Remote Desktop publishers and WinRE Wi-Fi; the CNG identifiers page and the AD CS page still have no commit after 2026-05-29 and 2026-05-20. The gap stands. Fifth pass 2026-10-25: still no Windows 11 or Server 2025 update after 2026-10-13 (update histories, release-health pages, message center); the Insider posts of 2026-10-16 and 2026-10-23 carry no certificate or cryptography text; the CNG identifiers page (updated_at 2026-05-30) and the AD CS page (updated_at 2026-05-20) are unchanged. The one Windows cryptography document edited in the window, Schannel's TLS Supported Groups page (2026-10-20), is about key exchange groups and says nothing about certificates. The gap stands. Sixth pass 2026-11-01: the window's Windows updates are the out-of-band KB5134133 (Windows 11 24H2/25H2/26H2, 2026-10-26) and KB5134137 (Server 2025, 2026-10-26) -- both \"an updated trusted root certificate payload\" for devices without CTL updates, linked to Microsoft's response to compromised eMudhra CA keys: trust-store content, not a new key type -- and the 2026-10-28 previews KB5127936 (25H2/26H2) and KB5127653 (26H1), whose certificate items are TPM AIK enrollment with non-Microsoft CNG providers, .rdp publisher thumbprints and RSA-3072 PIV smart cards. None names ML-KEM. The CNG identifiers page (updated_at 2026-05-30) and the AD CS page (updated_at 2026-05-20) are unchanged; the PQC blog's 2026-10-28 post gives ML-DSA-65 certificate sizes but no ML-KEM certificate. The gap stands. Eighth pass 2026-12-20, by fetch: the Windows 11 out-of-band updates KB5143899 and KB5143901 (2026-12-11) and the Server 2025 out-of-band KB5143580 (2026-12-10) carry no crypto text, and the AD CS overview (updated_at 2026-12-18) still has ML-KEM at Planned (Phase 2). The gap stands. Seventh pass 2026-12-17, by search only (no CAPI2 reference page re-read; register/review/2026-12-17-R1.md): no Microsoft document found that says whether the certificate functions accept an ML-KEM key. The December cumulative KB5135566 (2026-12-08) carries only Secure Boot certificate changes; the AD CS overview, re-read the same day for windows-adcs, still lists ML-KEM as \"Planned (Phase 2)\". The gap stands.",
+          "passes": 8,
+          "checked": "2026-12-20",
           "sources": [
             "Microsoft PQC GA announcement, 2025-11-18",
             "KB5127648 and KB5126646 (2026-10-13)",
@@ -14575,9 +14865,9 @@
         {
           "algorithm": "ml-kem",
           "capability": "fips",
-          "why": "Second pass 2026-09-26 (patrol). The Kernel Mode Cryptographic Primitives Library submission that sat at Finalization since 2026-08-17 has left the Modules In Process list, and the vendor search for Microsoft, refreshed today, shows no certificate issued after 2026-08-31: the newest are 5410 (user-mode Cryptographic Primitives Library), 5408 (kernel-mode) and 5313 (SymCrypt), and none of their approved-algorithm tables names ML-KEM, ML-DSA, SLH-DSA, LMS, HSS or XMSS. Reading: the Finalization entry was 5408's own submission, issued 2026-08-31 with the queue lagging the certificate. CNG ships the algorithms (primitive cells) but no validated Windows module carries them. RECHECKED 2026-10-04 (patrol): the vendor search shows no certificate newer than those listed, but the queue is no longer empty of Microsoft -- \"Microsoft Corporation | SBP Cryptographic Module\" is Pending Review since 2026-10-01. Microsoft does not document an \"SBP Cryptographic Module\". The likeliest reading, NOT confirmed: SBP is the Secure Boot Processor of the Fungible DPU line Microsoft acquired (Fungible's \"Secure Boot Processor (SBP) Crypto Engine\" held FIPS 140-2 certificate 4518, issued 2023-05-10, now historical), i.e. Azure data-centre silicon rather than a Windows CNG module. The queue names no algorithms, so the entry does not change this gap either way.",
-          "passes": 2,
-          "checked": "2026-10-04",
+          "why": "Second pass 2026-09-26 (patrol). The Kernel Mode Cryptographic Primitives Library submission that sat at Finalization since 2026-08-17 has left the Modules In Process list, and the vendor search for Microsoft, refreshed today, shows no certificate issued after 2026-08-31: the newest are 5410 (user-mode Cryptographic Primitives Library), 5408 (kernel-mode) and 5313 (SymCrypt), and none of their approved-algorithm tables names ML-KEM, ML-DSA, SLH-DSA, LMS, HSS or XMSS. Reading: the Finalization entry was 5408's own submission, issued 2026-08-31 with the queue lagging the certificate. CNG ships the algorithms (primitive cells) but no validated Windows module carries them. RECHECKED 2026-10-04 (patrol): the vendor search shows no certificate newer than those listed, but the queue is no longer empty of Microsoft -- \"Microsoft Corporation | SBP Cryptographic Module\" is Pending Review since 2026-10-01, and on the Modules In Process list read 2026-12-20 it reads Comment Resolution - Lab (12/18/2026) (third pass). A second Microsoft entry, DPU FunOS Cryptolib, is also in Comment Resolution - Lab (12/18/2026). Both are still unnamed as Windows modules; the queue names no algorithms, so the gap stands. Microsoft does not document an \"SBP Cryptographic Module\". The likeliest reading, NOT confirmed: SBP is the Secure Boot Processor of the Fungible DPU line Microsoft acquired (Fungible's \"Secure Boot Processor (SBP) Crypto Engine\" held FIPS 140-2 certificate 4518, issued 2023-05-10, now historical), i.e. Azure data-centre silicon rather than a Windows CNG module. The queue names no algorithms, so the entry does not change this gap either way.",
+          "passes": 3,
+          "checked": "2026-12-20",
           "sources": [
             "CMVP validated module search, vendor Microsoft, refreshed 2026-09-26 and 2026-10-04 (certificates 5485, 5410, 5409, 5408, 5407, 5406, 5405, 5404, 5313, 4880)",
             "certificate pages 5410 and 5408 (approved-algorithm lists)",
@@ -14589,9 +14879,9 @@
         {
           "algorithm": "ml-dsa",
           "capability": "fips",
-          "why": "Second pass 2026-09-26 (patrol). The Kernel Mode Cryptographic Primitives Library submission that sat at Finalization since 2026-08-17 has left the Modules In Process list, and the vendor search for Microsoft, refreshed today, shows no certificate issued after 2026-08-31: the newest are 5410 (user-mode Cryptographic Primitives Library), 5408 (kernel-mode) and 5313 (SymCrypt), and none of their approved-algorithm tables names ML-KEM, ML-DSA, SLH-DSA, LMS, HSS or XMSS. Reading: the Finalization entry was 5408's own submission, issued 2026-08-31 with the queue lagging the certificate. CNG ships the algorithms (primitive cells) but no validated Windows module carries them. RECHECKED 2026-10-04 (patrol): the vendor search shows no certificate newer than those listed, but the queue is no longer empty of Microsoft -- \"Microsoft Corporation | SBP Cryptographic Module\" is Pending Review since 2026-10-01. Microsoft does not document an \"SBP Cryptographic Module\". The likeliest reading, NOT confirmed: SBP is the Secure Boot Processor of the Fungible DPU line Microsoft acquired (Fungible's \"Secure Boot Processor (SBP) Crypto Engine\" held FIPS 140-2 certificate 4518, issued 2023-05-10, now historical), i.e. Azure data-centre silicon rather than a Windows CNG module. The queue names no algorithms, so the entry does not change this gap either way.",
-          "passes": 2,
-          "checked": "2026-10-04",
+          "why": "Second pass 2026-09-26 (patrol). The Kernel Mode Cryptographic Primitives Library submission that sat at Finalization since 2026-08-17 has left the Modules In Process list, and the vendor search for Microsoft, refreshed today, shows no certificate issued after 2026-08-31: the newest are 5410 (user-mode Cryptographic Primitives Library), 5408 (kernel-mode) and 5313 (SymCrypt), and none of their approved-algorithm tables names ML-KEM, ML-DSA, SLH-DSA, LMS, HSS or XMSS. Reading: the Finalization entry was 5408's own submission, issued 2026-08-31 with the queue lagging the certificate. CNG ships the algorithms (primitive cells) but no validated Windows module carries them. RECHECKED 2026-10-04 (patrol): the vendor search shows no certificate newer than those listed, but the queue is no longer empty of Microsoft -- \"Microsoft Corporation | SBP Cryptographic Module\" is Pending Review since 2026-10-01, and on the Modules In Process list read 2026-12-20 it reads Comment Resolution - Lab (12/18/2026) (third pass). A second Microsoft entry, DPU FunOS Cryptolib, is also in Comment Resolution - Lab (12/18/2026). Both are still unnamed as Windows modules; the queue names no algorithms, so the gap stands. Microsoft does not document an \"SBP Cryptographic Module\". The likeliest reading, NOT confirmed: SBP is the Secure Boot Processor of the Fungible DPU line Microsoft acquired (Fungible's \"Secure Boot Processor (SBP) Crypto Engine\" held FIPS 140-2 certificate 4518, issued 2023-05-10, now historical), i.e. Azure data-centre silicon rather than a Windows CNG module. The queue names no algorithms, so the entry does not change this gap either way.",
+          "passes": 3,
+          "checked": "2026-12-20",
           "sources": [
             "CMVP validated module search, vendor Microsoft, refreshed 2026-09-26 and 2026-10-04 (certificates 5485, 5410, 5409, 5408, 5407, 5406, 5405, 5404, 5313, 4880)",
             "certificate pages 5410 and 5408 (approved-algorithm lists)",
@@ -14755,6 +15045,15 @@
               "confidence": null,
               "checked_on": "2026-12-17",
               "note": "Patrol 2026-11-01, two passes, nothing moved. The page is unchanged since 2026-10-20 (updated_at 2026-10-20T16:37:00Z, git_commit_id 1ce44cf4, ms.date 2026-05-20): enabled by default curve25519, nistP256, nistP384; not enabled by default x25519_mlkem768, secp256r1_mlkem768, secp384r1_mlkem1024, mlkem512, mlkem768, mlkem1024 (each TLS 1.3, legacy FIPS mode No) and the classical tail. The Insider note is still verbatim \"NEW post-quantum ML-KEM groups are now available in the latest Windows Insider Preview builds for Windows 11 client and Windows Server 2025\" with minimum builds 26100.8514, 28000.2173 and 29550 -- the documentation conflict with the GA KBs (ruling 21) is unchanged. Updates in the window: Windows 11 out-of-band KB5134133 (2026-10-26, 26300/26200/26100.9725) and Server 2025 out-of-band KB5134137 (2026-10-26, 26100.33674) carry a refreshed trusted-root payload only; the 2026-10-28 previews KB5127936 (26300/26200.9818) and KB5127653 (28000.3365) have no TLS, Schannel or ML-KEM item. Microsoft's PQC blog posted once (2026-10-28, \"When Bigger PQC Keys and Signatures Break Software Assumptions\"): the author enabled a hybrid group on a Server 2025 VM and says \"Schannel in Windows, which handles TLS, performed flawlessly handling the larger TLS message sizes\" -- no group, KB or default change. Patch Tuesday is 2026-11-10, outside this window."
+            },
+            {
+              "claim": null,
+              "source": "https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later",
+              "url": null,
+              "as_of": "2026-12-17",
+              "confidence": null,
+              "checked_on": "2026-12-20",
+              "note": "Re-read 2026-12-20 by fetch: updated_at 2026-12-17T23:38. The not-enabled-by-default table is unchanged (x25519_mlkem768, the two other hybrids, mlkem512, mlkem768, mlkem1024; TLS 1.3; FIPS mode legacy No). The Insider paragraph is reworded: it now says NEW post-quantum ML-KEM groups are now available in the latest Windows builds for Windows 11 24H2+ and Windows Server 2025, with the groups disabled by default, and the Insider-only wording and minimum build numbers are gone. That settles the documentation conflict noted in this cell in Microsoft's own text. No status moves: already available, opt-in."
             }
           ],
           "note": "KB5120998 (2026-08-27 optional preview, builds 26100/26200.9278): \"ML-KEM can now be used as a standalone algorithm for TLS key exchange, in addition to hybrid groups added previously.\" In the GA cumulative KB5124008 (2026-09-08), which includes KB5120998 -- but the Release Preview notes put it under \"Gradual rollout\", so not every device has it yet. Microsoft's TLS PQC FAQ (2026-09-28, Q13) names the groups: \"you use only MLKEM768 or MLKEM1024 if CNSA 2.0 compliance is in scope\". Opt-in like every Windows PQ group. SERVER 2025, found 2026-10-15: KB5126646 (2026-10-13) \"adds support for ML-KEM post-quantum key exchange in TLS 1.3\" -- the first Server 2025 KB to say ML-KEM at all (the 2026-10-04 and 10-08 checks found none). Server 2025 already had the three hybrids from KB5099536 (2026-07-14), so the new line most plausibly is the standalone groups reaching Server 2025, but the KB does not say standalone or name MLKEM768/MLKEM1024, so `since` is left at the Windows 11 KBs and the Server 2025 addition is for the user to rule on. The Windows 11 cumulative of the same day, KB5127648 (26300/26200/26100.9711), has no TLS or ML-KEM text. The Supported Groups page is still stale (ms.date 05/20/2026, last docs commit 2026-05-28; hybrids only, no pure group name on 2026-10-15); the Enable-TlsEccCurve string is undocumented; the Microsoft PQC blog has nothing after the 2026-10-05 RDP post. No FIPS-mode statement. RE-CHECKED 2026-10-18 (two passes, nothing moved): the Server 2025 and Windows 11 update histories list nothing after the 2026-10-13 KBs; KB5126646 re-read, still no group named; the Release Preview build 26200.9807/26300.9807 (KB5127936, 2026-10-16) and the 2026-10-16 Insider builds have no TLS, ML-KEM or cryptography text; the Supported Groups page is unchanged (updated_at 2026-05-29, hybrids only, its Insider note still giving Server 2025 build 29550 as the minimum for the ML-KEM groups); the PQC blog feed's newest item is still 2026-10-05. MOVED 2026-10-25: the Supported Groups page (republished 2026-10-20) now lists mlkem512, mlkem768 and mlkem1024 as Schannel groups, not enabled by default, not available in legacy FIPS mode -- so the group string is documented, the FIPS-mode question has a vendor answer (No, legacy mode), and `available` is now vendor-enumerated rather than inferred from KB text. The parameter-set-free KB5126646 wording for Server 2025 is still unresolved. Nothing else moved in the window: no Windows 11 or Server 2025 update after 2026-10-13 (update histories, release-health pages, message center), the Insider posts of 2026-10-16 and 2026-10-23 have no TLS text, the PQC blog's newest item is still 2026-10-05."
@@ -14800,6 +15099,15 @@
               "confidence": null,
               "checked_on": "2026-12-17",
               "note": "Patrol 2026-11-01: page unchanged since the 2026-10-20 republication (updated_at 2026-10-20T16:37, git_commit_id 1ce44cf4); mlkem1024 row as before. See the mlkem768 cell's evidence of the same date."
+            },
+            {
+              "claim": null,
+              "source": "https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later",
+              "url": null,
+              "as_of": "2026-12-17",
+              "confidence": null,
+              "checked_on": "2026-12-20",
+              "note": "Re-read 2026-12-20 by fetch: updated_at 2026-12-17T23:38. The not-enabled-by-default table is unchanged (x25519_mlkem768, the two other hybrids, mlkem512, mlkem768, mlkem1024; TLS 1.3; FIPS mode legacy No). The Insider paragraph is reworded: it now says NEW post-quantum ML-KEM groups are now available in the latest Windows builds for Windows 11 24H2+ and Windows Server 2025, with the groups disabled by default, and the Insider-only wording and minimum build numbers are gone. That settles the documentation conflict noted in this cell in Microsoft's own text. No status moves: already available, opt-in."
             }
           ],
           "note": "KB5120998 (2026-08-27 optional preview, builds 26100/26200.9278): \"ML-KEM can now be used as a standalone algorithm for TLS key exchange, in addition to hybrid groups added previously.\" In the GA cumulative KB5124008 (2026-09-08), which includes KB5120998 -- but the Release Preview notes put it under \"Gradual rollout\", so not every device has it yet. Microsoft's TLS PQC FAQ (2026-09-28, Q13) names the groups: \"you use only MLKEM768 or MLKEM1024 if CNSA 2.0 compliance is in scope\". Opt-in like every Windows PQ group. SERVER 2025, found 2026-10-15: KB5126646 (2026-10-13) \"adds support for ML-KEM post-quantum key exchange in TLS 1.3\" -- the first Server 2025 KB to say ML-KEM at all (the 2026-10-04 and 10-08 checks found none). Server 2025 already had the three hybrids from KB5099536 (2026-07-14), so the new line most plausibly is the standalone groups reaching Server 2025, but the KB does not say standalone or name MLKEM768/MLKEM1024, so `since` is left at the Windows 11 KBs and the Server 2025 addition is for the user to rule on. The Windows 11 cumulative of the same day, KB5127648 (26300/26200/26100.9711), has no TLS or ML-KEM text. The Supported Groups page is still stale (ms.date 05/20/2026, last docs commit 2026-05-28; hybrids only, no pure group name on 2026-10-15); the Enable-TlsEccCurve string is undocumented; the Microsoft PQC blog has nothing after the 2026-10-05 RDP post. No FIPS-mode statement. RE-CHECKED 2026-10-18 (two passes, nothing moved): the Server 2025 and Windows 11 update histories list nothing after the 2026-10-13 KBs; KB5126646 re-read, still no group named; the Release Preview build 26200.9807/26300.9807 (KB5127936, 2026-10-16) and the 2026-10-16 Insider builds have no TLS, ML-KEM or cryptography text; the Supported Groups page is unchanged (updated_at 2026-05-29, hybrids only, its Insider note still giving Server 2025 build 29550 as the minimum for the ML-KEM groups); the PQC blog feed's newest item is still 2026-10-05. MOVED 2026-10-25: the Supported Groups page (republished 2026-10-20) now lists mlkem1024 (with mlkem512 and mlkem768) as a Schannel group, not enabled by default, not available in legacy FIPS mode -- the group string is documented and the legacy-FIPS-mode answer is No. Nothing else moved in the window (see the mlkem768 cell)."
@@ -14810,9 +15118,9 @@
         {
           "algorithm": "mlkem512",
           "capability": "tls",
-          "why": "Microsoft names MLKEM768 and MLKEM1024 only (FAQ Q13); neither the KB nor the Supported Groups page mentions MLKEM512. Open, not `none`: the group list is undocumented. Re-checked 2026-10-15: the October cumulatives (KB5127648 for Windows 11, KB5126646 for Server 2025) name no parameter set, the Supported Groups page is unchanged since 2026-05-28, and the PQC blog has no post after 2026-10-05. Fourth pass 2026-10-18: no KB after 2026-10-13, Release Preview KB5127936 (2026-10-16) has no TLS text, the Supported Groups page and the PQC blog are unchanged. MLKEM512 still named nowhere. FIFTH PASS 2026-10-25 FOUND IT: the Supported Groups page, republished 2026-10-20 (updated_at 2026-10-20T16:37; the public mirror at the 2026-05-28 commit still lacks it), now lists mlkem512 as a TLS 1.3 group \"supported by the Microsoft Schannel Provider, but ... not enabled by default\", with \"Available in FIPS mode (legacy)\" No -- in the same rows as mlkem768 and mlkem1024. That is a vendor enumeration naming the group, which is what this gap was waiting for. The register does not let a forward lookup add a cell on its own, so the gap is left standing with the answer in it: the proposed close is a mlkem512/tls cell at `available`, since \"Supported Groups page, 2026-10-20\" (the shipping KB is presumably KB5120998 / KB5124008, which say \"ML-KEM\" without a parameter set; Microsoft's FAQ Q13 still recommends only MLKEM768 or MLKEM1024). For the user. Sixth pass 2026-11-01: the page is unchanged since 2026-10-20 (updated_at 2026-10-20T16:37, commit 1ce44cf4) and still lists mlkem512 beside mlkem768 and mlkem1024; no KB in the window (out-of-band KB5134133 / KB5134137 of 2026-10-26, previews KB5127936 / KB5127653 of 2026-10-28) mentions TLS or a parameter set. The proposed close stands, still for the user.",
-          "passes": 6,
-          "checked": "2026-11-01",
+          "why": "Microsoft names MLKEM768 and MLKEM1024 only (FAQ Q13); neither the KB nor the Supported Groups page mentions MLKEM512. Open, not `none`: the group list is undocumented. Re-checked 2026-10-15: the October cumulatives (KB5127648 for Windows 11, KB5126646 for Server 2025) name no parameter set, the Supported Groups page is unchanged since 2026-05-28, and the PQC blog has no post after 2026-10-05. Fourth pass 2026-10-18: no KB after 2026-10-13, Release Preview KB5127936 (2026-10-16) has no TLS text, the Supported Groups page and the PQC blog are unchanged. MLKEM512 still named nowhere. FIFTH PASS 2026-10-25 FOUND IT: the Supported Groups page, republished 2026-10-20 (updated_at 2026-10-20T16:37; the public mirror at the 2026-05-28 commit still lacks it), now lists mlkem512 as a TLS 1.3 group \"supported by the Microsoft Schannel Provider, but ... not enabled by default\", with \"Available in FIPS mode (legacy)\" No -- in the same rows as mlkem768 and mlkem1024. That is a vendor enumeration naming the group, which is what this gap was waiting for. The register does not let a forward lookup add a cell on its own, so the gap is left standing with the answer in it: the proposed close is a mlkem512/tls cell at `available`, since \"Supported Groups page, 2026-10-20\" (the shipping KB is presumably KB5120998 / KB5124008, which say \"ML-KEM\" without a parameter set; Microsoft's FAQ Q13 still recommends only MLKEM768 or MLKEM1024). For the user. Sixth pass 2026-11-01: the page is unchanged since 2026-10-20 (updated_at 2026-10-20T16:37, commit 1ce44cf4) and still lists mlkem512 beside mlkem768 and mlkem1024; no KB in the window (out-of-band KB5134133 / KB5134137 of 2026-10-26, previews KB5127936 / KB5127653 of 2026-10-28) mentions TLS or a parameter set. Seventh pass 2026-12-20 (fetch): the Supported Groups page, updated 2026-12-17, still lists mlkem512 in the not-enabled-by-default table. The proposed close stands, still for the user.",
+          "passes": 7,
+          "checked": "2026-12-20",
           "sources": [
             "KB5120998",
             "KB5126646 (Windows Server 2025, 2026-10-13) and KB5127648 (Windows 11, 2026-10-13)",
@@ -14900,6 +15208,22 @@
       ],
       "version_pattern": "wolfSSL\\s+(\\d+\\.\\d+(?:\\.\\d+)?)",
       "releases": [
+        {
+          "version": "5.9.6",
+          "date": "2026-12-18",
+          "lts": false,
+          "evidence": [
+            {
+              "claim": null,
+              "source": "https://github.com/wolfSSL/wolfssl/releases/tag/v5.9.6-stable",
+              "url": null,
+              "as_of": "2026-12-18",
+              "confidence": null,
+              "checked_on": "2026-12-20",
+              "note": "New release found by the 2026-12-20 pass. ChangeLog.md section 'wolfSSL Release 5.9.6 (December 18, 2026)' read 2026-12-20; the GitHub release page carries a 20 December timestamp (published 2026-12-20T04:53:59Z), so the date here is the vendor's changelog date. No 5.9.5 section exists. PQC items: MLKEM1024X448 hybrid TLS key-exchange group added (PR 12420); non-blocking ML-DSA and ML-KEM operations (PR 12052); SLH-DSA PKCS#7/CMS SignedData for all twelve parameter sets (PR 11720, 12408); ML-KEM ASN.1 key encoding and X.509 support (PR 11352); PKCS#11 LMS/HSS stateful keys; CB_ONLY offload modes for ML-KEM, ML-DSA, LMS and XMSS. Behaviour change: FIPS v7 builds LMS and XMSS as verify-only (PR 11748). Security: CVE-2026-122046, ML-KEM assembly on Cortex-M3 not side-channel resistant (the other CVEs in the release are not post-quantum). No cell status moves: the x25519mlkem768 default, the ML-KEM, ML-DSA, SLH-DSA, LMS and XMSS primitive cells and the planned fips cells all stand. The v7 module is still in preparation: the Modules In Process list read 2026-12-20 still shows the wolfCrypt entry at Pending Resubmission (since 2026-04-16)."
+            }
+          ]
+        },
         {
           "version": "5.9.4",
           "date": "2026-09-25",
