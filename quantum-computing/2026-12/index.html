@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quantum Computing · December 2026 · Can the computer keep up with itself? | Spaced Research Ledger</title>
+  <meta name="description" content="What does a computer lose while it waits for an answer, or when it has to start over? Two experiments put numbers on the cost of errors. Coverage through 2026-12-20.">
+  <link rel="stylesheet" href="../../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/console.css">
+  <script>(function(){var t="blue";try{var s=localStorage.getItem("srl-theme");if(s==="blue"||s==="classic")t=s}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
+  <script src="../../assets/menu.js" defer></script>
+  <script src="../../assets/rail.js" defer></script>
+<link rel="canonical" href="https://ridleydisiena.github.io/spaced-research-ledger/quantum-computing/2026-12/index.html">
+</head>
+<body>
+<div class="shell">
+<nav class="rail" id="rail" aria-label="Site menu"><a href="../../index.html">SRL Home</a></nav>
+<div class="pane">
+<header class="masthead">
+  <div class="bar" aria-hidden="true"><i class="elbow"></i><i class="seg b"></i><i class="seg"></i></div>
+  <span class="thm" id="theme" role="group" aria-label="Theme"><button type="button" data-t="blue" aria-pressed="true" title="Console blue (default)">Blue</button><button type="button" data-t="classic" aria-pressed="false" title="Classic console colours">Classic</button></span>
+</header>
+
+<main>
+<style>
+.qc-player{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,26px);margin:24px 0}
+.qc-player audio{display:block;width:100%;margin:0 0 1rem}
+.qc-links{display:flex;flex-wrap:wrap;gap:7px 20px;font-size:.95rem;margin:.8rem 0}
+.qc-player button{display:grid;grid-template-columns:4.2em 1fr;width:100%;align-items:baseline;border:0;border-top:1px solid var(--line);padding:12px 0;background:none;font:inherit;line-height:1.35;color:inherit;text-align:left;cursor:pointer}
+.qc-player button:hover,.qc-player button[aria-current]{color:var(--head-2)}
+.qc-player time{font: .89em var(--f-mono);color:var(--link)}
+.qc-notes h2{margin:1.5em 0 .35em;font-size:1.55em}
+.qc-notes p{line-height:1.65;margin-top:0}
+.qc-notes sup{font: .72em var(--f-mono);vertical-align:super}
+.qc-refs li{padding:.4rem .25rem;overflow-wrap:anywhere}
+.qc-refs li:target{background:var(--panel-2);outline:1px solid var(--link)}
+.qc-refs small{display:block;color:var(--ink-3);font-size:.85em}
+</style>
+<div class="titleblock">
+  <p class="kicker">Quantum Computing &nbsp; / &nbsp; December 2026 &nbsp; / &nbsp; 16:50</p>
+  <h1>Can the computer keep up with itself?</h1>
+  <p class="standfirst">What does a computer lose while it waits for an answer, or when it has to start over? Two experiments put numbers on the cost of errors.</p>
+  <p class="updated">Reporting through 2026-12-20 · Narrated with synthetic voices</p>
+</div>
+<section class="qc-player" aria-label="Episode player">
+  <audio controls preload="metadata" src="https://research.perikron.com/quantum/podcast/2026-12/episode.mp3">Listen to the <a href="https://research.perikron.com/quantum/podcast/2026-12/episode.mp3">MP3</a>.</audio>
+  <div class="qc-links"><a href="https://research.perikron.com/quantum/podcast/2026-12/episode.mp3">Download MP3</a><a href="#highlights">Highlights</a><a href="#sources">Sources</a></div>
+  <h2 class="group-heading">Chapters</h2>
+  <button data-start="0"><time>0:00</time>How quickly could a conventional computer work out what went wrong inside a quantum computer?</button>
+<button data-start="83"><time>1:23</time>What happened during those milliseconds?</button>
+<button data-start="299"><time>4:59</time>If you can spot a mistake, why not throw that run away and try again?</button>
+<button data-start="388"><time>6:28</time>Which approach would you follow most closely?</button>
+<button data-start="612"><time>10:12</time>What if a conventional computer catches up?</button>
+<button data-start="774"><time>12:54</time>What else changed this month?</button>
+<button data-start="955"><time>15:55</time>What would change the picture next month?</button>
+</section>
+<div class="qc-links"><a href="https://podcasts.apple.com/podcast/id6809122100">Apple Podcasts</a><a href="https://open.spotify.com/show/6a11V387TOHMV24xxl3p8v">Spotify</a><a href="https://music.amazon.com/podcasts/d85e7079-bd78-4e57-a12c-af19fcf97252/srlpod-post-quantum">Amazon Music</a><a href="https://research.perikron.com/pqc/podcast/feed.xml">RSS feed</a></div>
+<h2 id="highlights" class="group-heading">State of affairs</h2>
+<div class="qc-notes"><h2>The slowest decisions matter</h2>
+<p>A conventional processor helped Quantinuum’s Helios decide what to do next during a protected calculation. Across four experiments, half of the decoder calls finished within 1.17 milliseconds. The slowest took 34.17 milliseconds. Those are times for individual decisions. We still need to know how often a longer job would have to stop and wait. <sup><a href="#s1">[1]</a></sup> <sup><a href="#s2">[2]</a></sup></p>
+<h2>Counting the discarded runs</h2>
+<p>On Infleqtion’s neutral-atom processor, researchers filtered out runs with detected errors. Among the samples they kept, the fraction that fell within the set of possible ideal outcomes rose 2,262-fold. The team reports a comparable increase in the attempts required. I’d like to know how many usable samples they could collect in an hour. <sup><a href="#s14">[14]</a></sup></p>
+<h2>A cheaper way to predict the result</h2>
+<p>An IBM Heron experiment measured a model magnet on up to 74 qubits. A second team reports that a single graphics processor reproduced selected measurements to within about 3–4% in under an hour. That narrows the case for a computational advantage. Whether the shortcut can resolve the finer oscillations is a separate question. Both papers are preprints. <sup><a href="#s3">[3]</a></sup> <sup><a href="#s4">[4]</a></sup></p>
+<h2>Where the money went</h2>
+<p>Quantinuum invested $40 million in Monarch Quantum, which makes optical equipment for controlling trapped ions. The extra $20 million is an option. I’ll be watching whether the partnership makes it easier to build and align the next set of machines. <sup><a href="#s10">[10]</a></sup></p>
+<h2>What to watch</h2>
+<p>IBM is targeting 100 million operations on 200 qubits in 2029. QuEra is aiming for roughly a million reliable operations in 2028. Before comparing those targets, ask both teams to run the same job and report elapsed time, retries and the fraction of correct answers. <sup><a href="#s5">[5]</a></sup> <sup><a href="#s6">[6]</a></sup></p></div>
+<h2 id="sources" class="group-heading">Episode sources</h2>
+<ol class="qc-refs"><li id="s1"><a href="https://arxiv.org/html/2612.02257v1">Helios and real-time decoding</a><small>preprint · 2026-12-01</small></li>
+<li id="s2"><a href="https://www.quantinuum.com/blog/quantinuum-demonstrates-real-time-decoding-with-universal-logic">Quantinuum on why the next step can depend on a measurement</a><small>vendor report · 2026-12-02</small></li>
+<li id="s3"><a href="https://arxiv.org/abs/2607.24937v3">Measuring a periodically driven magnet on IBM Heron</a><small>preprint revision · 2026-12-17</small></li>
+<li id="s4"><a href="https://arxiv.org/abs/2612.04039">A classical calculation of the measured quantities</a><small>preprint · 2026-12-02</small></li>
+<li id="s5"><a href="https://research.ibm.com/blog/path-to-starling">IBM’s measured Loon performance and Starling goals</a><small>Background · roadmap · 2026-11-11</small></li>
+<li id="s6"><a href="https://www.quera.com/blog-posts/why-fault-tolerant-quantum-computers-need-a-new-approach-to-software">QuEra’s Libra roadmap</a><small>Background · roadmap · 2026-08-19</small></li>
+<li id="s7"><a href="https://xanadu.ai/press/xanadu-and-hyperlight-achieve-breakthrough-reduction-in-optical-switch-loss">Xanadu and HyperLight report lower loss in an optical switch</a><small>Background · vendor report · 2026-11-10</small></li>
+<li id="s8"><a href="https://www.diraq.com/newsdesk/diraq-demonstrates-scaled-silicon-based-qubit-array-produced-with-industry-standard-manufacturing-techniquesnbsp">Imec and Diraq’s foundry-made silicon array</a><small>Background · vendor report · 2026-07-13</small></li>
+<li id="s9"><a href="https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/">Google and MIT plan an on-campus system</a><small>announcement · 2026-12-09</small></li>
+<li id="s10"><a href="https://www.quantinuum.com/press-releases/quantinuum-announces-strategic-investment-in-monarch-quantum-to-strengthen-u-s-supply-chain-for-utility-scale-quantum-computing">Quantinuum’s investment in Monarch Quantum</a><small>announcement · 2026-12-15</small></li>
+<li id="s11"><a href="https://pennylane.ai/blog/2026/12/pennylane2-release-2.0.0b1/">PennyLane 2.0 open beta</a><small>release · 2026-12-16</small></li>
+<li id="s12"><a href="https://investors.xanadu.ai/node/7791/pdf">Xanadu’s compilation comparison</a><small>vendor report · 2026-12-16</small></li>
+<li id="s13"><a href="https://www.pasqal.com/newsroom/pasqal-and-humain-announce-mou-to-enable-quantum-computing-integration-into-humain-cloud/">Pasqal and HUMAIN cloud agreement</a><small>announcement · 2026-12-17</small></li>
+<li id="s14"><a href="https://arxiv.org/abs/2612.14493">Logical IQP circuits with in-place entangling gates on a neutral atom quantum processor</a><small>preprint · 2026-12-09</small></li>
+<li id="s15"><a href="https://atom-computing.com/atom-computing-expands-international-presence-with-toronto-office-to-develop-key-quantum-technologies/">Atom Computing announces Toronto optics and photonics office</a><small>company announcement · 2026-12-15</small></li>
+<li id="s16"><a href="https://www.quera.com/press-releases/quera-computing-joins-wellcome-leaps-40-million-quantum-for-bio-2-0-program-to-help-predict-how-the-body-metabolizes-drugs">QuEra joins Wellcome Leap’s Quantum for Bio 2.0 program</a><small>company announcement · 2026-12-08</small></li>
+<li id="s17"><a href="https://www.ibm.com/quantum/blog/q4bio-2-0">IBM’s role in Wellcome Leap’s drug metabolism program</a><small>company announcement · 2026-12-09</small></li></ol>
+<nav class="qc-links" aria-label="More from the Ledger"><a href="../../podcast/index.html">All episodes</a><a href="../archive/index.html">QC archive</a><a href="https://ridleydisiena.github.io/spaced-research-ledger/quantum-computing/2026-12/index.html">Episode permalink</a></nav>
+<script>
+const audio = document.querySelector(".qc-player audio");
+const chapters = [...document.querySelectorAll(".qc-player button")];
+chapters.forEach(button => button.addEventListener("click", () => {
+  audio.currentTime = Number(button.dataset.start);
+  audio.play().catch(() => audio.focus());
+}));
+audio.addEventListener("timeupdate", () => {
+  const current = chapters.filter(b => Number(b.dataset.start) <= audio.currentTime).pop();
+  chapters.forEach(b => b === current ? b.setAttribute("aria-current","true") : b.removeAttribute("aria-current"));
+});
+</script>
+</main></div></div></body></html>

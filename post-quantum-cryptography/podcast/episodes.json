@@ -642,5 +642,19 @@
     "kind": "diff",
     "date": "2026-12-05",
     "transcript": "https://research.perikron.com/pqc/podcast/diff-2026-12-05/post-quantum-cryptography-state-2026-12-05.vtt"
+  },
+  {
+    "guid": "https://research.perikron.com/quantum/podcast/2026-12/episode.mp3",
+    "tag": "podcast-quantum-computing-2026-12-20-v1",
+    "file": "episode.mp3",
+    "title": "Quantum Computing \u00b7 December 2026 \u00b7 Can the computer keep up with itself?",
+    "description": "What does a computer lose while it waits for an answer, or when it has to start over? Two experiments put numbers on the cost of errors. Coverage through 2026-12-20.",
+    "url": "https://research.perikron.com/quantum/podcast/2026-12/episode.mp3",
+    "size": 14136446,
+    "duration_s": 1010,
+    "pub_date": "2026-12-20T15:08:13+00:00",
+    "kind": "monthly",
+    "date": "2026-12-20",
+    "transcript": null
   }
 ]

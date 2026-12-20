@@ -17,6 +17,15 @@
     <itunes:category text="Science">
       <itunes:category text="Mathematics" />
     </itunes:category>
+    <item xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+      <title>Quantum Computing · December 2026 · Can the computer keep up with itself?</title>
+      <description>What does a computer lose while it waits for an answer, or when it has to start over? Two experiments put numbers on the cost of errors. Coverage through 2026-12-20.</description>
+      <link>https://ridleydisiena.github.io/spaced-research-ledger/quantum-computing/2026-12/index.html</link>
+      <guid isPermaLink="false">https://research.perikron.com/quantum/podcast/2026-12/episode.mp3</guid>
+      <pubDate>Sun, 20 Dec 2026 15:08:13 +0000</pubDate>
+      <enclosure url="https://research.perikron.com/quantum/podcast/2026-12/episode.mp3" type="audio/mpeg" length="14136446" />
+      <itunes:duration>1010</itunes:duration>
+    </item>
     <item>
       <title>PQC Migration: State of Affairs Since the October Update</title>
       <description>## About This Report</description>
