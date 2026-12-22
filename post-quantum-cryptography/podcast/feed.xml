@@ -18,15 +18,6 @@
       <itunes:category text="Mathematics" />
     </itunes:category>
     <item xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
-      <title>Post-Quantum Mathematics · December 2026 · Two paths for signatures in TLS</title>
-      <description>The Internet Architecture Board upheld the consensus process for ML-DSA in TLS. A separate draft pairs it with a conventional signature. The December standards update also covers group messaging, routing and NIST’s next review. Coverage through 2026-12-21.</description>
-      <link>https://ridleydisiena.github.io/spaced-research-ledger/post-quantum-mathematics/2026-12/index.html</link>
-      <guid isPermaLink="false">https://research.perikron.com/pqm/podcast/2026-12/episode.mp3</guid>
-      <pubDate>Tue, 22 Dec 2026 06:54:15 +0000</pubDate>
-      <enclosure url="https://research.perikron.com/pqm/podcast/2026-12/episode.mp3" type="audio/mpeg" length="11806109" />
-      <itunes:duration>843</itunes:duration>
-    </item>
-    <item xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
       <title>PQC Migration · December 2026 · Microsoft moves its PQC target forward by two years</title>
       <description>Microsoft targets hybrid protection for critical products and services by the end of 2027. Let’s Encrypt puts account signatures into production, and Dell shows why identical firmware can leave servers with different protection. Coverage through 2026-12-20.</description>
       <link>https://ridleydisiena.github.io/spaced-research-ledger/post-quantum-cryptography/2026-12/index.html</link>

@@ -3,15 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Post-Quantum Mathematics · December 2026 · Two paths for signatures in TLS | Spaced Research Ledger</title>
-  <meta name="description" content="The Internet Architecture Board upheld the consensus process for ML-DSA in TLS. A separate draft pairs it with a conventional signature. The December standards update also covers group messaging, routing and NIST’s next review. Coverage through 2026-12-21.">
+  <title>Post-Quantum Mathematics | Spaced Research Ledger</title>
+  <meta name="description" content="A five-part survey of the layer underneath the migration: who is standardizing which algorithms, the national tracks that diverge from NIST, the alternatives held in reserve, and what is being broken.">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="stylesheet" href="../assets/console.css">
   <script>(function(){var t="blue";try{var s=localStorage.getItem("srl-theme");if(s==="blue"||s==="classic")t=s}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
   <script src="../assets/menu.js" defer></script>
   <script src="../assets/rail.js" defer></script>
-<link rel="canonical" href="https://ridleydisiena.github.io/spaced-research-ledger/post-quantum-mathematics/2026-12/index.html">
 </head>
 <body>
 <div class="shell">
@@ -23,89 +22,147 @@
 </header>
 
 <main>
-<style>
-.qc-player{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,26px);margin:24px 0}
-.qc-player audio{display:block;width:100%;margin:0 0 1rem}
-.qc-links{display:flex;flex-wrap:wrap;gap:7px 20px;font-size:.95rem;margin:.8rem 0}
-.qc-player button{display:grid;grid-template-columns:4.2em 1fr;width:100%;align-items:baseline;border:0;border-top:1px solid var(--line);padding:12px 0;background:none;font:inherit;line-height:1.35;color:inherit;text-align:left;cursor:pointer}
-.qc-player button:hover,.qc-player button[aria-current]{color:var(--head-2)}
-.qc-player time{font: .89em var(--f-mono);color:var(--link)}
-.qc-notes h2{margin:1.5em 0 .35em;font-size:1.55em}
-.qc-notes p{line-height:1.65;margin-top:0}
-.qc-notes sup{font: .72em var(--f-mono);vertical-align:super}
-.qc-refs li{padding:.4rem .25rem;overflow-wrap:anywhere}
-.qc-refs li:target{background:var(--panel-2);outline:1px solid var(--link)}
-.qc-refs small{display:block;color:var(--ink-3);font-size:.85em}
-</style>
-<div class="titleblock">
-  <p class="kicker">Post-Quantum Mathematics &nbsp; / &nbsp; December 2026 &nbsp; / &nbsp; 14:03</p>
-  <h1>Two paths for signatures in TLS</h1>
-  <p class="standfirst">The Internet Architecture Board upheld the consensus process for ML-DSA in TLS. A separate draft pairs it with a conventional signature. The December standards update also covers group messaging, routing and NIST’s next review.</p>
-  <p class="updated">Reporting through 2026-12-21 · Narrated with synthetic voices</p>
+  <div class="titleblock">
+    <h1>Post-Quantum Mathematics</h1>
+    <p class="standfirst">A five-part survey of the layer underneath the migration: who is standardizing which algorithms, the national tracks that diverge from NIST, the alternatives held in reserve, and what is being broken.</p>
+    <p class="updated">Last updated: 2026-12-05</p>
+  </div>
+
+<h2 class="group-heading">Updates</h2>
+<ul class="cards">
+  <li class="card">
+    <p class="card-title"><a href="diffs/post-quantum-mathematics-diff-2026-12-05.pdf">What changed, 2026-12-05</a></p>
+    <p class="card-meta"><a href="diffs/post-quantum-mathematics-diff-2026-12-05.pdf">PDF</a> <span>Last updated: 2026-12-05</span></p>
+  </li>
+  <li class="card">
+    <p class="card-title"><a href="diffs/post-quantum-mathematics-diff-2026-10-04.pdf">What changed, 2026-10-04</a></p>
+    <p class="card-meta"><a href="diffs/post-quantum-mathematics-diff-2026-10-04.pdf">PDF</a> <span>Last updated: 2026-10-04</span></p>
+  </li>
+</ul>
+<h2 class="group-heading">Full Edition</h2>
+<ul class="cards">
+  <li class="card">
+    <p class="card-title"><a href="01-nist-standards-track.html">Part 1 &mdash; NIST Standards Track</a></p>
+    <p class="card-meta"><a href="latest/01-nist-standards-track.pdf">PDF</a> <span>Last updated: 2026-08-31</span></p>
+  </li>
+  <li class="card">
+    <p class="card-title"><a href="02-non-nist-national-regional-standards-tracks.html">Part 2 &mdash; Non-NIST National &amp; Regional Standards Tracks</a></p>
+    <p class="card-meta"><a href="latest/02-non-nist-national-regional-standards-tracks.pdf">PDF</a> <span>Last updated: 2026-08-31</span></p>
+  </li>
+  <li class="card">
+    <p class="card-title"><a href="03-candidate-asymmetric-algorithms.html">Part 3 &mdash; Candidate Asymmetric Algorithms</a></p>
+    <p class="card-meta"><a href="latest/03-candidate-asymmetric-algorithms.pdf">PDF</a> <span>Last updated: 2026-08-31</span></p>
+  </li>
+  <li class="card">
+    <p class="card-title"><a href="04-symmetric-hash-based-research.html">Part 4 &mdash; Symmetric &amp; Hash-Based Research</a></p>
+    <p class="card-meta"><a href="latest/04-symmetric-hash-based-research.pdf">PDF</a> <span>Last updated: 2026-08-31</span></p>
+  </li>
+  <li class="card">
+    <p class="card-title"><a href="05-cryptanalysis-of-candidate-non-ratified-schemes.html">Part 5 &mdash; Cryptanalysis of Candidate &amp; Non-Ratified Schemes</a></p>
+    <p class="card-meta"><a href="latest/05-cryptanalysis-of-candidate-non-ratified-schemes.pdf">PDF</a> <span>Last updated: 2026-08-31</span></p>
+  </li>
+</ul>
+
+  <article class="prose">
+<p>Post-Quantum Mathematics covers the layer underneath the migration. A
+companion collection, Post-Quantum Cryptography Migration, covers the
+deployment of the new algorithms across real systems. This one covers
+where those algorithms come from, who is choosing them, what the
+alternatives are, and what is being broken.</p>
+<p>The distinction is practical rather than academic. Anyone deploying
+the new cryptography needs to know that ML-KEM is the standard.</p>
+<p>Anyone deciding what to deploy for the next twenty years needs more.
+Two European governments recommend an algorithm NIST rejected. A fifth
+NIST algorithm was selected but never written up. One candidate
+signature scheme was withdrawn in July 2026, after an AI-assisted attack
+halved its security margin.</p>
+<p>Three things run through the whole collection.</p>
+<p>The first is concentration risk. The two algorithms the world is
+deploying both rest on the difficulty of problems over structured
+lattices. Every alternative in Part 3, and much of the policy in Part 2,
+exists because that is a single point of failure.</p>
+<p>The second is that standardization is plural. NIST is the most
+visible body, not the only one. South Korea picked its own winners.
+China is running its own process, with a stated intent to shape norms
+rather than follow them. ISO has standardized two schemes NIST
+declined.</p>
+<p>The third is that breaking things is the process working. Part 5
+reads like a list of failures. It is a list of candidates being tested
+before anyone depends on them, which is exactly what a standardization
+process is for.</p>
+<p>Every statement in every part carries a numbered citation to a public
+source, listed at the end of that part. When sources disagree, the
+disagreement is reported under its own heading rather than resolved by
+guesswork. Each part states when it was last updated.</p>
+<h2 id="how-to-read-this-collection">How to Read This Collection</h2>
+<p>Each part opens with a summary written for someone who reads nothing
+else. Numbered sections follow, and each begins with a short italic
+paragraph explaining in plain language what the thing is and why it
+matters. Inside each section, Recent Developments covers what changed
+lately and Current State covers what is durably true. Unresolved
+Conflicts, where present, records disagreements between sources with a
+note on what would settle each one.</p>
+<p>Technical terms are explained once, on first appearance, and then
+used normally. Security levels and attack costs are given in the
+notation the sources used, because in cryptography the exponent is the
+finding.</p>
+<p>Start with Part 1 if you want to know what is settled. Start with
+Part 5 if you want to know what is not.</p>
+<h2 id="the-parts">The Parts</h2>
+<h3 id="standards-tracks-and-candidates">Standards Tracks and
+Candidates</h3>
+<p><strong>Part 1 - NIST Standards Track.</strong> The three ratified
+standards and the errata now being applied to two of them. Also the
+signature standard still in review, the fifth algorithm selected but
+unpublished, and the nine candidates still competing. Also the IETF work
+that turns an algorithm into something a protocol can call.</p>
+<p><strong>Part 2 - Non-NIST National &amp; Regional Standards
+Tracks.</strong> South Korea’s own competition and its move into
+silicon, and China’s second process. Also Germany’s harder deadlines,
+France’s decision to tie product certification to quantum resistance,
+and Japan’s dual track. The algorithms are converging. The requirements
+around them are not.</p>
+<p><strong>Part 3 - Candidate Asymmetric Algorithms.</strong> The
+schemes NIST did not choose, two of which ISO standardized anyway.
+Covers the code-based family, with its 45-year unbroken record and its
+newly narrowed margin. Also the isogeny family that survived its own
+most famous break, and the conservative lattice alternatives two
+European governments prefer.</p>
+<h3 id="primitives-and-cryptanalysis">Primitives and Cryptanalysis</h3>
+<p><strong>Part 4 - Symmetric &amp; Hash-Based Research.</strong> Why
+the reassuring summary about symmetric cryptography is right about AES
+and wrong about many of the modes built on it. Covers Grover’s quadratic
+speedup and the exponential speedups that apply to specific
+constructions under a strong attacker model. Also which constructions
+now carry quantum-era security proofs, and the hash functions the
+ratified standards use internally.</p>
+<p><strong>Part 5 - Cryptanalysis of Candidate &amp; Non-Ratified
+Schemes.</strong> What is being attacked and how far the attacks have
+got. Includes the one withdrawal in this period, and the sustained
+pressure on the multivariate family that makes up four of the nine
+remaining candidates. Also two August 2026 results narrowing the margin
+on the oldest scheme here.</p>
+<h2 id="about-this-report">About This Report</h2>
+<p>The Spaced Research Ledger is an automated system that gathers claims
+from live public sources, checks each one against its origin, and
+records every disagreement instead of merging it. Every stage runs on a
+different AI model, drawn from three to seven systems across competing
+labs, so no single model both finds a claim and judges it. The Spaced
+Research Ledger is designed and maintained by Ridley DiSiena.</p>
+  </article>
+
+  <p class="actions actions-end"><a class="pdf" href="latest/00-reading-guide.pdf">Download the Reading Guide (PDF)</a></p>
+
+  <nav class="pager" aria-label="Parts">
+    <a class="pager-up" href="../index.html"><span>Up</span>All research topics</a>
+  </nav>
+</main>
+
+<footer class="colophon">
+  <p>Every statement is cited to a public source.
+     The ledger takes no editorial position and endorses no product.</p>
+</footer>
 </div>
-<section class="qc-player" aria-label="Episode player">
-  <audio controls preload="metadata" src="https://research.perikron.com/pqm/podcast/2026-12/episode.mp3">Listen to the <a href="https://research.perikron.com/pqm/podcast/2026-12/episode.mp3">MP3</a>.</audio>
-  <div class="qc-links"><a href="https://research.perikron.com/pqm/podcast/2026-12/episode.mp3">Download MP3</a><a href="#highlights">Highlights</a><a href="#sources">Sources</a></div>
-  <h2 class="group-heading">Chapters</h2>
-  <button data-start="0"><time>0:00</time>What did the Internet Architecture Board decide about post-quantum signatures?</button>
-<button data-start="70"><time>1:10</time>Where would the new signature appear in a browser connection?</button>
-<button data-start="177"><time>2:57</time>Why was there an appeal?</button>
-<button data-start="305"><time>5:05</time>How much space does one signature take?</button>
-<button data-start="376"><time>6:16</time>What changed for group messaging?</button>
-<button data-start="497"><time>8:17</time>Why do Internet routing records need a separate standard?</button>
-<button data-start="588"><time>9:48</time>Where do the American standards and the next candidates stand?</button>
-<button data-start="691"><time>11:31</time>What has changed outside the United States?</button>
-<button data-start="771"><time>12:51</time>Which dates could change the picture next?</button>
-</section>
-<div class="qc-links"><a href="https://podcasts.apple.com/podcast/id6809122100">Apple Podcasts</a><a href="https://open.spotify.com/show/6a11V387TOHMV24xxl3p8v">Spotify</a><a href="https://music.amazon.com/podcasts/d85e7079-bd78-4e57-a12c-af19fcf97252/srlpod-post-quantum">Amazon Music</a><a href="https://research.perikron.com/pqc/podcast/feed.xml">RSS feed</a></div>
-<h2 id="highlights" class="group-heading">State of affairs</h2>
-<div class="qc-notes"><h2>A decision on consensus, two ways to sign</h2>
-<p>On December 21 the Internet Architecture Board denied an appeal over the process used to advance ML-DSA for TLS 1.3. The board found that the working group had considered objections. It declined to rely on a vote count. The standalone specification reached formatting that day. <sup><a href="#s2">[2]</a></sup> <sup><a href="#s1">[1]</a></sup> <sup><a href="#s4">[4]</a></sup></p>
-<p>A separate December 21 draft describes how a browser and server could negotiate a composite signature combining ML-DSA with a conventional algorithm. November’s RFC 10073 covered certificate infrastructure. A server also signs a fresh record of its handshake with the browser. Support for one signature does not establish support for the other. <sup><a href="#s6">[6]</a></sup> <sup><a href="#s8">[8]</a></sup> <sup><a href="#s7">[7]</a></sup></p>
-<h2>The cost of a signature</h2>
-<p>ML-DSA-44 targets NIST category 2 and produces a 2,420-byte signature. ML-DSA-65 targets category 3 and produces a 3,309-byte signature. The 889-byte difference applies to each signature of that type. A full connection also carries keys, certificates and protocol messages. <sup><a href="#s9">[9]</a></sup> <sup><a href="#s7">[7]</a></sup></p>
-<h2>Two open questions for Internet protocols</h2>
-<p>Review of the group messaging proposal moved to January 7. Reviewers asked how older clients would participate and how existing groups would change algorithms. A December 16 routing draft documented experiments with signed records and the cost of distributing them in parallel. It authorized no production change. <sup><a href="#s10">[10]</a></sup> <sup><a href="#s11">[11]</a></sup> <sup><a href="#s14">[14]</a></sup></p>
-<h2>What NIST has scheduled</h2>
-<p>NIST lists Falcon and HQC as work in progress. Its seventh standardization conference takes place June 9–11, 2027, in Gaithersburg, Maryland. Submissions close March 1. The June meeting brings candidates and published standards into the same discussion, with no selection deadline announced. <sup><a href="#s16">[16]</a></sup> <sup><a href="#s26">[26]</a></sup></p></div>
-<h2 id="sources" class="group-heading">Episode sources</h2>
-<ol class="qc-refs"><li id="s1"><a href="https://datatracker.ietf.org/group/iab/appeals/artifact/356">Internet Architecture Board decision on ML-DSA in TLS</a><small>Appeal decision · 2026-12-21</small></li>
-<li id="s2"><a href="https://datatracker.ietf.org/group/iab/appeals/">Internet Architecture Board appeals register</a><small>Docket · 2026-12-21</small></li>
-<li id="s3"><a href="https://datatracker.ietf.org/group/iab/appeals/artifact/322">Daniel J. Bernstein’s appeal concerning the TLS consensus call</a><small>Background · Appeal · 2026-11-11</small></li>
-<li id="s4"><a href="https://datatracker.ietf.org/doc/draft-ietf-tls-mldsa/history/">ML-DSA in TLS 1.3 moves into formatting</a><small>Publication history · 2026-12-21</small></li>
-<li id="s5"><a href="https://datatracker.ietf.org/doc/draft-ietf-tls-mldsa/06/">Standalone ML-DSA authentication for TLS 1.3, revision 06</a><small>Background · Specification draft · 2026-09-11</small></li>
-<li id="s6"><a href="https://datatracker.ietf.org/doc/draft-ietf-tls-composite-mldsa/01/">Composite ML-DSA authentication for TLS 1.3, revision 01</a><small>Working group draft · 2026-12-21</small></li>
-<li id="s7"><a href="https://www.rfc-editor.org/rfc/rfc8446.html">RFC 8446 · TLS 1.3</a><small>Background · Protocol standard · 2018-08-10</small></li>
-<li id="s8"><a href="https://www.rfc-editor.org/rfc/rfc10073.html">RFC 10073 · Composite ML-DSA for X.509</a><small>Background · Standards Track RFC · 2026-11-06</small></li>
-<li id="s9"><a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf">FIPS 204 · ML-DSA parameter sets and signature sizes</a><small>Background · Federal standard · 2024-08-13</small></li>
-<li id="s10"><a href="https://datatracker.ietf.org/doc/draft-ietf-mls-pq-ciphersuites/history/">Messaging Layer Security · December ballot history</a><small>Standards review · 2026-12-20</small></li>
-<li id="s11"><a href="https://datatracker.ietf.org/doc/draft-ietf-mls-pq-ciphersuites/ballot/">Messaging Layer Security · operational questions</a><small>Review comment · 2026-12-14</small></li>
-<li id="s12"><a href="https://datatracker.ietf.org/doc/html/draft-ietf-mls-pq-ciphersuites-08">ML-KEM and hybrid cipher suites for group messaging, revision 08</a><small>Background · Working group draft · 2026-11-18</small></li>
-<li id="s13"><a href="https://www.rfc-editor.org/rfc/rfc9420.html">RFC 9420 · Messaging Layer Security</a><small>Background · Protocol standard · 2023-07-18</small></li>
-<li id="s14"><a href="https://datatracker.ietf.org/doc/draft-ietf-sidrops-pqc-rpki/00/">Internet routing · post-quantum signature experiments, revision 00</a><small>Experimental report in draft · 2026-12-16</small></li>
-<li id="s15"><a href="https://www.rfc-editor.org/info/rfc9582/">RFC 9582 · Route Origin Authorizations</a><small>Background · Protocol standard · 2024-05-23</small></li>
-<li id="s16"><a href="https://csrc.nist.gov/projects/post-quantum-cryptography">NIST · published standards and ongoing work</a><small>Project status · 2026-12-14</small></li>
-<li id="s17"><a href="https://csrc.nist.gov/pubs/fips/203/final">FIPS 203 · ML-KEM</a><small>Background · Federal standard · 2024-08-13</small></li>
-<li id="s18"><a href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205 · SLH-DSA</a><small>Background · Federal standard · 2024-08-13</small></li>
-<li id="s19"><a href="https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption">NIST selects HQC as a backup for key establishment</a><small>Background · Selection announcement · 2025-03-11</small></li>
-<li id="s20"><a href="https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/7z-y5qp-W2Y/m/hzMIayRCBQAJ">Ray Perlner · plan for FN-DSA in draft FIPS 206</a><small>Background · Standards planning · 2026-09-28</small></li>
-<li id="s21"><a href="https://csrc.nist.gov/news/2026/nist-advances-9-candidates-to-the-3rd-round-of-pqc">NIST advances nine additional signature candidates</a><small>Background · Selection announcement · 2026-05-14</small></li>
-<li id="s22"><a href="https://csrc.nist.gov/projects/pqc-dig-sig/round-3-additional-signatures">NIST · third-round signature roster and HAWK withdrawal</a><small>Background · Candidate roster · 2026-10-13</small></li>
-<li id="s23"><a href="https://portal.etsi.org/webapp/WorkProgram/Report_WorkItem.asp?WKI_ID=74323">ETSI TR 104 239-4 · SLH-DSA implementation guidance</a><small>Draft registration · 2026-12-07</small></li>
-<li id="s24"><a href="https://portal.etsi.org/webapp/WorkProgram/Report_WorkItem.asp?WKI_ID=79411">ETSI TR 104 239-2 · ML-KEM implementation guidance</a><small>Draft registration · 2026-12-07</small></li>
-<li id="s25"><a href="https://www.cryptrec.go.jp/topics/cryptrec_202610_listpc.html">Japan · CRYPTREC procurement list consultation</a><small>Background · Public consultation · 2026-10-27</small></li>
-<li id="s26"><a href="https://csrc.nist.gov/events/2027/7th-pqc-standardization-conference">NIST · seventh PQC standardization conference</a><small>Conference announcement · 2026-12-08</small></li></ol>
-<nav class="qc-links" aria-label="More from the Ledger"><a href="../podcast/index.html">All episodes</a><a href="archive/index.html">PQM archive</a><a href="https://ridleydisiena.github.io/spaced-research-ledger/post-quantum-mathematics/2026-12/index.html">Episode permalink</a></nav>
-<script>
-const audio = document.querySelector(".qc-player audio");
-const chapters = [...document.querySelectorAll(".qc-player button")];
-chapters.forEach(button => button.addEventListener("click", () => {
-  audio.currentTime = Number(button.dataset.start);
-  audio.play().catch(() => audio.focus());
-}));
-audio.addEventListener("timeupdate", () => {
-  const current = chapters.filter(b => Number(b.dataset.start) <= audio.currentTime).pop();
-  chapters.forEach(b => b === current ? b.setAttribute("aria-current","true") : b.removeAttribute("aria-current"));
-});
-</script>
-</main></div></div></body></html>
+</div>
+</body>
+</html>
