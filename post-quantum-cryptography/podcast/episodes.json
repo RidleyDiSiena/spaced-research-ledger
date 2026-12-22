@@ -656,5 +656,20 @@
     "kind": "monthly",
     "date": "2026-12-20",
     "transcript": null
+  },
+  {
+    "guid": "https://research.perikron.com/pqc/podcast/2026-12/episode.mp3",
+    "tag": "podcast-post-quantum-cryptography-2026-12-20-v1",
+    "file": "episode.mp3",
+    "title": "PQC Migration \u00b7 December 2026 \u00b7 Microsoft moves its PQC target forward by two years",
+    "description": "Microsoft targets hybrid protection for critical products and services by the end of 2027. Let\u2019s Encrypt puts account signatures into production, and Dell shows why identical firmware can leave servers with different protection. Coverage through 2026-12-20.",
+    "url": "https://research.perikron.com/pqc/podcast/2026-12/episode.mp3",
+    "size": 19073603,
+    "duration_s": 1362,
+    "pub_date": "2026-12-22T06:29:29+00:00",
+    "kind": "monthly",
+    "date": "2026-12-20",
+    "transcript": null,
+    "notes": "https://ridleydisiena.github.io/spaced-research-ledger/post-quantum-cryptography/2026-12/index.html"
   }
 ]

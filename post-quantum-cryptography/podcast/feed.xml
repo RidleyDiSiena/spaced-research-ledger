@@ -18,6 +18,15 @@
       <itunes:category text="Mathematics" />
     </itunes:category>
     <item xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+      <title>PQC Migration · December 2026 · Microsoft moves its PQC target forward by two years</title>
+      <description>Microsoft targets hybrid protection for critical products and services by the end of 2027. Let’s Encrypt puts account signatures into production, and Dell shows why identical firmware can leave servers with different protection. Coverage through 2026-12-20.</description>
+      <link>https://ridleydisiena.github.io/spaced-research-ledger/post-quantum-cryptography/2026-12/index.html</link>
+      <guid isPermaLink="false">https://research.perikron.com/pqc/podcast/2026-12/episode.mp3</guid>
+      <pubDate>Tue, 22 Dec 2026 06:29:29 +0000</pubDate>
+      <enclosure url="https://research.perikron.com/pqc/podcast/2026-12/episode.mp3" type="audio/mpeg" length="19073603" />
+      <itunes:duration>1362</itunes:duration>
+    </item>
+    <item xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
       <title>Quantum Computing · December 2026 · Can the computer keep up with itself?</title>
       <description>What does a computer lose while it waits for an answer, or when it has to start over? Two experiments put numbers on the cost of errors. Coverage through 2026-12-20.</description>
       <link>https://ridleydisiena.github.io/spaced-research-ledger/quantum-computing/2026-12/index.html</link>

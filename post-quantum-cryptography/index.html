@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Post-Quantum Cryptography Migration | Spaced Research Ledger</title>
-  <meta name="description" content="A nineteen-part survey of the replacement of the public-key cryptography that secures nearly all digital communication, from silicon to government policy.">
+  <title>PQC Migration · December 2026 · Microsoft moves its PQC target forward by two years | Spaced Research Ledger</title>
+  <meta name="description" content="Microsoft targets hybrid protection for critical products and services by the end of 2027. Let’s Encrypt puts account signatures into production, and Dell shows why identical firmware can leave servers with different protection. Coverage through 2026-12-20.">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="stylesheet" href="../assets/console.css">
   <script>(function(){var t="blue";try{var s=localStorage.getItem("srl-theme");if(s==="blue"||s==="classic")t=s}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
   <script src="../assets/menu.js" defer></script>
   <script src="../assets/rail.js" defer></script>
+<link rel="canonical" href="https://ridleydisiena.github.io/spaced-research-ledger/post-quantum-cryptography/2026-12/index.html">
 </head>
 <body>
 <div class="shell">
@@ -22,246 +23,120 @@
 </header>
 
 <main>
-  <div class="titleblock">
-    <h1>Post-Quantum Cryptography Migration</h1>
-    <p class="standfirst">A nineteen-part survey of the replacement of the public-key cryptography that secures nearly all digital communication, from silicon to government policy.</p>
-    <p class="updated">Last updated: 2026-12-05</p>
-  </div>
-
-<h2 class="group-heading">Updates</h2>
-<ul class="cards">
-  <li class="card">
-    <p class="card-title"><a href="diffs/post-quantum-cryptography-diff-2026-12-05.pdf">What changed, 2026-12-05</a></p>
-    <p class="card-meta"><a href="diffs/post-quantum-cryptography-diff-2026-12-05.pdf">PDF</a> <span>Last updated: 2026-12-05</span></p>
-  </li>
-  <li class="card">
-    <p class="card-title"><a href="diffs/post-quantum-cryptography-diff-2026-10-04.pdf">What changed, 2026-10-04</a></p>
-    <p class="card-meta"><a href="diffs/post-quantum-cryptography-diff-2026-10-04.pdf">PDF</a> <span>Last updated: 2026-10-04</span></p>
-  </li>
-  <li class="card">
-    <p class="card-title"><a href="diffs/post-quantum-cryptography-diff-2026-09-03.pdf">What changed, 2026-09-03</a></p>
-    <p class="card-meta"><a href="diffs/post-quantum-cryptography-diff-2026-09-03.pdf">PDF</a> <span>Last updated: 2026-09-03</span></p>
-  </li>
-</ul>
-<h2 class="group-heading">Full Edition</h2>
-<ul class="cards">
-  <li class="card">
-    <p class="card-title"><a href="01-hardware-acceleration.html">Part 1 &mdash; Hardware Acceleration &amp; Silicon</a></p>
-    <p class="card-meta"><a href="latest/01-hardware-acceleration.pdf">PDF</a> <span>Last updated: 2026-08-29</span></p>
-  </li>
-  <li class="card">
-    <p class="card-title"><a href="02-firmware-root-of-trust.html">Part 2 &mdash; Firmware &amp; Root of Trust</a></p>
-    <p class="card-meta"><a href="latest/02-firmware-root-of-trust.pdf">PDF</a> <span>Last updated: 2026-08-31</span></p>
-  </li>
-  <li class="card">
-    <p class="card-title"><a href="03-operating-systems.html">Part 3 &mdash; Operating Systems &amp; Endpoints</a></p>
-    <p class="card-meta"><a href="latest/03-operating-systems.pdf">PDF</a> <span>Last updated: 2026-08-29</span></p>
-  </li>
-  <li class="card">
-    <p class="card-title"><a href="04-crypto-libraries.html">Part 4 &mdash; Crypto Libraries &amp; Providers</a></p>
-    <p class="card-meta"><a href="latest/04-crypto-libraries.pdf">PDF</a> <span>Last updated: 2026-08-31</span></p>
-  </li>
-  <li class="card">
-    <p class="card-title"><a href="05-hsm-kms.html">Part 5 &mdash; HSMs, KMS &amp; Key Management</a></p>
-    <p class="card-meta"><a href="latest/05-hsm-kms.pdf">PDF</a> <span>Last updated: 2026-08-29</span></p>
-  </li>
-  <li class="card">
-    <p class="card-title"><a href="06-network-transport.html">Part 6 &mdash; Network &amp; Transport Protocols</a></p>
-    <p class="card-meta"><a href="latest/06-network-transport.pdf">PDF</a> <span>Last updated: 2026-08-29</span></p>
-  </li>
-  <li class="card">
-    <p class="card-title"><a href="07-pki-identity.html">Part 7 &mdash; PKI, Certificates, Identity &amp; Authentication</a></p>
-    <p class="card-meta"><a href="latest/07-pki-identity.pdf">PDF</a> <span>Last updated: 2026-08-29</span></p>
-  </li>
-  <li class="card">
-    <p class="card-title"><a href="08-app-dev-stacks.html">Part 8 &mdash; Application Dev Stacks &amp; Languages</a></p>
-    <p class="card-meta"><a href="latest/08-app-dev-stacks.pdf">PDF</a> <span>Last updated: 2026-08-29</span></p>
-  </li>
-  <li class="card">
-    <p class="card-title"><a href="09-software-supply-chain.html">Part 9 &mdash; Software Supply Chain</a></p>
-    <p class="card-meta"><a href="latest/09-software-supply-chain.pdf">PDF</a> <span>Last updated: 2026-08-31</span></p>
-  </li>
-  <li class="card">
-    <p class="card-title"><a href="10-containers-orchestration.html">Part 10 &mdash; Containers, Orchestration, Service Mesh</a></p>
-    <p class="card-meta"><a href="latest/10-containers-orchestration.pdf">PDF</a> <span>Last updated: 2026-08-29</span></p>
-  </li>
-  <li class="card">
-    <p class="card-title"><a href="11-cloud-infrastructure.html">Part 11 &mdash; Cloud Infrastructure</a></p>
-    <p class="card-meta"><a href="latest/11-cloud-infrastructure.pdf">PDF</a> <span>Last updated: 2026-08-31</span></p>
-  </li>
-  <li class="card">
-    <p class="card-title"><a href="12-security-appliances.html">Part 12 &mdash; Security &amp; Network Appliances</a></p>
-    <p class="card-meta"><a href="latest/12-security-appliances.pdf">PDF</a> <span>Last updated: 2026-08-29</span></p>
-  </li>
-  <li class="card">
-    <p class="card-title"><a href="13-enterprise-infra-storage.html">Part 13 &mdash; Enterprise Infrastructure &amp; Storage</a></p>
-    <p class="card-meta"><a href="latest/13-enterprise-infra-storage.pdf">PDF</a> <span>Last updated: 2026-08-29</span></p>
-  </li>
-  <li class="card">
-    <p class="card-title"><a href="14-enterprise-applications.html">Part 14 &mdash; Enterprise Applications &amp; Delivery</a></p>
-    <p class="card-meta"><a href="latest/14-enterprise-applications.pdf">PDF</a> <span>Last updated: 2026-08-29</span></p>
-  </li>
-  <li class="card">
-    <p class="card-title"><a href="15-email-messaging.html">Part 15 &mdash; Email &amp; Messaging</a></p>
-    <p class="card-meta"><a href="latest/15-email-messaging.pdf">PDF</a> <span>Last updated: 2026-08-31</span></p>
-  </li>
-  <li class="card">
-    <p class="card-title"><a href="16-iot-ot.html">Part 16 &mdash; Enterprise IoT &amp; OT</a></p>
-    <p class="card-meta"><a href="latest/16-iot-ot.pdf">PDF</a> <span>Last updated: 2026-08-31</span></p>
-  </li>
-  <li class="card">
-    <p class="card-title"><a href="17-financial-sector-rails.html">Part 17 &mdash; Financial Messaging &amp; Sector Rails</a></p>
-    <p class="card-meta"><a href="latest/17-financial-sector-rails.pdf">PDF</a> <span>Last updated: 2026-08-29</span></p>
-  </li>
-  <li class="card">
-    <p class="card-title"><a href="18-migration-tooling.html">Part 18 &mdash; Developer &amp; Migration Tooling</a></p>
-    <p class="card-meta"><a href="latest/18-migration-tooling.pdf">PDF</a> <span>Last updated: 2026-08-29</span></p>
-  </li>
-  <li class="card">
-    <p class="card-title"><a href="19-governance-mandates.html">Part 19 &mdash; Governance, Mandates &amp; Timelines</a></p>
-    <p class="card-meta"><a href="latest/19-governance-mandates.pdf">PDF</a> <span>Last updated: 2026-08-29</span></p>
-  </li>
-</ul>
-
-  <article class="prose">
-<p>Post-Quantum Cryptography Migration is a survey of one large,
-slow-moving event: the replacement of the public-key cryptography that
-secures nearly all digital communication. Quantum computers, once large
-enough, will break the algorithms in use today. Standards bodies have
-chosen replacements, and deploying them now touches every layer of
-computing, from silicon to government policy.</p>
-<p>This collection covers that work in nineteen parts. The parts are
-ordered by dependency: hardware before the software built on it,
-software before the systems deployed on it, deployments before the rules
-that govern them. Read front to back, each part builds on the ones
-before. Read alone, every part stands on its own.</p>
-<p>The threat driving all of it has a name: harvest now, decrypt later.
-Encrypted traffic recorded today can be decrypted once a capable quantum
-computer exists, so anything meant to stay secret for years is already
-at risk. That is why key exchange has migrated fast across browsers,
-clouds, and messengers, while signatures, which only matter once such a
-computer is live, move on a slower clock.</p>
-<p>Every statement in every part carries a numbered citation to a public
-source, listed at the end of that part. When sources disagree, the
-disagreement is reported under its own heading rather than resolved by
-guesswork. Each part states when it was last updated.</p>
-<h2 id="how-to-read-this-collection">How to Read This Collection</h2>
-<p>Each part opens with a summary written for someone who reads nothing
-else. Numbered sections follow, one per subtopic, and each section
-starts with a short italic paragraph explaining in plain language what
-the thing is and why it matters. Inside each section, Recent
-Developments covers what changed lately and Current State covers what is
-durably true. Unresolved Conflicts, where present, records disagreements
-between sources with a note on what would settle each one.</p>
-<p>Start with the summary of any part that touches your work. The intro
-of each part names its sections by number, so you can jump straight to
-the subtopic you need. The parts most readers want first are Part 6 for
-the web’s protocols, Part 7 for certificates and identity, and Part 19
-for the deadlines.</p>
-<h2 id="the-parts">The Parts</h2>
-<h3 id="silicon-firmware">Silicon &amp; Firmware</h3>
-<p><strong>Part 1 - Hardware Acceleration &amp; Silicon.</strong> How
-fast the new algorithms run on real processors, the accelerator cards
-built for heavy loads, and the licensable chip designs putting the
-algorithms into future silicon.</p>
-<p><strong>Part 2 - Firmware &amp; Root of Trust.</strong> The boot
-chains, TPM chips, and firmware-update signing that decide what a
-computer trusts before it even starts, carrying the earliest deadlines
-in the whole migration.</p>
-<h3 id="operating-systems">Operating Systems</h3>
-<p><strong>Part 3 - Operating Systems &amp; Endpoints.</strong> Windows,
-Apple, Linux, Android, mainframes, and embedded systems: who ships the
-algorithms, whose defaults are on, and where the gaps sit.</p>
-<h3 id="cryptographic-foundations">Cryptographic Foundations</h3>
-<p><strong>Part 4 - Crypto Libraries &amp; Providers.</strong> OpenSSL
-and its forks, the language runtimes, the reference implementations, and
-the first real attacks on post-quantum code.</p>
-<p><strong>Part 5 - HSMs, KMS &amp; Key Management.</strong> The
-hardware modules and key managers that guard an organization’s most
-sensitive keys, the validation pipeline that gates their purchase, and
-the archives exposed to decades of decryption risk.</p>
-<h3 id="protocols-trust">Protocols &amp; Trust</h3>
-<p><strong>Part 6 - Network &amp; Transport Protocols.</strong> TLS,
-QUIC, VPNs, SSH, Wi-Fi’s cousins on the wire, DNS, and routing: where
-hybrid key exchange crossed from experiment to majority.</p>
-<p><strong>Part 7 - PKI, Certificates, Identity &amp;
-Authentication.</strong> The certificate authorities, enrollment
-protocols, identity providers, and passkeys, where zero post-quantum
-roots exist in any browser trust store and Merkle Tree Certificates are
-the chosen way out.</p>
-<h3 id="building-shipping-software">Building &amp; Shipping
-Software</h3>
-<p><strong>Part 8 - Application Dev Stacks &amp; Languages.</strong> Web
-servers, language runtimes, database drivers, and browsers, the layer
-that inherits its cryptography from below and passes it to everything
-above.</p>
-<p><strong>Part 9 - Software Supply Chain.</strong> Package signing,
-code signing, and build provenance: the first hybrid-signed Linux
-packages and Android’s hybrid app signatures.</p>
-<p><strong>Part 10 - Containers, Orchestration, Service Mesh.</strong>
-Kubernetes and its neighbors, quantum-safe on the wire by inheritance
-and classical in every certificate they issue.</p>
-<h3 id="where-it-runs">Where It Runs</h3>
-<p><strong>Part 11 - Cloud Infrastructure.</strong> AWS, Azure, Google
-Cloud, the other providers, the CDNs that finished first, and the
-attestation chains that have not started.</p>
-<p><strong>Part 12 - Security &amp; Network Appliances.</strong>
-Firewalls, load balancers, routers, and encryptors, plus the middleboxes
-that silently drop the bigger handshakes.</p>
-<p><strong>Part 13 - Enterprise Infrastructure &amp; Storage.</strong>
-Hypervisors, server management chips, backup systems, and the tape drive
-that beat everyone to post-quantum readiness.</p>
-<p><strong>Part 14 - Enterprise Applications &amp; Delivery.</strong>
-ERP platforms, video conferencing, and remote desktops: the last stop of
-the migration, with published vendor clocks.</p>
-<p><strong>Part 15 - Email &amp; Messaging.</strong> OpenPGP’s new
-standard, S/MIME’s machinery, and the secure messengers where
-post-quantum protection is furthest along anywhere.</p>
-<h3 id="edges-sectors">Edges &amp; Sectors</h3>
-<p><strong>Part 16 - Enterprise IoT &amp; OT.</strong> The grid,
-factories, cars, medical devices, payment terminals, satellites, and the
-small radios where post-quantum keys barely fit.</p>
-<p><strong>Part 17 - Financial Messaging &amp; Sector Rails.</strong>
-SWIFT, settlement systems, and card networks, including the first live
-post-quantum tests inside a central-bank payment platform.</p>
-<h3 id="finding-governing-it">Finding &amp; Governing It</h3>
-<p><strong>Part 18 - Developer &amp; Migration Tooling.</strong> The
-inventories, scanners, validators, and side-channel research that make
-migration manageable, led by the cryptographic bill of materials.</p>
-<p><strong>Part 19 - Governance, Mandates &amp; Timelines.</strong> The
-deadlines: executive orders, European roadmaps, certification cutoffs,
-and the procurement language reaching into contracts.</p>
-<h2 id="about-the-project">About the Project</h2>
-<p>The Spaced Research Ledger is an independent, not-for-profit research
-project designed and maintained by Ridley DiSiena. It is a
-subject-neutral method. The automated pipeline can be pointed at any
-narrow field, gather what public sources currently say about it, and
-keep that picture current as the field moves. This collection is that
-method applied to the migration to post-quantum cryptography.</p>
-<p>The Ledger works the same way on every subject. It gathers claims
-from live public sources, checks each one against its origin, and
-records every disagreement instead of merging it. Every stage runs on a
-different AI model, drawn from four to seven systems across competing
-labs, so no single model both finds a claim and judges it.</p>
-<p>These reports state what their sources say, with every statement
-cited. They take no editorial position, represent no government,
-company, or other organization, and endorse no product. The project has
-no sponsor and no commercial interest in anything it covers. It is
-published for anyone who finds it useful.</p>
-  </article>
-
-  <p class="actions actions-end"><a class="pdf" href="latest/00-reading-guide.pdf">Download the Reading Guide (PDF)</a></p>
-
-  <nav class="pager" aria-label="Parts">
-    <a class="pager-up" href="../index.html"><span>Up</span>All research topics</a>
-  </nav>
-</main>
-
-<footer class="colophon">
-  <p>Every statement is cited to a public source.
-     The ledger takes no editorial position and endorses no product.</p>
-</footer>
+<style>
+.qc-player{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,26px);margin:24px 0}
+.qc-player audio{display:block;width:100%;margin:0 0 1rem}
+.qc-links{display:flex;flex-wrap:wrap;gap:7px 20px;font-size:.95rem;margin:.8rem 0}
+.qc-player button{display:grid;grid-template-columns:4.2em 1fr;width:100%;align-items:baseline;border:0;border-top:1px solid var(--line);padding:12px 0;background:none;font:inherit;line-height:1.35;color:inherit;text-align:left;cursor:pointer}
+.qc-player button:hover,.qc-player button[aria-current]{color:var(--head-2)}
+.qc-player time{font: .89em var(--f-mono);color:var(--link)}
+.qc-notes h2{margin:1.5em 0 .35em;font-size:1.55em}
+.qc-notes p{line-height:1.65;margin-top:0}
+.qc-notes sup{font: .72em var(--f-mono);vertical-align:super}
+.qc-refs li{padding:.4rem .25rem;overflow-wrap:anywhere}
+.qc-refs li:target{background:var(--panel-2);outline:1px solid var(--link)}
+.qc-refs small{display:block;color:var(--ink-3);font-size:.85em}
+</style>
+<div class="titleblock">
+  <p class="kicker">Post-Quantum Cryptography Migration &nbsp; / &nbsp; December 2026 &nbsp; / &nbsp; 22:42</p>
+  <h1>Microsoft moves its PQC target forward by two years</h1>
+  <p class="standfirst">Microsoft targets hybrid protection for critical products and services by the end of 2027. Let’s Encrypt puts account signatures into production, and Dell shows why identical firmware can leave servers with different protection.</p>
+  <p class="updated">Reporting through 2026-12-20 · Narrated with synthetic voices</p>
 </div>
-</div>
-</body>
-</html>
+<section class="qc-player" aria-label="Episode player">
+  <audio controls preload="metadata" src="https://research.perikron.com/pqc/podcast/2026-12/episode.mp3">Listen to the <a href="https://research.perikron.com/pqc/podcast/2026-12/episode.mp3">MP3</a>.</audio>
+  <div class="qc-links"><a href="https://research.perikron.com/pqc/podcast/2026-12/episode.mp3">Download MP3</a><a href="#highlights">Highlights</a><a href="#sources">Sources</a></div>
+  <h2 class="group-heading">Chapters</h2>
+  <button data-start="0"><time>0:00</time>What changed in December for post-quantum cryptography?</button>
+<button data-start="77"><time>1:17</time>Did the United States change its federal deadlines?</button>
+<button data-start="161"><time>2:41</time>Which federal milestones still matter for procurement?</button>
+<button data-start="330"><time>5:30</time>How far do the state requirements extend?</button>
+<button data-start="413"><time>6:53</time>What are the priorities in Britain, the European Union and Canada?</button>
+<button data-start="531"><time>8:51</time>How much cloud traffic already has post-quantum protection?</button>
+<button data-start="648"><time>10:48</time>What changed at Let&#x27;s Encrypt?</button>
+<button data-start="715"><time>11:55</time>Could an ordinary browser already trust the new certificates?</button>
+<button data-start="889"><time>14:49</time>What can an enterprise establish from a software inventory?</button>
+<button data-start="1020"><time>17:00</time>Where can a software upgrade fall short on a connected device?</button>
+<button data-start="1148"><time>19:08</time>How can two servers install the same update and get different protection?</button>
+<button data-start="1229"><time>20:29</time>What determines the cost of upgrading storage?</button>
+</section>
+<div class="qc-links"><a href="https://podcasts.apple.com/podcast/id6809122100">Apple Podcasts</a><a href="https://open.spotify.com/show/6a11V387TOHMV24xxl3p8v">Spotify</a><a href="https://music.amazon.com/podcasts/d85e7079-bd78-4e57-a12c-af19fcf97252/srlpod-post-quantum">Amazon Music</a><a href="https://research.perikron.com/pqc/podcast/feed.xml">RSS feed</a></div>
+<h2 id="highlights" class="group-heading">State of affairs</h2>
+<div class="qc-notes"><h2>Microsoft moves its target from 2029 to 2027</h2>
+<p>Microsoft now aims to combine conventional and post-quantum cryptography in critical products and services by the end of 2027. The December 18 announcement leaves individual rollout dates open. The roadmap update expected in late January could clarify which installed versions will gain protection by default. <sup><a href="#s15">[15]</a></sup> <sup><a href="#s16">[16]</a></sup></p>
+<h2>Let’s Encrypt brings one part of ACME into production</h2>
+<p>Account signatures. On December 11, Let’s Encrypt invited developers to test ML-DSA-44 account keys. Its December 14 follow-up confirmed production support. This parameter set targets NIST security category 2. The ACME client uses the account key to sign requests to the issuer. The website’s certificate carries a separate signature. <sup><a href="#s41">[41]</a></sup> <sup><a href="#s42">[42]</a></sup> <sup><a href="#s40">[40]</a></sup></p>
+<p>The connection to the issuer. On December 14, Let’s Encrypt announced hybrid key exchange on its staging service. Early January was the production target. An outbound proxy can change which key exchange a renewal client actually uses. <sup><a href="#s43">[43]</a></sup></p>
+<p>Merkle tree certificates. Test issuance opened December 16. By December 18 a specially configured Chrome Canary browser could trust the test issuers. The browser checks a short proof linking a certificate to a signed log. General browser trust remains an open question. <sup><a href="#s22">[22]</a></sup> <sup><a href="#s20">[20]</a></sup></p>
+<p>The initial staging service lacked revocation and ACME Renewal Information. An NGINX maintainer reported progress loading a standalone certificate. Unattended renewal, deployment and recovery are separate tests. Let’s Encrypt’s early February target depends on further work. <sup><a href="#s22">[22]</a></sup> <sup><a href="#s23">[23]</a></sup> <sup><a href="#s21">[21]</a></sup></p>
+<h2>Different authorities, different obligations</h2>
+<p>NIST announced plans to accelerate its transition without giving replacement dates. The December 16 House letter urged faster federal action and set no new deadline. <sup><a href="#s8">[8]</a></sup> <sup><a href="#s1">[1]</a></sup></p>
+<p>New York’s March 15, 2027 target covers critical systems at 11 named utilities, with compensating measures where adoption is impracticable. California’s directive covers state entities and sets different milestones for inventory and network protection. <sup><a href="#s2">[2]</a></sup> <sup><a href="#s51">[51]</a></sup></p>
+<h2>Why identical patches can leave different protection</h2>
+<p>Dell says a suitably equipped PowerEdge verifies both signatures on a firmware update. Another server can accept the same image after checking only the conventional signature. Eligible 17th-generation machines have a hardware upgrade path. Whether a service kit costs less than replacement depends partly on travel and downtime. <sup><a href="#s44">[44]</a></sup></p></div>
+<h2 id="sources" class="group-heading">Episode sources</h2>
+<ol class="qc-refs"><li id="s1"><a href="https://democrats-intelligence.house.gov/news/documentsingle.aspx?DocumentID=1531">House ranking members seek faster migration</a><small>Congressional letter · 2026-12-16</small></li>
+<li id="s2"><a href="https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B704475A2-0000-CA33-936D-21AA2442857D%7D&amp;DocTitle=One+Commissioner+Order+Directing+Critical+Utilities+to+Take+Appropriate+Actions+in+Response+to+Recent+and+Ongoing+Developments+in+Cryptography">New York PSC case 26-M-0812</a><small>State order · 2026-12-11</small></li>
+<li id="s3"><a href="https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/">Executive Order 14412</a><small>Background · Executive order · 2026-06-22</small></li>
+<li id="s4"><a href="https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf">OMB M-26-15</a><small>Background · Federal memorandum · 2026-06-24</small></li>
+<li id="s5"><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4616296/post-quantum-cryptography-a-digital-armor/">NSA on CNSSP 15</a><small>Background · Agency guidance · 2026-10-01</small></li>
+<li id="s6"><a href="https://www.nsa.gov/Press-Room/News-Highlights/Article/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA immediate action for national security systems</a><small>Agency advisory · 2026-12-02</small></li>
+<li id="s7"><a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf">NIST IR 8547</a><small>Background · Final report · 2026-10-27</small></li>
+<li id="s8"><a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security">NIST on migration urgency</a><small>Agency statement · 2026-12-03</small></li>
+<li id="s9"><a href="https://www.ncsc.gov.uk/blogs/supporting-the-uk-through-the-migration-to-post-quantum-cryptography">NCSC on high-priority migration and supplier planning</a><small>Agency guidance · 2026-12-16</small></li>
+<li id="s10"><a href="https://digital-strategy.ec.europa.eu/en/policies/post-quantum-cryptography">European Commission on coordinated migration</a><small>Background · Roadmap · 2026-11-25</small></li>
+<li id="s11"><a href="https://cyber.gouv.fr/actualites/courbes-elliptiques-et-transition-post-quantique/">France’s ANSSI on certificate migration</a><small>National guidance · 2026-12-18</small></li>
+<li id="s12"><a href="https://ec.europa.eu/digital-building-blocks/sites/spaces/DIGITAL/blog/2026/12/15/1009058331/First%2BSteps%2BTowards%2BPost-Quantum%2BeDelivery">European Commission eDelivery</a><small>Implementation update · 2026-12-17</small></li>
+<li id="s13"><a href="https://www.cyber.gc.ca/en/guidance/advances-artificial-intelligence-reinforce-need-prepare-future-cryptographic-threats">Canadian Cyber Centre on migration priorities</a><small>Agency guidance · 2026-12-05</small></li>
+<li id="s14"><a href="https://www.canada.ca/en/government/system/digital-government/policies-standards/spin/migrating-government-canada-post-quantum-cryptography.html">Canada’s departmental migration notice</a><small>Background · Federal notice · 2025-10-09</small></li>
+<li id="s15"><a href="https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/">Microsoft accelerates its critical product transition</a><small>Vendor target · 2026-12-18</small></li>
+<li id="s16"><a href="https://news.microsoft.com/microsoft-responds/2026/12/18/microsoft-responds-to-ai-advances-with-an-accelerated-post-quantum-cryptography-timeline/">Microsoft on the scope of its new target</a><small>Vendor clarification · 2026-12-18</small></li>
+<li id="s17"><a href="https://aws.amazon.com/blogs/security/accelerating-pqc-migration-on-aws/">AWS accelerates its migration</a><small>Vendor report · 2026-12-16</small></li>
+<li id="s18"><a href="https://docs.aws.amazon.com/cloudhsm/latest/userguide/cloudhsm_cli-crypto-sign-mldsa.html">AWS CloudHSM signature support</a><small>Background · Service documentation · 2026-09-01</small></li>
+<li id="s19"><a href="https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/">Microsoft Edge and WebView2 certificate plans</a><small>Browser policy · 2026-12-04</small></li>
+<li id="s20"><a href="https://googlechrome.github.io/chromerootprogram/cqrp/policy/">Chrome quantum-resistant root program</a><small>Root program · 2026-12-04</small></li>
+<li id="s21"><a href="https://letsencrypt.org/2026/12/03/crypto-algorithms">Let’s Encrypt and ACME client requirements</a><small>CA roadmap · 2026-12-03</small></li>
+<li id="s22"><a href="https://community.letsencrypt.org/t/merkle-tree-certificates-in-staging/254759">Let’s Encrypt staging and Chrome Canary</a><small>Staging test · 2026-12-16</small></li>
+<li id="s23"><a href="https://github.com/nginx/nginx-acme/issues/248">NGINX ACME issue 248</a><small>Engineering report · 2026-12-17</small></li>
+<li id="s24"><a href="https://www.sectigo.com/resource-library/december-14-update-deprecation-of-ecc-p-256-issuing-cas">Sectigo’s issuing chain change</a><small>CA rollout · 2026-12-14</small></li>
+<li id="s25"><a href="https://techcommunity.microsoft.com/blog/itopstalkblog/ad-cs-composite-post-quantum-certificates/4581737">Microsoft on AD CS and composite certificates</a><small>Implementation guidance · 2026-12-13</small></li>
+<li id="s26"><a href="https://learn.microsoft.com/en-gb/windows-hardware/manufacture/desktop/pqc-uefi-secure-boot-requirements-windows-devices?view=windows-11">Microsoft Windows PQC Secure Boot</a><small>Platform requirements · 2026-12-09</small></li>
+<li id="s27"><a href="https://www.nxp.com/company/about-nxp/smarter-world-blog/BL-PQC-MIGRATION-ACCELERATING-YOU-PREPARED">NXP on embedded device migration</a><small>Manufacturer guidance · 2026-12-16</small></li>
+<li id="s28"><a href="https://www.dell.com/en-us/blog/dell-powerstore-post-quantum-cryptography-roadmap-protect-data-now-upgrade-in-place">Dell PowerStore upgrade paths</a><small>Product roadmap · 2026-12-16</small></li>
+<li id="s29"><a href="https://community.fortinet.com/fortigate-3/hardening-the-fortigate-to-cnsa-1-0-and-2-0-for-the-post-quantum-cryptography-pqc-transition-231950">FortiGate migration guidance</a><small>Staff technical note · 2026-12-17</small></li>
+<li id="s30"><a href="https://datatracker.ietf.org/doc/draft-ietf-sidrops-pqc-rpki/">RPKI deployment experiments</a><small>IETF draft · 2026-12-16</small></li>
+<li id="s31"><a href="https://www.docker.com/blog/docker-and-the-move-to-post-quantum-cryptography/">Docker transport and signing boundaries</a><small>Vendor report · 2026-12-04</small></li>
+<li id="s32"><a href="https://www.redhat.com/en/blog/automate-pqc-discovery-remediation-ansible">Red Hat inventory and scoped remediation</a><small>Implementation example · 2026-12-09</small></li>
+<li id="s33"><a href="https://www.redhat.com/en/about/press-releases/red-hat-launches-no-cost-post-quantum-cryptography-readiness-review-helping-organizations-assess-emerging-quantum-threats">Red Hat readiness review</a><small>Service announcement · 2026-12-17</small></li>
+<li id="s34"><a href="https://cloud.google.com/blog/products/identity-security/moving-to-post-quantum-cryptography-how-enterprises-can-prepare-now?hl=en">Google Cloud enterprise migration guidance</a><small>Vendor roadmap · 2026-12-04</small></li>
+<li id="s35"><a href="https://armedservices.house.gov/uploadedfiles/fy27_ndaa_legislative_summary.pdf#page=17">House Armed Services · FY27 NDAA summary</a><small>Legislative proposal · 2026-12-08</small></li>
+<li id="s36"><a href="https://armedservices.house.gov/news/documentsingle.aspx?DocumentID=6797">House Armed Services · failed vote on H.R. 11244</a><small>Legislative outcome · 2026-12-16</small></li>
+<li id="s37"><a href="https://www.health.ny.gov/professionals/hospital_administrator/letters/2026/docs/dal_26-14.pdf">New York Department of Health · DAL 26-14</a><small>State guidance · 2026-12-15</small></li>
+<li id="s38"><a href="https://www.dell.com/en-us/blog/how-dell-supports-post-quantum-cryptography-for-file-object-storage">Dell PowerScale and ObjectScale</a><small>Vendor roadmap · 2026-12-17</small></li>
+<li id="s39"><a href="https://www.dell.com/en-us/blog/why-post-quantum-protection-should-start-with-your-backups">Dell PowerProtect backup and recovery</a><small>Vendor roadmap · 2026-12-17</small></li>
+<li id="s40"><a href="https://datatracker.ietf.org/doc/html/draft-ar-acme-pqc-tlsjws-02">ACME algorithm agility proposal</a><small>Individual Internet-Draft · 2026-12-03</small></li>
+<li id="s41"><a href="https://community.letsencrypt.org/t/ml-dsa-acme-account-keys/254613">Let’s Encrypt enables ML-DSA-44 account keys</a><small>Production update · 2026-12-14</small></li>
+<li id="s42"><a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf">NIST FIPS 204, Module-Lattice-Based Digital Signature Standard</a><small>Background · Standard · 2024-08-13</small></li>
+<li id="s43"><a href="https://community.letsencrypt.org/t/post-quantum-hybrid-tls-for-let-s-encrypt-api/254706">Let’s Encrypt tests hybrid TLS on its API</a><small>Staging test · 2026-12-14</small></li>
+<li id="s44"><a href="https://www.dell.com/en-us/blog/are-your-servers-ready-for-post-quantum-cryptography-">Dell PowerEdge hardware and firmware requirements</a><small>Hardware guidance · 2026-12-17</small></li>
+<li id="s45"><a href="https://www.dell.com/en-us/blog/protect-server-to-storage-data-with-efficient-post-quantum-encryption">Dell’s server-to-storage Fibre Channel design</a><small>Deployment design · 2026-12-15</small></li>
+<li id="s46"><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome clarifies the scope of P-256 issuer distrust</a><small>Browser policy clarification · 2026-12-11</small></li>
+<li id="s47"><a href="https://blog.google/security/post-quantum-security-on-android/">Google on Android and Pixel hardware trust</a><small>Implementation overview · 2026-12-10</small></li>
+<li id="s48"><a href="https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code/">Microsoft adds cryptography inventory to MDASH</a><small>Gated preview · 2026-12-18</small></li>
+<li id="s49"><a href="https://aws.amazon.com/blogs/security/using-ml-kem-keys-in-aws-kms-to-replace-rsa-encryption/">AWS KMS guide to using ML-KEM</a><small>Integration guide · 2026-12-07</small></li>
+<li id="s50"><a href="https://access.redhat.com/kb/guidance-on-accelerated-post-quantum-migration">Red Hat on accelerated PQC migration</a><small>Vendor guidance · 2026-12-07</small></li>
+<li id="s51"><a href="https://www.cdt.ca.gov/policy/technology-letters/technology-letter-26-05/">California Technology Letter 26-05</a><small>State directive · 2026-12-14</small></li></ol>
+<nav class="qc-links" aria-label="More from the Ledger"><a href="../podcast/index.html">All episodes</a><a href="archive/index.html">PQC archive</a><a href="https://ridleydisiena.github.io/spaced-research-ledger/post-quantum-cryptography/2026-12/index.html">Episode permalink</a></nav>
+<script>
+const audio = document.querySelector(".qc-player audio");
+const chapters = [...document.querySelectorAll(".qc-player button")];
+chapters.forEach(button => button.addEventListener("click", () => {
+  audio.currentTime = Number(button.dataset.start);
+  audio.play().catch(() => audio.focus());
+}));
+audio.addEventListener("timeupdate", () => {
+  const current = chapters.filter(b => Number(b.dataset.start) <= audio.currentTime).pop();
+  chapters.forEach(b => b === current ? b.setAttribute("aria-current","true") : b.removeAttribute("aria-current"));
+});
+</script>
+</main></div></div></body></html>
