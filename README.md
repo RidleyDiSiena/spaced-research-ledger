@@ -12,7 +12,7 @@ The Spaced Research Ledger is designed and maintained by Ridley DiSiena.
 <!-- site:start -->
 ## Read on the web
 
-Read the [research collections and monthly QC and PQC notes](https://ridleydisiena.github.io/spaced-research-ledger/).
+Read the [research collections and monthly podcast notes](https://ridleydisiena.github.io/spaced-research-ledger/).
 <!-- site:end -->
 
 <!-- research-topics:start -->
@@ -24,7 +24,7 @@ Read the [research collections and monthly QC and PQC notes](https://ridleydisie
 | [CA/Browser Forum Tracker](cabforum/) | A five-part survey of the body that decides what a publicly trusted certificate may contain and how long it may live: the ballots of each working group, the browser root programs that enforce them, and the revocation and transparency mechanisms underneath. Tracks the five states a rule passes through, because a ballot that passes its vote is not yet a requirement. | 2026-12-20 |
 | [Post-Quantum Cryptography Migration](post-quantum-cryptography/) | A monthly podcast and short notes on PQC policy, public trust, enterprise systems and hardware. | 2026-12-20 |
 | [Quantum Computing](quantum-computing/) | A monthly podcast and short research notes on QC hardware, error correction and the evidence for practical uses. | 2026-12-20 |
-| [Post-Quantum Mathematics](post-quantum-mathematics/) | A five-part survey of the layer underneath the migration: who is standardizing which algorithms, the national tracks that diverge from NIST, the alternatives held in reserve, and what is being broken. | 2026-12-05 |
+| [Post-Quantum Mathematics](post-quantum-mathematics/) | A monthly podcast and short notes on post-quantum standards, candidate selections and Internet protocols. | 2026-12-21 |
 | [Digital Asset Cryptography](digital-assets/) | A five-part survey of the quantum exposure of blockchain systems: what it would take to break the cryptography, how much bitcoin is exposed and by whose definition, the protocol responses on Bitcoin and Ethereum, and what the custodians holding other people's coins have actually done. | 2026-08-31 |
 
 ## Other Research Topics
@@ -40,7 +40,7 @@ Read the [research collections and monthly QC and PQC notes](https://ridleydisie
 
 <a href="https://podcasts.apple.com/podcast/id6809122100"><img src="https://research.perikron.com/pqc/podcast/cover.jpg" alt="SRL-Pod: Post Quantum" width="160" align="right"></a>
 
-**SRL-Pod: Post Quantum** includes 48 episodes across five topics.
+**SRL-Pod: Post Quantum** includes 49 episodes across five topics.
 
 - [Apple Podcasts](https://podcasts.apple.com/podcast/id6809122100)
 - [Spotify](https://open.spotify.com/show/6a11V387TOHMV24xxl3p8v)
@@ -51,7 +51,7 @@ Read the [research collections and monthly QC and PQC notes](https://ridleydisie
 <!-- podcast:end -->
 ## How This Repository Is Organized
 
-QC and PQC publish monthly podcasts with short notes. Earlier reports remain in each topic’s archive. Other collections use these folders.
+QC, PQC and PQM publish monthly podcasts with short notes. Earlier reports remain in each topic’s archive. Other collections use these folders.
 
 - **`latest/`** holds the current final reports as PDFs. This is always the newest complete edition.
 - **`diffs/`** holds change reports covering what moved since the previous edition. When all recent findings have been folded into the latest edition and no newer sweep has run, this folder is empty and past change reports live in the archive.

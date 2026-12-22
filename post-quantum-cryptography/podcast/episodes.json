@@ -671,5 +671,20 @@
     "date": "2026-12-20",
     "transcript": null,
     "notes": "https://ridleydisiena.github.io/spaced-research-ledger/post-quantum-cryptography/2026-12/index.html"
+  },
+  {
+    "guid": "https://research.perikron.com/pqm/podcast/2026-12/episode.mp3",
+    "tag": "podcast-post-quantum-mathematics-2026-12-21-v1",
+    "file": "episode.mp3",
+    "title": "Post-Quantum Mathematics \u00b7 December 2026 \u00b7 Two paths for signatures in TLS",
+    "description": "The Internet Architecture Board upheld the consensus process for ML-DSA in TLS. A separate draft pairs it with a conventional signature. The December standards update also covers group messaging, routing and NIST\u2019s next review. Coverage through 2026-12-21.",
+    "url": "https://research.perikron.com/pqm/podcast/2026-12/episode.mp3",
+    "size": 11806109,
+    "duration_s": 843,
+    "pub_date": "2026-12-22T06:54:15+00:00",
+    "kind": "monthly",
+    "date": "2026-12-21",
+    "transcript": null,
+    "notes": "https://ridleydisiena.github.io/spaced-research-ledger/post-quantum-mathematics/2026-12/index.html"
   }
 ]
