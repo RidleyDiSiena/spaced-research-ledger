@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Post-Quantum Mathematics | Spaced Research Ledger</title>
-  <meta name="description" content="A five-part survey of the layer underneath the migration: who is standardizing which algorithms, the national tracks that diverge from NIST, the alternatives held in reserve, and what is being broken.">
+  <title>Post-Quantum Mathematics · December 2026 · How strong are the standards, and what would break today&#x27;s keys? | Spaced Research Ledger</title>
+  <meta name="description" content="The final post-quantum mathematics edition, for now: how cryptographers and agencies weighed Anthropic&#x27;s lattice papers, new security estimates and proofs for the published standards, and what the latest papers say a quantum attack on RSA and elliptic curve keys would need. Coverage through 2026-12-20.">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="stylesheet" href="../assets/console.css">
   <script>(function(){var t="blue";try{var s=localStorage.getItem("srl-theme");if(s==="blue"||s==="classic")t=s}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
   <script src="../assets/menu.js" defer></script>
   <script src="../assets/rail.js" defer></script>
+<link rel="canonical" href="https://ridleydisiena.github.io/spaced-research-ledger/post-quantum-mathematics/2026-12/index.html">
 </head>
 <body>
 <div class="shell">
@@ -22,147 +23,110 @@
 </header>
 
 <main>
-  <div class="titleblock">
-    <h1>Post-Quantum Mathematics</h1>
-    <p class="standfirst">A five-part survey of the layer underneath the migration: who is standardizing which algorithms, the national tracks that diverge from NIST, the alternatives held in reserve, and what is being broken.</p>
-    <p class="updated">Last updated: 2026-12-05</p>
-  </div>
-
-<h2 class="group-heading">Updates</h2>
-<ul class="cards">
-  <li class="card">
-    <p class="card-title"><a href="diffs/post-quantum-mathematics-diff-2026-12-05.pdf">What changed, 2026-12-05</a></p>
-    <p class="card-meta"><a href="diffs/post-quantum-mathematics-diff-2026-12-05.pdf">PDF</a> <span>Last updated: 2026-12-05</span></p>
-  </li>
-  <li class="card">
-    <p class="card-title"><a href="diffs/post-quantum-mathematics-diff-2026-10-04.pdf">What changed, 2026-10-04</a></p>
-    <p class="card-meta"><a href="diffs/post-quantum-mathematics-diff-2026-10-04.pdf">PDF</a> <span>Last updated: 2026-10-04</span></p>
-  </li>
-</ul>
-<h2 class="group-heading">Full Edition</h2>
-<ul class="cards">
-  <li class="card">
-    <p class="card-title"><a href="01-nist-standards-track.html">Part 1 &mdash; NIST Standards Track</a></p>
-    <p class="card-meta"><a href="latest/01-nist-standards-track.pdf">PDF</a> <span>Last updated: 2026-08-31</span></p>
-  </li>
-  <li class="card">
-    <p class="card-title"><a href="02-non-nist-national-regional-standards-tracks.html">Part 2 &mdash; Non-NIST National &amp; Regional Standards Tracks</a></p>
-    <p class="card-meta"><a href="latest/02-non-nist-national-regional-standards-tracks.pdf">PDF</a> <span>Last updated: 2026-08-31</span></p>
-  </li>
-  <li class="card">
-    <p class="card-title"><a href="03-candidate-asymmetric-algorithms.html">Part 3 &mdash; Candidate Asymmetric Algorithms</a></p>
-    <p class="card-meta"><a href="latest/03-candidate-asymmetric-algorithms.pdf">PDF</a> <span>Last updated: 2026-08-31</span></p>
-  </li>
-  <li class="card">
-    <p class="card-title"><a href="04-symmetric-hash-based-research.html">Part 4 &mdash; Symmetric &amp; Hash-Based Research</a></p>
-    <p class="card-meta"><a href="latest/04-symmetric-hash-based-research.pdf">PDF</a> <span>Last updated: 2026-08-31</span></p>
-  </li>
-  <li class="card">
-    <p class="card-title"><a href="05-cryptanalysis-of-candidate-non-ratified-schemes.html">Part 5 &mdash; Cryptanalysis of Candidate &amp; Non-Ratified Schemes</a></p>
-    <p class="card-meta"><a href="latest/05-cryptanalysis-of-candidate-non-ratified-schemes.pdf">PDF</a> <span>Last updated: 2026-08-31</span></p>
-  </li>
-</ul>
-
-  <article class="prose">
-<p>Post-Quantum Mathematics covers the layer underneath the migration. A
-companion collection, Post-Quantum Cryptography Migration, covers the
-deployment of the new algorithms across real systems. This one covers
-where those algorithms come from, who is choosing them, what the
-alternatives are, and what is being broken.</p>
-<p>The distinction is practical rather than academic. Anyone deploying
-the new cryptography needs to know that ML-KEM is the standard.</p>
-<p>Anyone deciding what to deploy for the next twenty years needs more.
-Two European governments recommend an algorithm NIST rejected. A fifth
-NIST algorithm was selected but never written up. One candidate
-signature scheme was withdrawn in July 2026, after an AI-assisted attack
-halved its security margin.</p>
-<p>Three things run through the whole collection.</p>
-<p>The first is concentration risk. The two algorithms the world is
-deploying both rest on the difficulty of problems over structured
-lattices. Every alternative in Part 3, and much of the policy in Part 2,
-exists because that is a single point of failure.</p>
-<p>The second is that standardization is plural. NIST is the most
-visible body, not the only one. South Korea picked its own winners.
-China is running its own process, with a stated intent to shape norms
-rather than follow them. ISO has standardized two schemes NIST
-declined.</p>
-<p>The third is that breaking things is the process working. Part 5
-reads like a list of failures. It is a list of candidates being tested
-before anyone depends on them, which is exactly what a standardization
-process is for.</p>
-<p>Every statement in every part carries a numbered citation to a public
-source, listed at the end of that part. When sources disagree, the
-disagreement is reported under its own heading rather than resolved by
-guesswork. Each part states when it was last updated.</p>
-<h2 id="how-to-read-this-collection">How to Read This Collection</h2>
-<p>Each part opens with a summary written for someone who reads nothing
-else. Numbered sections follow, and each begins with a short italic
-paragraph explaining in plain language what the thing is and why it
-matters. Inside each section, Recent Developments covers what changed
-lately and Current State covers what is durably true. Unresolved
-Conflicts, where present, records disagreements between sources with a
-note on what would settle each one.</p>
-<p>Technical terms are explained once, on first appearance, and then
-used normally. Security levels and attack costs are given in the
-notation the sources used, because in cryptography the exponent is the
-finding.</p>
-<p>Start with Part 1 if you want to know what is settled. Start with
-Part 5 if you want to know what is not.</p>
-<h2 id="the-parts">The Parts</h2>
-<h3 id="standards-tracks-and-candidates">Standards Tracks and
-Candidates</h3>
-<p><strong>Part 1 - NIST Standards Track.</strong> The three ratified
-standards and the errata now being applied to two of them. Also the
-signature standard still in review, the fifth algorithm selected but
-unpublished, and the nine candidates still competing. Also the IETF work
-that turns an algorithm into something a protocol can call.</p>
-<p><strong>Part 2 - Non-NIST National &amp; Regional Standards
-Tracks.</strong> South Korea’s own competition and its move into
-silicon, and China’s second process. Also Germany’s harder deadlines,
-France’s decision to tie product certification to quantum resistance,
-and Japan’s dual track. The algorithms are converging. The requirements
-around them are not.</p>
-<p><strong>Part 3 - Candidate Asymmetric Algorithms.</strong> The
-schemes NIST did not choose, two of which ISO standardized anyway.
-Covers the code-based family, with its 45-year unbroken record and its
-newly narrowed margin. Also the isogeny family that survived its own
-most famous break, and the conservative lattice alternatives two
-European governments prefer.</p>
-<h3 id="primitives-and-cryptanalysis">Primitives and Cryptanalysis</h3>
-<p><strong>Part 4 - Symmetric &amp; Hash-Based Research.</strong> Why
-the reassuring summary about symmetric cryptography is right about AES
-and wrong about many of the modes built on it. Covers Grover’s quadratic
-speedup and the exponential speedups that apply to specific
-constructions under a strong attacker model. Also which constructions
-now carry quantum-era security proofs, and the hash functions the
-ratified standards use internally.</p>
-<p><strong>Part 5 - Cryptanalysis of Candidate &amp; Non-Ratified
-Schemes.</strong> What is being attacked and how far the attacks have
-got. Includes the one withdrawal in this period, and the sustained
-pressure on the multivariate family that makes up four of the nine
-remaining candidates. Also two August 2026 results narrowing the margin
-on the oldest scheme here.</p>
-<h2 id="about-this-report">About This Report</h2>
-<p>The Spaced Research Ledger is an automated system that gathers claims
-from live public sources, checks each one against its origin, and
-records every disagreement instead of merging it. Every stage runs on a
-different AI model, drawn from three to seven systems across competing
-labs, so no single model both finds a claim and judges it. The Spaced
-Research Ledger is designed and maintained by Ridley DiSiena.</p>
-  </article>
-
-  <p class="actions actions-end"><a class="pdf" href="latest/00-reading-guide.pdf">Download the Reading Guide (PDF)</a></p>
-
-  <nav class="pager" aria-label="Parts">
-    <a class="pager-up" href="../index.html"><span>Up</span>All research topics</a>
-  </nav>
-</main>
-
-<footer class="colophon">
-  <p>Every statement is cited to a public source.
-     The ledger takes no editorial position and endorses no product.</p>
-</footer>
+<style>
+.qc-player{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,26px);margin:24px 0}
+.qc-player audio{display:block;width:100%;margin:0 0 1rem}
+.qc-links{display:flex;flex-wrap:wrap;gap:7px 20px;font-size:.95rem;margin:.8rem 0}
+.qc-player button{display:grid;grid-template-columns:4.2em 1fr;width:100%;align-items:baseline;border:0;border-top:1px solid var(--line);padding:12px 0;background:none;font:inherit;line-height:1.35;color:inherit;text-align:left;cursor:pointer}
+.qc-player button:hover,.qc-player button[aria-current]{color:var(--head-2)}
+.qc-player time{font: .89em var(--f-mono);color:var(--link)}
+.qc-notes h2{margin:1.5em 0 .35em;font-size:1.55em}
+.qc-notes p{line-height:1.65;margin-top:0}
+.qc-notes sup{font: .72em var(--f-mono);vertical-align:super}
+.qc-refs li{padding:.4rem .25rem;overflow-wrap:anywhere}
+.qc-refs li:target{background:var(--panel-2);outline:1px solid var(--link)}
+.qc-refs small{display:block;color:var(--ink-3);font-size:.85em}
+</style>
+<div class="titleblock">
+  <p class="kicker">Post-Quantum Mathematics &nbsp; / &nbsp; December 2026 &nbsp; / &nbsp; 23:36</p>
+  <h1>How strong are the standards, and what would break today&#x27;s keys?</h1>
+  <p class="standfirst">The final post-quantum mathematics edition, for now: how cryptographers and agencies weighed Anthropic&#x27;s lattice papers, new security estimates and proofs for the published standards, and what the latest papers say a quantum attack on RSA and elliptic curve keys would need.</p>
+  <p class="updated">Reporting through 2026-12-20 · Narrated with synthetic voices</p>
 </div>
-</div>
-</body>
-</html>
+<section class="qc-player" aria-label="Episode player">
+  <audio controls preload="metadata" src="https://research.perikron.com/pqm/podcast/2026-12/episode.mp3">Listen to the <a href="https://research.perikron.com/pqm/podcast/2026-12/episode.mp3">MP3</a>.</audio>
+  <div class="qc-links"><a href="https://research.perikron.com/pqm/podcast/2026-12/episode.mp3">Download MP3</a><a href="#highlights">Highlights</a><a href="#sources">Sources</a></div>
+  <h2 class="group-heading">Chapters</h2>
+  <button data-start="0"><time>0:00</time>A note to listeners, before the final episode.</button>
+<button data-start="162"><time>2:42</time>What does this final edition cover?</button>
+<button data-start="204"><time>3:24</time>What did the Anthropic lattice papers claim?</button>
+<button data-start="271"><time>4:31</time>How did cryptographers and agencies respond?</button>
+<button data-start="391"><time>6:31</time>How large would the algorithm actually be?</button>
+<button data-start="465"><time>7:45</time>Are the security estimates for the standards moving?</button>
+<button data-start="616"><time>10:16</time>What do the latest proofs say?</button>
+<button data-start="679"><time>11:19</time>How large would a quantum computer need to be to break RSA?</button>
+<button data-start="914"><time>15:14</time>And elliptic curve keys?</button>
+<button data-start="1079"><time>17:59</time>When might such a machine exist?</button>
+<button data-start="1146"><time>19:06</time>What changed for new algorithms and the standards tracks?</button>
+<button data-start="1307"><time>21:47</time>What about symmetric ciphers and hash functions?</button>
+<button data-start="1353"><time>22:33</time>What is worth watching after this series pauses?</button>
+</section>
+<div class="qc-links"><a href="https://podcasts.apple.com/podcast/id6809122100">Apple Podcasts</a><a href="https://open.spotify.com/show/6a11V387TOHMV24xxl3p8v">Spotify</a><a href="https://music.amazon.com/podcasts/d85e7079-bd78-4e57-a12c-af19fcf97252/srlpod-post-quantum">Amazon Music</a><a href="https://research.perikron.com/pqc/podcast/feed.xml">RSS feed</a></div>
+<h2 id="highlights" class="group-heading">State of affairs</h2>
+<div class="qc-notes"><h2>The last mathematics edition, for now</h2>
+<p>This is the final post-quantum mathematics edition for now. After recent changes to OpenAI&#x27;s guardrails, Codex, one of several tools used to research this series, will no longer look into the security margins of candidate algorithms, weaknesses in symmetric ciphers and hash functions, attacks on standardised or candidate algorithms, or estimates of the quantum computer needed to break today&#x27;s encryption, even where that research is theoretical and already published. Out of an abundance of caution, this series pauses while the industry works out its safeguards. Coverage of quantum computing and the post-quantum migration continues in the other series. Listeners are encouraged to keep reading the primary sources and to stay current with the news.</p>
+<h2>Anthropic&#x27;s lattice papers, weighed</h2>
+<p>Anthropic&#x27;s four papers of November 30 give a quantum algorithm for search Module-LWE that is quasi-polynomial in the ring degree under stated conditions. <sup><a href="#s1">[1]</a></sup> The Cryptography Incident Review Group found that against ML-KEM-512 and ML-DSA-44 even 2^1000 quantum operations fall far short of its cost. <sup><a href="#s2">[2]</a></sup> The NCSC saw no practical threat, <sup><a href="#s3">[3]</a></sup> NIST remained confident and promised a more aggressive deprecation timeline, <sup><a href="#s4">[4]</a></sup> and ANSSI recommended the highest practical parameter sets. <sup><a href="#s5">[5]</a></sup> Follow-up papers put the cost beyond the cosmic energy budget near rank 86 <sup><a href="#s8">[8]</a></sup> and at no fewer than 329 trillion logical qubits for one literally encoded component. <sup><a href="#s9">[9]</a></sup></p>
+<h2>The standards, measured</h2>
+<p>New provable dual-attack costs for ML-KEM-512, 768 and 1024 are 210, 300 and 410 bits, <sup><a href="#s10">[10]</a></sup> still well above the conventional heuristic sieving estimates of 118, 183 and 256 bits. <sup><a href="#s11">[11]</a></sup> Symmetry-based hybrid attacks gain about one bit on ML-KEM&#x27;s parameters. <sup><a href="#s13">[13]</a></sup> SLH-DSA-128s now has a tight 127-bit strong unforgeability proof with matching attacks. <sup><a href="#s15">[15]</a></sup></p>
+<h2>What a quantum attack would need</h2>
+<p>RSA-2048: under one million noisy qubits and under a week with surface codes at 0.1% error, a 1 µs cycle and 10 µs reaction time; <sup><a href="#s17">[17]</a></sup> 72,000 physical qubits and 3.7 days with qLDPC codes at 1e-3 and 1 µs; <sup><a href="#s18">[18]</a></sup> 22,593 cat qubits and 3.14 days if bit flips are fully suppressed. <sup><a href="#s19">[19]</a></sup> secp256k1: under 500,000 physical qubits and 18 to 23 minutes on planar superconducting hardware. <sup><a href="#s24">[24]</a></sup> P-256: about 519,000 physical qubits and 12.5 hours on a distance-24 qLDPC code. <sup><a href="#s26">[26]</a></sup></p>
+<h2>Dates after this edition</h2>
+<p>NIST&#x27;s revised deprecation timeline is pending; <sup><a href="#s4">[4]</a></sup> papers for its June 9-11, 2027 conference are due March 1. <sup><a href="#s38">[38]</a></sup> The NCSC updates its technical guidance in February. <sup><a href="#s39">[39]</a></sup> Public drafts of the HQC and FN-DSA standards had not appeared by December 20. <sup><a href="#s37">[37]</a></sup></p></div>
+<h2 id="sources" class="group-heading">Episode sources</h2>
+<ol class="qc-refs"><li id="s1"><a href="https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices/README.md">Anthropic formal-math repository, lattices README</a><small>Background · Research repository · 2026-12-02</small></li>
+<li id="s2"><a href="https://cirg.org/statements/1/">Cryptography Incident Review Group, Statement 1</a><small>Background · Expert panel statement · 2026-11-30</small></li>
+<li id="s3"><a href="https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research">NCSC statement on recent post-quantum cryptography research</a><small>Background · Agency statement · 2026-12-01</small></li>
+<li id="s4"><a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security">NIST statement on the implications of recent research for cryptographic security</a><small>Background · Agency statement · 2026-12-03</small></li>
+<li id="s5"><a href="https://cyber.gouv.fr/actualites/avis-de-lanssi-sur-avancees-permises-par-lia-et-leur-impact-sur-la-cryptographie/">ANSSI opinion on AI-enabled advances and their impact on cryptography</a><small>Background · Agency assessment · 2026-12-04</small></li>
+<li id="s6"><a href="https://mailarchive.ietf.org/arch/msg/cfrg/AFxvh4Ay3J2FqLsX7uiiTWMs94s/">CFRG chair summary and HQC proposal (Nick Sullivan)</a><small>Research group message · 2026-12-16</small></li>
+<li id="s7"><a href="https://mailarchive.ietf.org/arch/msg/cfrg/i5z1EfUaZzHU6EjZnZrqdhmQz6A/">CFRG chairs on post-quantum work priorities</a><small>Research group message · 2026-12-18</small></li>
+<li id="s8"><a href="https://arxiv.org/abs/2612.02416v2">Riedinger, thermodynamic cost of the published Module-LWE algorithm</a><small>Preprint (arXiv v2) · 2026-12-10</small></li>
+<li id="s9"><a href="https://eprint.iacr.org/2026/3212">Tehrani, Buchanan and Lemoudden, testing the Anthropic construction</a><small>Background · Preprint (IACR ePrint 2026/3212) · 2026-12-04</small></li>
+<li id="s10"><a href="https://eprint.iacr.org/2026/2166">Li, Wang and Wang, correctness of the FFT dual attack</a><small>Background · Preprint (IACR ePrint 2026/2166) · 2026-09-23</small></li>
+<li id="s11"><a href="https://arxiv.org/pdf/2604.16101">arXiv 2604.16101, supplementary note on ML-KEM sieving costs</a><small>Background · Preprint (arXiv) · 2026-04-30</small></li>
+<li id="s12"><a href="https://eprint.iacr.org/2026/2565">Bashiri, improved provable dual attacks</a><small>Background · Preprint (IACR ePrint 2026/2565) · 2026-10-20</small></li>
+<li id="s13"><a href="https://eprint.iacr.org/2026/279">Ogilvie, symmetry-exploiting hybrid attacks on MLWE</a><small>Background · Paper (CRYPTO 2026 full version, ePrint 2026/279) · 2026-10-04</small></li>
+<li id="s14"><a href="https://eprint.iacr.org/2026/2420">Youmans, subexponential worst-case Module-SIS</a><small>Background · Preprint (IACR ePrint 2026/2420) · 2026-10-08</small></li>
+<li id="s15"><a href="https://eprint.iacr.org/2026/2626">Kudinov, Wagner and Wambsgans, tight security of SLH-DSA</a><small>Background · Preprint (IACR ePrint 2026/2626) · 2026-10-30</small></li>
+<li id="s16"><a href="https://eprint.iacr.org/2026/3113">Garg, exact-signer assumption in ML-DSA and FN-DSA proofs</a><small>Background · Preprint (IACR ePrint 2026/3113) · 2026-12-03</small></li>
+<li id="s17"><a href="https://arxiv.org/abs/2505.15917">Gidney, How to factor 2048 bit RSA integers with less than a million noisy qubits</a><small>Background · Preprint (arXiv) · 2025-05-21</small></li>
+<li id="s18"><a href="https://www.iceberg-quantum.com/blog/releases/pinnacle-1-2/">Iceberg Quantum, Pinnacle 1.2</a><small>Background · Company technical release · 2026-10-22</small></li>
+<li id="s19"><a href="https://arxiv.org/html/2610.37839v2">Alice &amp; Bob and co-authors, LDPC-cat resource estimates</a><small>Background · Preprint (arXiv v2) · 2026-11-19</small></li>
+<li id="s20"><a href="https://arxiv.org/html/2611.08907v2">Sharma et al., shared lookups and lazy residues for Shor</a><small>Background · Preprint (arXiv v2) · 2026-11-27</small></li>
+<li id="s21"><a href="https://arxiv.org/abs/2612.28634">Chailloux et al., RSA-2048 circuit improvements</a><small>Preprint (arXiv) · 2026-12-17</small></li>
+<li id="s22"><a href="https://arxiv.org/abs/2611.31158">Li et al., approximate residue-number-system compiler</a><small>Background · Preprint (arXiv) · 2026-11-23</small></li>
+<li id="s23"><a href="https://arxiv.org/html/2405.14381v1">Ekerå and Gärtner, Regev versus Ekerå-Håstad for RSA-2048</a><small>Background · Preprint (arXiv; later IACR CiC) · 2024-05-23</small></li>
+<li id="s24"><a href="https://arxiv.org/html/2603.28846v2">Babbush et al., secp256k1 resource estimates</a><small>Background · Preprint (arXiv v2) · 2026-04-15</small></li>
+<li id="s25"><a href="https://arxiv.org/abs/2607.13816">Luo et al., low-width ECDLP circuits</a><small>Background · Preprint (arXiv v3) · 2026-09-05</small></li>
+<li id="s26"><a href="https://eprint.iacr.org/2026/106">Kim et al., in-place ECDLP circuits for P-256 and Ed25519</a><small>Background · Preprint (IACR ePrint 2026/106) · 2026-05-26</small></li>
+<li id="s27"><a href="https://eprint.iacr.org/2026/2688">Luo and Costello, elliptic curve arithmetic for quantum cryptanalysis: Curve25519</a><small>Background · Preprint (IACR ePrint 2026/2688) · 2026-10-30</small></li>
+<li id="s28"><a href="https://arxiv.org/abs/2612.13694">Khattar, Zalcman, Ekerå, Babbush and Gidney, distributed ECDLP</a><small>Preprint (arXiv) · 2026-12-08</small></li>
+<li id="s29"><a href="https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/">Global Risk Institute, Quantum Threat Timeline Report 2025</a><small>Background · Expert survey · 2026-03-09</small></li>
+<li id="s30"><a href="https://www.bundestag.de/presse/hib/kurzmeldungen-964024">Bundestag, federal government answer on quantum computing</a><small>Background · Parliamentary record · 2023-08-30</small></li>
+<li id="s31"><a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf">NIST IR 8547, Transition to Post-Quantum Cryptography Standards (final)</a><small>Background · Federal report · 2026-10-27</small></li>
+<li id="s32"><a href="https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography">NCSC advises urgent action on migration to post-quantum cryptography</a><small>Background · Agency news release · 2026-12-02</small></li>
+<li id="s33"><a href="https://arxiv.org/abs/2612.32281">Bkakria, compact assumption-robust lattice-isogeny signatures</a><small>Preprint (arXiv) · 2026-12-19</small></li>
+<li id="s34"><a href="https://eprint.iacr.org/2026/2377">MIKE, non-interactive key exchange from rank-2 Hermitian module actions</a><small>Background · Preprint (IACR ePrint 2026/2377) · 2026-10-08</small></li>
+<li id="s35"><a href="https://eprint.iacr.org/2026/3101">MegaBight signature scheme</a><small>Background · Preprint (IACR ePrint 2026/3101) · 2026-11-30</small></li>
+<li id="s36"><a href="https://eprint.iacr.org/2026/3185">Zhao and Cheng, repairing the SDitH v3 EUF-CMA proof in the QROM</a><small>Background · Preprint (IACR ePrint 2026/3185) · 2026-12-03</small></li>
+<li id="s37"><a href="https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption">NIST selects HQC as fifth algorithm for post-quantum encryption</a><small>Background · Selection announcement · 2025-03-11</small></li>
+<li id="s38"><a href="https://csrc.nist.gov/events/2027/7th-pqc-standardization-conference">NIST 7th PQC Standardization Conference</a><small>Conference announcement · 2026-12-20</small></li>
+<li id="s39"><a href="https://www.ncsc.gov.uk/blogs/supporting-the-uk-through-the-migration-to-post-quantum-cryptography">NCSC, supporting the UK through the migration to post-quantum cryptography</a><small>Agency blog · 2026-12-16</small></li>
+<li id="s40"><a href="https://arxiv.org/pdf/2612.07544">arXiv 2612.07544, survey of national PQC programmes</a><small>Background · Academic survey (arXiv) · 2026-12-04</small></li>
+<li id="s41"><a href="https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000322935">CRYPTREC post-quantum list task force record</a><small>Background · Government consultation document · 2026-10-23</small></li>
+<li id="s42"><a href="https://arxiv.org/pdf/2612.14505">Grover&#x27;s Algorithm at Thirty</a><small>Academic survey (arXiv) · 2026-12-09</small></li></ol>
+<nav class="qc-links" aria-label="More from the Ledger"><a href="../podcast/index.html">All episodes</a><a href="archive/index.html">PQM archive</a><a href="https://ridleydisiena.github.io/spaced-research-ledger/post-quantum-mathematics/2026-12/index.html">Episode permalink</a></nav>
+<script>
+const audio = document.querySelector(".qc-player audio");
+const chapters = [...document.querySelectorAll(".qc-player button")];
+chapters.forEach(button => button.addEventListener("click", () => {
+  audio.currentTime = Number(button.dataset.start);
+  audio.play().catch(() => audio.focus());
+}));
+audio.addEventListener("timeupdate", () => {
+  const current = chapters.filter(b => Number(b.dataset.start) <= audio.currentTime).pop();
+  chapters.forEach(b => b === current ? b.setAttribute("aria-current","true") : b.removeAttribute("aria-current"));
+});
+</script>
+</main></div></div></body></html>

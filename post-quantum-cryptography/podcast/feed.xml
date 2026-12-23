@@ -18,6 +18,15 @@
       <itunes:category text="Mathematics" />
     </itunes:category>
     <item xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+      <title>Post-Quantum Mathematics · December 2026 · How strong are the standards, and what would break today's keys?</title>
+      <description>The final post-quantum mathematics edition, for now: how cryptographers and agencies weighed Anthropic's lattice papers, new security estimates and proofs for the published standards, and what the latest papers say a quantum attack on RSA and elliptic curve keys would need. Coverage through 2026-12-20.</description>
+      <link>https://ridleydisiena.github.io/spaced-research-ledger/post-quantum-mathematics/2026-12/index.html</link>
+      <guid isPermaLink="false">https://research.perikron.com/pqm/podcast/2026-12/episode.mp3</guid>
+      <pubDate>Wed, 23 Dec 2026 22:38:50 +0000</pubDate>
+      <enclosure url="https://research.perikron.com/pqm/podcast/2026-12/episode.mp3" type="audio/mpeg" length="19826987" />
+      <itunes:duration>1416</itunes:duration>
+    </item>
+    <item xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
       <title>PQC Migration · December 2026 · Microsoft moves its PQC target forward by two years</title>
       <description>Microsoft targets hybrid protection for critical products and services by the end of 2027. Let’s Encrypt puts account signatures into production, and Dell shows why identical firmware can leave servers with different protection. Coverage through 2026-12-20.</description>
       <link>https://ridleydisiena.github.io/spaced-research-ledger/post-quantum-cryptography/2026-12/index.html</link>
