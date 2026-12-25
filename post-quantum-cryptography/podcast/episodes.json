@@ -686,5 +686,35 @@
     "date": "2026-12-20",
     "transcript": null,
     "notes": "https://ridleydisiena.github.io/spaced-research-ledger/post-quantum-mathematics/2026-12/index.html"
+  },
+  {
+    "guid": "https://research.perikron.com/digital-assets/podcast/specials/2026-12/banking.mp3",
+    "tag": "podcast-special-2026-12-banking-v1",
+    "file": "banking.mp3",
+    "title": "PQC Migration \u00b7 Special \u00b7 Banking and Payments: PQC Migrations",
+    "description": "Swift's post-quantum-ready release is due in July 2027, BIS tests found post-quantum signatures work in T2 but run about seven and a half times slower, and Germany's BaFin has set the first supervisory dates. Card networks, banks and central bank digital currency projects are moving on their own, mostly undated, schedules. Coverage through 2026-12-24.",
+    "url": "https://research.perikron.com/digital-assets/podcast/specials/2026-12/banking.mp3",
+    "size": 12440628,
+    "duration_s": 889,
+    "pub_date": "2026-12-25T21:46:00+00:00",
+    "kind": "special",
+    "date": "2026-12-24",
+    "transcript": null,
+    "notes": "https://ridleydisiena.github.io/spaced-research-ledger/podcast/specials/2026-12-banking.html"
+  },
+  {
+    "guid": "https://research.perikron.com/digital-assets/podcast/specials/2026-12/crypto.mp3",
+    "tag": "podcast-special-2026-12-crypto-v1",
+    "file": "crypto.mp3",
+    "title": "PQC & Digital Assets \u00b7 Special \u00b7 Digital Assets: PQC Migrations",
+    "description": "Post-quantum targets for Ethereum, the XRP Ledger and the largest custodians moved to 2027 after an undisclosed finding about existing cryptography. Bitcoin has competing designs and no activation plan, while several other networks have switched post-quantum signatures on. Coverage through 2026-12-24.",
+    "url": "https://research.perikron.com/digital-assets/podcast/specials/2026-12/crypto.mp3",
+    "size": 23827502,
+    "duration_s": 1702,
+    "pub_date": "2026-12-25T21:47:00+00:00",
+    "kind": "special",
+    "date": "2026-12-24",
+    "transcript": null,
+    "notes": "https://ridleydisiena.github.io/spaced-research-ledger/podcast/specials/2026-12-crypto.html"
   }
 ]

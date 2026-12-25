@@ -40,7 +40,7 @@ Read the [research collections and monthly podcast notes](https://ridleydisiena.
 
 <a href="https://podcasts.apple.com/podcast/id6809122100"><img src="https://research.perikron.com/pqc/podcast/cover.jpg" alt="SRL-Pod: Post Quantum" width="160" align="right"></a>
 
-**SRL-Pod: Post Quantum** includes 49 episodes across five topics.
+**SRL-Pod: Post Quantum** includes 51 episodes across five topics.
 
 - [Apple Podcasts](https://podcasts.apple.com/podcast/id6809122100)
 - [Spotify](https://open.spotify.com/show/6a11V387TOHMV24xxl3p8v)

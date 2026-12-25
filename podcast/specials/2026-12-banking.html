@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PQC Migration · Special · Banking and Payments: PQC Migrations | Spaced Research Ledger</title>
+  <meta name="description" content="Swift&#x27;s post-quantum-ready release is due in July 2027, BIS tests found post-quantum signatures work in T2 but run about seven and a half times slower, and Germany&#x27;s BaFin has set the first supervisory dates. Card networks, banks and central bank digital currency projects are moving on their own, mostly undated, schedules. Coverage through 2026-12-24.">
+  <link rel="stylesheet" href="../../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/console.css">
+  <script>(function(){var t="blue";try{var s=localStorage.getItem("srl-theme");if(s==="blue"||s==="classic")t=s}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
+  <script src="../../assets/menu.js" defer></script>
+  <script src="../../assets/rail.js" defer></script>
+<link rel="canonical" href="https://ridleydisiena.github.io/spaced-research-ledger/podcast/specials/2026-12-banking.html">
+</head>
+<body>
+<div class="shell">
+<nav class="rail" id="rail" aria-label="Site menu"><a href="../../index.html">SRL Home</a></nav>
+<div class="pane">
+<header class="masthead">
+  <div class="bar" aria-hidden="true"><i class="elbow"></i><i class="seg b"></i><i class="seg"></i></div>
+  <span class="thm" id="theme" role="group" aria-label="Theme"><button type="button" data-t="blue" aria-pressed="true" title="Console blue (default)">Blue</button><button type="button" data-t="classic" aria-pressed="false" title="Classic console colours">Classic</button></span>
+</header>
+
+<main>
+<style>
+.qc-player{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,26px);margin:24px 0}
+.qc-player audio{display:block;width:100%;margin:0 0 1rem}
+.qc-links{display:flex;flex-wrap:wrap;gap:7px 20px;font-size:.95rem;margin:.8rem 0}
+.qc-player button{display:grid;grid-template-columns:4.2em 1fr;width:100%;align-items:baseline;border:0;border-top:1px solid var(--line);padding:12px 0;background:none;font:inherit;line-height:1.35;color:inherit;text-align:left;cursor:pointer}
+.qc-player button:hover,.qc-player button[aria-current]{color:var(--head-2)}
+.qc-player time{font: .89em var(--f-mono);color:var(--link)}
+.qc-notes h2{margin:1.5em 0 .35em;font-size:1.55em}
+.qc-notes p{line-height:1.65;margin-top:0}
+.qc-notes sup{font: .72em var(--f-mono);vertical-align:super}
+.qc-refs li{padding:.4rem .25rem;overflow-wrap:anywhere}
+.qc-refs li:target{background:var(--panel-2);outline:1px solid var(--link)}
+.qc-refs small{display:block;color:var(--ink-3);font-size:.85em}
+</style>
+<div class="titleblock">
+  <p class="kicker">Special edition &nbsp; / &nbsp; December 2026 &nbsp; / &nbsp; 14:49</p>
+  <h1>Banking and Payments: PQC Migrations</h1>
+  <p class="standfirst">Swift&#x27;s post-quantum-ready release is due in July 2027, BIS tests found post-quantum signatures work in T2 but run about seven and a half times slower, and Germany&#x27;s BaFin has set the first supervisory dates. Card networks, banks and central bank digital currency projects are moving on their own, mostly undated, schedules.</p>
+  <p class="updated">Reporting through 2026-12-24 · Narrated with synthetic voices</p>
+</div>
+<section class="qc-player" aria-label="Episode player">
+  <audio controls preload="metadata" src="https://research.perikron.com/digital-assets/podcast/specials/2026-12/banking.mp3">Listen to the <a href="https://research.perikron.com/digital-assets/podcast/specials/2026-12/banking.mp3">MP3</a>.</audio>
+  <div class="qc-links"><a href="https://research.perikron.com/digital-assets/podcast/specials/2026-12/banking.mp3">Download MP3</a><a href="#highlights">Highlights</a><a href="#sources">Sources</a></div>
+  <h2 class="group-heading">Chapters</h2>
+  <button data-start="0"><time>0:00</time>What is this special edition about?</button>
+<button data-start="68"><time>1:08</time>Why is this on bankers&#x27; agendas now?</button>
+<button data-start="143"><time>2:23</time>What is the timeline for Swift?</button>
+<button data-start="208"><time>3:28</time>Has anyone tested post-quantum signatures in a real payment system?</button>
+<button data-start="327"><time>5:27</time>What are the card networks doing?</button>
+<button data-start="410"><time>6:50</time>What are American banks doing?</button>
+<button data-start="487"><time>8:07</time>What are supervisors asking for?</button>
+<button data-start="587"><time>9:47</time>Where do central bank digital currencies stand?</button>
+<button data-start="667"><time>11:07</time>What is happening with cross-border settlement?</button>
+<button data-start="778"><time>12:58</time>How do these timelines overlap?</button>
+</section>
+<div class="qc-links"><a href="https://podcasts.apple.com/podcast/id6809122100">Apple Podcasts</a><a href="https://open.spotify.com/show/6a11V387TOHMV24xxl3p8v">Spotify</a><a href="https://music.amazon.com/podcasts/d85e7079-bd78-4e57-a12c-af19fcf97252/srlpod-post-quantum">Amazon Music</a><a href="https://research.perikron.com/pqc/podcast/feed.xml">RSS feed</a></div>
+<h2 id="highlights" class="group-heading">State of affairs</h2>
+<div class="qc-notes"><h2>Swift sets the clearest date</h2>
+<p>SwiftNet release 8.0, the mandatory post-quantum-ready release, is planned for the end of July 2027. Most banks must install release 7.9 first, and support for 7.9 ends fifteen months after 8.0 ships, around October 2028 if 8.0 is on time. <sup><a href="#s18">[18]</a></sup> <sup><a href="#s17">[17]</a></sup></p>
+<h2>Post-quantum signatures work in a real payment system, slowly</h2>
+<p>In the BIS Project Leap test inside a T2 test environment, a liquidity transfer signed with a post-quantum signature passed the gateway&#x27;s checks but stopped before settlement because its certificate was missing, as expected. Verification averaged 209.9 milliseconds against 28.1 milliseconds for RSA. <sup><a href="#s19">[19]</a></sup></p>
+<h2>Card networks and banks set their own pace</h2>
+<p>Visa says its core processing already rests on symmetric cryptography and tells clients to prepare for a transition within 18 to 24 months. The PCI Security Standards Council is keeping its accepted algorithms unchanged for now. Reuters reported, citing unnamed sources, that JPMorgan aims for post-quantum encryption in parts of its operations by July 2027; JPMorgan has published supplier requirements but not that date. <sup><a href="#s3">[3]</a></sup> <sup><a href="#s4">[4]</a></sup> <sup><a href="#s5">[5]</a></sup> <sup><a href="#s9">[9]</a></sup> <sup><a href="#s10">[10]</a></sup></p>
+<h2>One supervisor has dates</h2>
+<p>Germany&#x27;s BaFin expects board-approved post-quantum roadmaps by June 30, 2027, full cryptographic inventories by the end of 2028, critical systems migrated by the end of 2030 and the rest by 2035, in line with the EU roadmap. <sup><a href="#s11">[11]</a></sup> <sup><a href="#s31">[31]</a></sup></p>
+<h2>Digital currencies have no post-quantum deadlines yet</h2>
+<p>The digital euro pilot starts in the second half of 2027, with possible issuance in 2029. China&#x27;s e-CNY earns interest as a bank deposit, and mBridge and Project Agorá test new cross-border settlement. None has published a post-quantum deployment deadline that we could find. <sup><a href="#s21">[21]</a></sup> <sup><a href="#s23">[23]</a></sup> <sup><a href="#s27">[27]</a></sup> <sup><a href="#s29">[29]</a></sup></p></div>
+<h2 id="sources" class="group-heading">Episode sources</h2>
+<ol class="qc-refs"><li id="s1"><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA press release and joint statement, 2 December</a><small>press release · 2026-12-02</small></li>
+<li id="s2"><a href="https://www.anthropic.com/news/joint-statement-cryptography">OpenAI and Anthropic joint statement</a><small>statement · 2026-12-05</small></li>
+<li id="s3"><a href="https://corporate.visa.com/en/sites/visa-perspectives/security-trust/post-quantum-cryptography-payment-security.html">Visa perspective post</a><small>company blog · 2026-12-04</small></li>
+<li id="s4"><a href="https://corporate.visa.com/content/dam/VCOM/corporate/visa-perspectives/security-and-trust/documents/securing-payments-in-the-quantum-era.pdf">Visa: Securing Payments in the Quantum Era</a><small>white paper · 2026-12-04</small></li>
+<li id="s5"><a href="https://blog.pcisecuritystandards.org/pci-ssc-issues-statement-on-acceptable-cryptography">PCI SSC statement on acceptable cryptography</a><small>blog · 2026-12-08</small></li>
+<li id="s6"><a href="https://www.emvco.com/news-publications/from-emv-chip-to-agentic-payments-highlights-from-the-emvco-vancouver-technical-meeting/">EMVCo Vancouver technical meeting</a><small>news · 2026-12-16</small></li>
+<li id="s7"><a href="https://www.nacha.org/news/nachas-payments-innovation-alliance-releases-new-resource-urging-payments-industry-accelerate">Nacha release</a><small>press release · 2026-12-22</small></li>
+<li id="s8"><a href="https://www.nacha.org/quantum-payments-faqs">Quantum Payments FAQ</a><small>guidance · 2026-12-22</small></li>
+<li id="s9"><a href="https://www.retailbankerinternational.com/news/jpmorgan-post-quantum-encryption-work/">Retail Banker International on Reuters report</a><small>news · 2026-12-21</small></li>
+<li id="s10"><a href="https://www.jpmorganchase.com/content/dam/jpmorganchase/documents/updates-to-minimum-control-requirements.pdf">JPMorgan supplier minimum control requirements, 2026 updates</a><small>company document · 2026-12-10</small></li>
+<li id="s11"><a href="https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Aufsichtsmitteilung/2026/aufsichtsmitteilung_11_2026_ikt-risiken_aus_quantencomputing_in_finanzunternehmen_ba.html">BaFin Supervisory Notice 11/2026</a><small>supervisory notice · 2026-12-07</small></li>
+<li id="s12"><a href="https://www.bankingsupervision.europa.eu/press/speeches/date/2026/html/ssm.sp261209~f9285d8a10.en.html">Elderson, Aosta</a><small>speech · 2026-12-09</small></li>
+<li id="s13"><a href="https://www.bis.org/speeches/20261211-closing-remarks-quantum-transition.pdf">Denis Beau closing remarks</a><small>speech · 2026-12-11</small></li>
+<li id="s14"><a href="https://financialservices.house.gov/uploadedfiles/2026_12_22_house_letter_to_financial_services_leaders.pdf">House letter to financial services leaders</a><small>letter · 2026-12-22</small></li>
+<li id="s15"><a href="https://www.bankingdive.com/news/occ-fed-fdic-banks-cybersecurity-examiners-senate-banking/886135/">Banking Dive on the Senate hearing</a><small>news · 2026-12-15</small></li>
+<li id="s16"><a href="https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261221-4/">HKMA Quantum Finance Expert Group</a><small>press release · 2026-12-21</small></li>
+<li id="s17"><a href="https://www.swift.com/insights/news/swift-snapshot-2026">Swift Snapshot 2026 and Operations Forum programme</a><small>company pages · 2026-12-18</small></li>
+<li id="s18"><a href="https://www.swift.com/interfaces-and-integration/release-79">Swift Release 7.9 page</a><small>company page · 2026-12-24</small></li>
+<li id="s19"><a href="https://www.bis.org/publications/project-leap-phase-2-quantum-proofing-payment-systems">Project Leap phase 2: quantum-proofing payment systems (BIS Innovation Hub)</a><small>Background · report · 2025-12-11</small></li>
+<li id="s20"><a href="https://www.bis.org/publ/bppdf/bispap158.htm">Quantum-readiness for the financial system: a roadmap (BIS Paper 158)</a><small>Background · paper · 2025-07-07</small></li>
+<li id="s21"><a href="https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260714~8cd07d9d45.en.html">ECB selects 36 payment service providers for digital euro pilot</a><small>Background · press release · 2026-07-14</small></li>
+<li id="s22"><a href="https://thepaypers.com/crypto-web3-and-cbdc/news/european-parliament-and-council-agree-on-digital-euro-framework">European Parliament and Council agree on digital euro framework (The Paypers)</a><small>news · 2026-12-10</small></li>
+<li id="s23"><a href="https://english.www.gov.cn/news/202512/29/content_WS69526d4ec6d00ca5f9a08511.html">China to enhance digital yuan management with deposit features (Xinhua via gov.cn)</a><small>Background · news · 2025-12-29</small></li>
+<li id="s24"><a href="https://en.people.cn/n3/2026/0617/c90000-20468089.html">26 financial institutions sign on as direct participants with e-CNY Center International (People&#x27;s Daily)</a><small>Background · news · 2026-06-17</small></li>
+<li id="s25"><a href="https://www.ledgerinsights.com/saudi-withdraws-from-mbridge-cross-border-cbdc-platform-report/">Saudi withdraws from mBridge cross-border CBDC platform (Ledger Insights)</a><small>news · 2026-09-20</small></li>
+<li id="s26"><a href="https://www.ledgerinsights.com/macau-goes-live-on-mbridge-cross-border-cbdc-platform/">Macau goes live on mBridge cross-border CBDC platform (Ledger Insights)</a><small>Background · news · 2026-06-03</small></li>
+<li id="s27"><a href="https://cointelegraph.com/news/china-led-cbdc-mbridge-55b-payments">China-led CBDC mBridge passes $55B in payments (Cointelegraph)</a><small>Background · news · 2026-01-16</small></li>
+<li id="s28"><a href="https://www.bis.org/press/p240403.htm">Project Agorá: central banks and banking sector embark on major project to explore tokenisation of cross-border payments (BIS)</a><small>Background · press release · 2024-04-03</small></li>
+<li id="s29"><a href="https://www.bis.org/press/p260527.htm">Project Agorá shows how tokenisation can improve wholesale cross-border payments (BIS)</a><small>Background · press release · 2026-05-27</small></li>
+<li id="s30"><a href="https://www.bis.org/about/bisih/topics/fmis/agora/rvt.htm">Project Agorá real-value testing (BIS)</a><small>Background · project page · 2026-08-01</small></li>
+<li id="s31"><a href="https://digital-strategy.ec.europa.eu/en/news/eu-reinforces-its-cybersecurity-post-quantum-cryptography">EU reinforces its cybersecurity with post-quantum cryptography (European Commission)</a><small>Background · press release · 2025-06-23</small></li>
+<li id="s32"><a href="https://iif.com/About-Us/Press/View/ID/5880/Private-sector-partners-join-Project-Agora">Private sector partners join Project Agorá (IIF)</a><small>Background · press release · 2024-09-16</small></li></ol>
+<nav class="qc-links" aria-label="More from the Ledger"><a href="../index.html">All episodes</a><a href="../../post-quantum-cryptography/archive/index.html">PQC archive</a><a href="https://ridleydisiena.github.io/spaced-research-ledger/podcast/specials/2026-12-banking.html">Episode permalink</a></nav>
+<script>
+const audio = document.querySelector(".qc-player audio");
+const chapters = [...document.querySelectorAll(".qc-player button")];
+chapters.forEach(button => button.addEventListener("click", () => {
+  audio.currentTime = Number(button.dataset.start);
+  audio.play().catch(() => audio.focus());
+}));
+audio.addEventListener("timeupdate", () => {
+  const current = chapters.filter(b => Number(b.dataset.start) <= audio.currentTime).pop();
+  chapters.forEach(b => b === current ? b.setAttribute("aria-current","true") : b.removeAttribute("aria-current"));
+});
+</script>
+</main></div></div></body></html>
